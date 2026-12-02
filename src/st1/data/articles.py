@@ -20,7 +20,7 @@ def load_article(path: str | Path) -> str:
     official character offsets were computed against the file *including* it.
     Stripping the BOM shifts every offset in those documents by one.
     """
-    with open(path, "r", encoding="utf-8", newline="") as handle:
+    with open(path, encoding="utf-8", newline="") as handle:
         return handle.read()
 
 

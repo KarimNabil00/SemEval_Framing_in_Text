@@ -26,6 +26,6 @@ def test_same_seed_is_deterministic():
     docs = [f"doc{i}" for i in range(12) for _ in range(2)]
     first = group_kfold_indices(docs, n_splits=3, seed=7)
     second = group_kfold_indices(docs, n_splits=3, seed=7)
-    for (train_a, val_a), (train_b, val_b) in zip(first, second):
+    for (train_a, val_a), (train_b, val_b) in zip(first, second, strict=True):
         assert np.array_equal(train_a, train_b)
         assert np.array_equal(val_a, val_b)

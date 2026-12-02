@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from st1.constants import LABELS, LABEL_TO_ID, NUM_LABELS, REPO_ROOT
+from st1.constants import LABEL_TO_ID, LABELS, NUM_LABELS, REPO_ROOT
 
 LABELS_FILE = REPO_ROOT / "configs" / "labels.txt"
 

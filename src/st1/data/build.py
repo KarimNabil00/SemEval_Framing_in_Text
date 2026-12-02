@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from st1.constants import LABELS, LABEL_TO_ID
+from st1.constants import LABEL_TO_ID, LABELS
 from st1.data.articles import (
     article_title,
     load_article,
@@ -194,7 +194,10 @@ def build_split(spec: SourceSpec) -> pd.DataFrame:
 
 def dataset_stats(df: pd.DataFrame) -> dict:
     labeled = df[df["is_labeled"]]
-    label_counts = {label: int(labeled["labels"].map(lambda ls, l=label: l in ls).sum()) for label in LABELS}
+    label_counts = {
+        label: int(labeled["labels"].map(lambda ls, lbl=label: lbl in ls).sum())
+        for label in LABELS
+    }
     n_paras = len(labeled)
     words = labeled["text"].map(lambda t: len(str(t).split()))
 
@@ -257,7 +260,7 @@ def load_dataset(path: str | Path) -> pd.DataFrame:
     return df
 
 
-def label_matrix(df: pd.DataFrame) -> "pd.DataFrame":
+def label_matrix(df: pd.DataFrame) -> pd.DataFrame:
     """14-column 0/1 frame from the ``labels`` list column."""
     import numpy as np
 

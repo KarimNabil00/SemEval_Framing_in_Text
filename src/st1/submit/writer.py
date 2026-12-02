@@ -27,7 +27,7 @@ def write_predictions(
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row, labels in zip(rows, labels_per_row):
+        for row, labels in zip(rows, labels_per_row, strict=True):
             cleaned = []
             for label in labels:
                 if label == NONE_LABEL:

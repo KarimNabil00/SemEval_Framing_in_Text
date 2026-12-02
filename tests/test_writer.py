@@ -7,7 +7,7 @@ import pytest
 from st1.data.readers import read_participant
 from st1.data.validate import validate_submission
 from st1.submit.package import check_submission_zip, make_submission_zip
-from st1.submit.writer import write_predictions, write_from_participant
+from st1.submit.writer import write_from_participant, write_predictions
 
 
 @pytest.fixture()

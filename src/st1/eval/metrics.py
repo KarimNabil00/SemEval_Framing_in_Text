@@ -82,7 +82,9 @@ def labels_from_probabilities(
 
     predictions: list[list[str]] = []
     for row in probabilities:
-        predictions.append([label for label, p, t in zip(labels, row, threshold_array) if p >= t])
+        predictions.append(
+            [label for label, p, t in zip(labels, row, threshold_array, strict=True) if p >= t]
+        )
     return predictions
 
 
@@ -115,7 +117,7 @@ def tune_per_label_thresholds(
 
     best_score = micro_macro(gold, labels_from_probabilities(probabilities, thresholds))["micro_f1"]
 
-    for idx, label in enumerate(LABELS):
+    for idx in range(len(LABELS)):
         if positives[idx] < min_positives:
             continue
         local_best = thresholds[idx]
@@ -132,5 +134,7 @@ def tune_per_label_thresholds(
         "thresholds": thresholds.tolist(),
         "micro_f1": float(best_score),
         "min_positives": int(min_positives),
-        "positives": {label: int(count) for label, count in zip(LABELS, positives)},
+        "positives": {
+            label: int(count) for label, count in zip(LABELS, positives, strict=True)
+        },
     }

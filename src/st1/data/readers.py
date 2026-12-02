@@ -28,7 +28,7 @@ class ParagraphRecord:
 
 
 def _iter_fields(path: str | Path):
-    with open(path, "r", encoding="utf-8-sig", newline="") as handle:
+    with open(path, encoding="utf-8-sig", newline="") as handle:
         for line_no, raw_line in enumerate(handle, start=1):
             line = raw_line.rstrip("\r\n")
             if not line.strip():

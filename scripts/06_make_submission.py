@@ -15,13 +15,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from importlib import import_module  # noqa: E402
+
 import _bootstrap  # noqa: E402,F401
 
 from st1.data.validate import validate_submission  # noqa: E402
 from st1.submit.package import make_submission_zip  # noqa: E402
 from st1.utils.logging import get_logger  # noqa: E402
-
-from importlib import import_module  # noqa: E402
 
 log = get_logger("st1.submit")
 

@@ -21,7 +21,7 @@ class Predictor:
         self.max_length = max_length
 
     @classmethod
-    def load(cls, cfg: dict, run_dir: str | Path) -> "Predictor":
+    def load(cls, cfg: dict, run_dir: str | Path) -> Predictor:
         run_dir = Path(run_dir)
         max_length = int(cfg.get("data", {}).get("max_length", 256))
         linear_path = run_dir / "model.joblib"

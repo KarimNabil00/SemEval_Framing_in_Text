@@ -42,7 +42,7 @@ def main() -> int:
     log.info("OOF micro-F1=%.4f macro-F1=%.4f", scores["micro_f1"], scores["macro_f1"])
 
     table = per_label_table(gold, pred)
-    table["threshold"] = table["label"].map(dict(zip(LABELS, thresholds)))
+    table["threshold"] = table["label"].map(dict(zip(LABELS, thresholds, strict=True)))
     table.to_csv(run_dir / "per_label_with_thresholds.csv", index=False)
     print(table.to_string(index=False, float_format=lambda value: f"{value:.4f}"))
 
@@ -52,7 +52,7 @@ def main() -> int:
 
     rows = []
     for label_idx, label in enumerate(LABELS):
-        for row_idx, (gold_row, pred_row) in enumerate(zip(gold, pred)):
+        for row_idx, (gold_row, pred_row) in enumerate(zip(gold, pred, strict=True)):
             is_gold = label in gold_row
             is_pred = label in pred_row
             if is_gold == is_pred:
