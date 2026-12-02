@@ -1,0 +1,13 @@
+{
+  "run": "D:\\NLP project\\SemEval_Framing_in_Text\\runs\\20261202-211945_e1_tfidf",
+  "participant": "D:\\NLP project\\data-fourth-batch-russian-2026_11_1\\data\\3_dev-set-nov-release\\EN\\subtask-1-participant.txt",
+  "predictions": "submissions\\dev_e1_tfidf.tsv",
+  "zip": "submissions\\dev_e1_tfidf.zip",
+  "prediction_file_in_zip": "predictions.tsv",
+  "rows": 558,
+  "documents": 55,
+  "frameless": 89,
+  "frameless_rate": 0.15949820788530467,
+  "mean_labels": 1.6487455197132617,
+  "output": "submissions\\dev_e1_tfidf.tsv"
+}

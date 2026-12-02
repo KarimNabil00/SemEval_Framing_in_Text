@@ -1,0 +1,10 @@
+experiment: e2_xlmr_para
+model:
+  type: encoder
+  name: FacebookAI/xlm-roberta-base
+context:
+  mode: paragraph
+train:
+  epochs: 8
+  batch_size: 8
+  grad_accum: 2

@@ -1,0 +1,13 @@
+experiment: e1_tfidf
+model:
+  type: tfidf
+features:
+  word_ngram: [1, 2]
+  char_ngram: [3, 5]
+  min_df: 2
+  max_features: 200000
+  sublinear_tf: true
+classifier:
+  C: 4.0
+  max_iter: 2000
+  class_weight: balanced

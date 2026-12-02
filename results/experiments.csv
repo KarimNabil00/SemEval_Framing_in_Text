@@ -1,0 +1,2 @@
+run_id,date,experiment,model,context,folds,micro_f1,macro_f1,git_sha,checkpoint_sha256,notes
+20261202-211945_e1_tfidf,2026-12-02,e1_tfidf,TF-IDF word12+char35 + OvR logistic regression,paragraph,5,0.3468,0.2652,uncommitted,,CPU baseline; grouped CV; thresholds tuned on OOF

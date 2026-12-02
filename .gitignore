@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Data: NEVER commit the task corpus (license forbids redistribution)
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Third-party starter kit / checkpoints / weights
+third_party/
+models/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# Generated datasets and run artefacts
+*.parquet
+*.feather
+*.npy
+runs/
+logs/
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

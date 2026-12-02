@@ -1,0 +1,12 @@
+experiment: e3_xlmr_title
+model:
+  type: encoder
+  name: FacebookAI/xlm-roberta-base
+context:
+  mode: title
+data:
+  max_length: 320
+train:
+  epochs: 8
+  batch_size: 8
+  grad_accum: 2

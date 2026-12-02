@@ -1,0 +1,11 @@
+# Core (CPU-only, needed for data prep, evaluation and submission)
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+pyarrow>=15
+PyYAML>=6
+
+# Training (GPU recommended; install with: pip install -r requirements-train.txt)
+# torch>=2.2
+# transformers>=4.40
+# tqdm>=4.66
