@@ -78,6 +78,7 @@ def _fit_predict(
         val_texts=val_texts,
         val_labels=val_y,
         output_dir=output_dir,
+        train_groups=train_df["doc_id"].tolist(),
     )
 
 
@@ -172,5 +173,5 @@ def train_full(df: pd.DataFrame, cfg: dict, *, run_dir: Path) -> Path:
     from st1.models.encoder import fit_full
 
     model_dir = run_dir / "model"
-    fit_full(cfg, texts=texts, labels=y, output_dir=model_dir)
+    fit_full(cfg, texts=texts, labels=y, output_dir=model_dir, groups=labeled["doc_id"].tolist())
     return model_dir

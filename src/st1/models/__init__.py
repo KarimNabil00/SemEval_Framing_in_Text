@@ -1,0 +1,1 @@
+"""Model code for Subtask 1."""

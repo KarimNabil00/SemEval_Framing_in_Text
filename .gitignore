@@ -21,7 +21,7 @@ data/*
 
 # Third-party starter kit / checkpoints / weights
 third_party/
-models/
+# models/
 checkpoints/
 *.pt
 *.bin
