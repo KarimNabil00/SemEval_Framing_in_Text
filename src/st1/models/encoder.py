@@ -32,6 +32,8 @@ def _hp(cfg: dict) -> dict:
         "fp16": bool(t.get("fp16", True)),
         "pos_weight": bool(t.get("pos_weight", False)),
         "seed": int(cfg.get("seed", 42)),
+        "doc_aux": bool(cfg["model"].get("doc_aux", False)),
+        "doc_aux_weight": float(t.get("doc_aux_weight", 0.3)),
     }
 
 
@@ -67,7 +69,7 @@ def _predict(model, tok, texts, hp, device, batch_size=64) -> np.ndarray:
     return res
 
 
-def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None):
+def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None, groups=None):
     """Returns (model, tokenizer, best_val_probs | None, best_epoch)."""
     import torch
     from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
@@ -91,6 +93,19 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None):
         pw = torch.tensor(((len(train_y) - pos) / pos).clip(max=20), dtype=torch.float32, device=device)
     loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=pw)
 
+    # E5: auxiliary head predicting the union of the article's labels (D5).
+    aux_head, aux_y = None, None
+    if hp["doc_aux"]:
+        if groups is None:
+            raise ValueError("model.doc_aux needs per-row document ids (groups=)")
+        import pandas as pd
+
+        aux_head = torch.nn.Linear(model.config.hidden_size, train_y.shape[1]).to(device)
+        aux_y = (pd.DataFrame(train_y).groupby(np.asarray(groups)).transform("max")
+                 .to_numpy(dtype=np.float32))
+        log.info("doc_aux enabled, weight=%.2f", hp["doc_aux_weight"])
+    aux_loss_fn = torch.nn.BCEWithLogitsLoss()
+
     no_decay = ("bias", "LayerNorm.weight")
     params = [
         {"params": [p for n, p in model.named_parameters() if not any(k in n for k in no_decay)],
@@ -98,6 +113,8 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None):
         {"params": [p for n, p in model.named_parameters() if any(k in n for k in no_decay)],
          "weight_decay": 0.0},
     ]
+    if aux_head is not None:
+        params.append({"params": list(aux_head.parameters()), "weight_decay": 0.0})
     opt = torch.optim.AdamW(params, lr=hp["lr"])
     steps_per_epoch = math.ceil(len(train_texts) / (hp["batch_size"] * hp["grad_accum"]))
     total = steps_per_epoch * epochs
@@ -115,13 +132,20 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None):
             enc = _encode(tok, [train_texts[i] for i in idx], hp["max_length"]).to(device)
             y = torch.tensor(train_y[idx], dtype=torch.float32, device=device)
             with torch.autocast(device_type="cuda", enabled=hp["fp16"] and device == "cuda"):
-                logits = model(**enc).logits
-            loss = loss_fn(logits.float(), y) / hp["grad_accum"]
+                out = model(**enc, output_hidden_states=aux_head is not None)
+                logits = out.logits
+            loss = loss_fn(logits.float(), y)
+            if aux_head is not None:
+                cls = out.hidden_states[-1][:, 0].float()
+                ya = torch.tensor(aux_y[idx], dtype=torch.float32, device=device)
+                loss = loss + hp["doc_aux_weight"] * aux_loss_fn(aux_head(cls), ya)
+            loss = loss / hp["grad_accum"]
             scaler.scale(loss).backward()
             running += loss.item() * hp["grad_accum"]
             if (b + 1) % hp["grad_accum"] == 0 or s + hp["batch_size"] >= len(perm):
                 scaler.unscale_(opt)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                torch.nn.utils.clip_grad_norm_(
+                    list(model.parameters()) + (list(aux_head.parameters()) if aux_head else []), 1.0)
                 scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True)
                 sched.step()
         msg = f"epoch {ep}/{epochs} train_loss={running / max(1, b + 1):.4f}"
@@ -143,12 +167,13 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None):
     return model, tok, best_probs, best_epoch
 
 
-def train_fold(cfg, *, train_texts, train_labels, val_texts, val_labels, output_dir) -> np.ndarray:
+def train_fold(cfg, *, train_texts, train_labels, val_texts, val_labels, output_dir,
+               train_groups=None) -> np.ndarray:
     """Train on one fold; return val probabilities from the best epoch."""
     import torch
 
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
-    model, _, probs, best_epoch = _train(cfg, train_texts, train_labels, val_texts, val_labels)
+    model, _, probs, best_epoch = _train(cfg, train_texts, train_labels, val_texts, val_labels, groups=train_groups)
     (output_dir / "best_epoch.json").write_text(json.dumps({"best_epoch": best_epoch}))
     del model
     gc.collect()
@@ -157,7 +182,7 @@ def train_fold(cfg, *, train_texts, train_labels, val_texts, val_labels, output_
     return probs
 
 
-def fit_full(cfg, *, texts, labels, output_dir) -> None:
+def fit_full(cfg, *, texts, labels, output_dir, groups=None) -> None:
     """Train on all labelled rows for the median best epoch found in CV."""
     output_dir = Path(output_dir); output_dir.mkdir(parents=True, exist_ok=True)
     epochs = _hp(cfg)["epochs"]
@@ -166,7 +191,7 @@ def fit_full(cfg, *, texts, labels, output_dir) -> None:
     if found:
         epochs = max(1, int(round(statistics.median(found))))
     log.info("full fit for %d epochs", epochs)
-    model, tok, _, _ = _train(cfg, texts, labels, epochs=epochs)
+    model, tok, _, _ = _train(cfg, texts, labels, epochs=epochs, groups=groups)
     model.save_pretrained(output_dir)
     tok.save_pretrained(output_dir)
     (output_dir / "st1_meta.json").write_text(json.dumps(
