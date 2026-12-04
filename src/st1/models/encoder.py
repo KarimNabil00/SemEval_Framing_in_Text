@@ -22,12 +22,14 @@ def _hp(cfg: dict) -> dict:
         "epochs": int(t.get("epochs", 8)),
         "batch_size": int(t.get("batch_size", 8)),
         "grad_accum": int(t.get("grad_accum", 1)),
-        "lr": float(t.get("lr", 2e-5)),
+        "lr": float(t.get("lr", 3e-5)),
+        "head_lr": float(t.get("head_lr", 1e-3)),  # new, untrained heads need a larger lr
+        "min_epochs": int(t.get("min_epochs", 4)),
         "weight_decay": float(t.get("weight_decay", 0.01)),
         "warmup": float(t.get("warmup_ratio", 0.1)),
         # predict.py reads data.max_length, so training must use the same key
         "max_length": int(cfg.get("data", {}).get("max_length", t.get("max_length", 256))),
-        "patience": int(t.get("patience", 2)),
+        "patience": int(t.get("patience", 4)),
         "thr": float(t.get("checkpoint_threshold", 0.25)),
         "fp16": bool(t.get("fp16", True)),
         "pos_weight": bool(t.get("pos_weight", False)),
@@ -72,6 +74,7 @@ def _predict(model, tok, texts, hp, device, batch_size=64) -> np.ndarray:
 def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None, groups=None):
     """Returns (model, tokenizer, best_val_probs | None, best_epoch)."""
     import torch
+    from sklearn.metrics import average_precision_score
     from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                               get_linear_schedule_with_warmup)
 
@@ -107,19 +110,22 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None, g
     aux_loss_fn = torch.nn.BCEWithLogitsLoss()
 
     no_decay = ("bias", "LayerNorm.weight")
-    params = [
-        {"params": [p for n, p in model.named_parameters() if not any(k in n for k in no_decay)],
-         "weight_decay": hp["weight_decay"]},
-        {"params": [p for n, p in model.named_parameters() if any(k in n for k in no_decay)],
-         "weight_decay": 0.0},
-    ]
+    params = []
+    for head in (False, True):
+        for nd in (False, True):
+            ps = [p for n, p in model.named_parameters()
+                  if ("classifier" in n) == head and any(k in n for k in no_decay) == nd]
+            if ps:
+                params.append({"params": ps, "weight_decay": 0.0 if nd else hp["weight_decay"],
+                               "lr": hp["head_lr"] if head else hp["lr"]})
     if aux_head is not None:
-        params.append({"params": list(aux_head.parameters()), "weight_decay": 0.0})
+        params.append({"params": list(aux_head.parameters()), "weight_decay": 0.0,
+                       "lr": hp["head_lr"]})
     opt = torch.optim.AdamW(params, lr=hp["lr"])
     steps_per_epoch = math.ceil(len(train_texts) / (hp["batch_size"] * hp["grad_accum"]))
     total = steps_per_epoch * epochs
     sched = get_linear_schedule_with_warmup(opt, int(hp["warmup"] * total), total)
-    scaler = torch.cuda.amp.GradScaler(enabled=hp["fp16"] and device == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=hp["fp16"] and device == "cuda")
 
     rng = np.random.default_rng(hp["seed"])
     best_f1, best_probs, best_epoch, bad = -1.0, None, epochs, 0
@@ -152,14 +158,19 @@ def _train(cfg, train_texts, train_y, val_texts=None, val_y=None, epochs=None, g
 
         if val_texts is not None:
             probs = _predict(model, tok, val_texts, hp, device)
-            f1 = _micro_f1(val_y, probs, hp["thr"])
-            msg += f" val_micro_f1@{hp['thr']}={f1:.4f}"
-            if f1 > best_f1:
-                best_f1, best_probs, best_epoch, bad = f1, probs, ep, 0
+            # Select epochs by a threshold-free metric (micro average precision). A
+            # model whose probabilities are all below the threshold has flat F1 for
+            # several epochs, which used to trigger early stopping before it learned.
+            ap = float(average_precision_score(val_y > 0.5, probs, average="micro"))
+            f1 = max(_micro_f1(val_y, probs, t)
+                     for t in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5))
+            msg += f" val_AP={ap:.4f} val_best_micro_f1={f1:.4f}"
+            if ap > best_f1:  # best_f1 holds the best AP
+                best_f1, best_probs, best_epoch, bad = ap, probs, ep, 0
             else:
                 bad += 1
             log.info(msg)
-            if bad >= hp["patience"]:
+            if ep >= hp["min_epochs"] and bad >= hp["patience"]:
                 log.info("early stopping at epoch %d (best %d)", ep, best_epoch)
                 break
         else:
