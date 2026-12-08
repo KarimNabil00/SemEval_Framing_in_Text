@@ -30,6 +30,48 @@ python scripts/03_train.py --exp e4_xlmr_ctx --folds 5
 Each run writes `runs/<timestamp>_<exp>/` with the resolved config, git SHA,
 CV metrics, thresholds, OOF probabilities and per-label scores.
 
+## Nested evaluation (leakage-safe estimate)
+
+```bash
+python scripts/08_nested_eval.py --exp e2_xlmr_para --dry-run   # audit + splits only
+python scripts/08_nested_eval.py --exp e2_xlmr_para             # outer/inner CV
+python scripts/08_nested_eval.py --exp e6_roberta_ctx --fit-final
+```
+
+Rules enforced by the CLI and `st1.train.nested`:
+
+- clusters come from `st1.data.splits.document_clusters` and are audited first;
+  `require_audit_pass: true` aborts on violations unless
+  `--allow-audit-violations` is passed explicitly;
+- candidate selection, epoch count and thresholds only ever see inner folds;
+- outer predictions are hashed and frozen before gold labels are read; the
+  digest is re-checked before the fold is marked complete;
+- the deployment model is trained only with `--fit-final` (mutually exclusive
+  with `--dry-run`);
+- `--strict-metrics` recomputes micro/macro-F1; `--scorer` adds provided-scorer
+  parity. Scorer errors propagate as nonzero exits and leave the manifest
+  `failed_strict_metrics`, never `complete`. Without `--scorer`, official parity
+  remains `UNVERIFIED`.
+
+Exit codes: `0` ok, `2` cluster audit blocked, `3` bad config/data path,
+`4` runtime/strict-metric failure, `5` artifact mismatch (resume/tamper).
+
+Resume with `--run <dir> --resume`; the dataset, config, split, candidate and
+source-fingerprint hashes must match the stored `state.json`. Resuming across a
+code or config change in the nested pipeline is refused. An existing
+non-resumed `--run` directory requires `--force`, which moves it to
+`<name>.bak-<timestamp>`. A resumed fold is reused only when every required
+outer/inner artifact exists and passes schema, identity, coverage, hash and
+cross-artifact consistency checks.
+
+## Inference thresholds
+
+`scripts/04_predict.py` loads `thresholds.json` strictly. It fails when the
+artifact is missing, uses the legacy bare-list/dict schema or was fitted with a
+different label order/model than the run being scored. Pass
+`--allow-default-thresholds` only for deliberate diagnostics; that flag is
+mutually exclusive with `--require-calibration`.
+
 ## Score on dev (once gold is released)
 
 ```bash

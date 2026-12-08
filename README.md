@@ -108,6 +108,48 @@ python scripts/03_train.py --exp e4_xlmr_ctx --folds 5
 Upload `data/processed/en_st1_train.parquet` to Drive once, and copy the run
 directory back afterwards. Keep the GPU session short and resumable.
 
+## Leakage-safe nested evaluation
+
+`scripts/08_nested_eval.py` estimates generalisation with grouped nested CV:
+outer folds are built from Phase 3A document clusters (build-time audit), every
+outer fold retrains with a fixed epoch count chosen on inner folds, and
+per-label thresholds are calibrated on inner out-of-fold predictions only. The
+outer validation labels are touched exactly once, after predictions are frozen.
+
+```bash
+# Audit + split plan only; no model fitting
+python scripts/08_nested_eval.py --exp e2_xlmr_para --dry-run
+
+# Full nested evaluation (no deployment model is fitted)
+python scripts/08_nested_eval.py --exp e2_xlmr_para
+
+# Explicit deployment fit after the nested estimate
+python scripts/08_nested_eval.py --exp e6_roberta_ctx --fit-final
+
+# Resume an interrupted run (all input hashes and the source fingerprint must match)
+python scripts/08_nested_eval.py --run runs/<timestamp>_nested_e2 --resume
+```
+
+The run directory records the cluster audit, canonical split manifest, dataset
+and config hashes, inner OOF and outer predictions (never gold labels),
+per-fold/per-label metrics and cluster-bootstrap intervals. Candidate selection
+defaults to inner-OOF micro-F1 (`nested.candidate_selection_metric`) but macro-F1
+and per-label scores are always reported. `micro_f1` is a selection heuristic
+here; the official leaderboard ranking rule is still unverified.
+
+Labels with fewer than `nested.calibration.min_positives` (default 10) inner-OOF
+positives fall back to the configured threshold and are marked as such in
+`thresholds.json`. Inference (`scripts/04_predict.py`) refuses to run when a
+calibration artifact is missing or incompatible. Legacy bare-list files still
+load for historical runs; `--require-calibration` rejects them.
+`--allow-default-thresholds` is the only path that explicitly accepts 0.5.
+
+`--strict-metrics` recomputes the aggregate scores locally and, with
+`--scorer`, checks parity against `scorer-subtask-1.py`. A scorer failure is a
+nonzero exit, never a silent fallback; the manifest is downgraded to
+`failed_strict_metrics`. Without an official scorer, the strict verdict records
+`official_parity: "UNVERIFIED"` and does not claim leaderboard parity.
+
 ## Submission format
 
 One `.zip`, one prediction file at the **zip root**, UTF-8, tab-separated:

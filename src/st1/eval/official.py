@@ -39,6 +39,11 @@ def run_official_scorer(
         "-o",
     ]
     completed = subprocess.run(command, capture_output=True, text=True, check=False)
+    if completed.returncode != 0:
+        raise RuntimeError(
+            f"Official scorer failed with exit code {completed.returncode}.\n"
+            f"stdout:\n{completed.stdout}\nstderr:\n{completed.stderr}"
+        )
     output = completed.stdout
 
     match = _LABELLED.search(output)

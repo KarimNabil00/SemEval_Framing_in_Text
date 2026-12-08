@@ -86,9 +86,13 @@ def resolve_data_root(cfg: dict[str, Any], cli_value: str | None = None) -> Path
 
 
 def git_sha(short: bool = True) -> str:
+    args = ["git", "rev-parse"]
+    if short:
+        args.append("--short")
+    args.append("HEAD")
     try:
         out = subprocess.check_output(
-            ["git", "rev-parse", "--short" if short else "HEAD", "HEAD"],
+            args,
             cwd=REPO_ROOT,
             stderr=subprocess.DEVNULL,
             text=True,

@@ -44,3 +44,47 @@ thresholds:
          0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
   per_label_min_positives: 50
   tune_on: oof
+
+nested:
+  outer_folds: 5
+  inner_folds: 3
+  seeds: [42]
+  cluster_documents: true
+  # Any shared normalised paragraph hash merges documents (Any-Shared policy).
+  # The near-duplicate parameters below are informational only; they cannot
+  # change final cluster membership under that policy.
+  cluster_jaccard: 0.4
+  cluster_min_shared: 2
+  # Pre-fold cluster audit: flag suspiciously broad shared-hash or cluster growth.
+  audit_max_hash_document_frequency: 2  # max distinct documents connected by one hash
+  audit_max_cluster_size: 10            # max documents in one duplicate cluster
+  audit_strict: false                   # true raises instead of returning violations
+  require_audit_pass: true              # abort when audit.passed is false
+  allow_audit_violations: false         # explicit override; mutually exclusive with require_audit_pass
+  # Grouped multilabel stratification uses Phase 3A clusters; leakage wins over balance.
+  split_stratify: true
+  outer_n_restarts: 20
+  inner_n_restarts: 20
+  require_all_labels_in_every_outer_fold: false
+  # Candidate selection uses inner-OOF scores only.
+  candidate_selection_metric: micro_f1  # micro_f1 | macro_f1
+  candidate_selection_tiebreak: [macro_f1, name]
+  # Threshold calibration uses inner-OOF rows only.
+  calibration:
+    grid: null                          # null -> reuse thresholds.grid
+    min_positives: 10
+    fallback_threshold: 0.5
+    objective: micro_f1                 # micro_f1 | macro_f1 | blend
+    max_passes: 2
+  fixed_epoch:
+    aggregation: median                 # median only in this phase
+    minimum: 1
+  bootstrap:
+    n_resamples: 2000
+    confidence: 0.95
+    unit: cluster
+    seed: 42
+  # Optional final inference fit; never used for the nested estimate.
+  final_fit:
+    enabled: false
+    calibration: median_outer           # median_outer | deployment_cv

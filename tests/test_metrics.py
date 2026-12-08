@@ -66,3 +66,14 @@ def test_global_threshold_tuning_picks_best_grid_point():
     best = tune_global_threshold(gold, probabilities, [0.1, 0.5, 0.9])
     assert best["threshold"] == 0.5
     assert best["micro_f1"] == pytest.approx(1.0)
+
+
+def test_threshold_comparison_is_inclusive():
+    probabilities = np.full((1, 14), 0.5)
+    assert labels_from_probabilities(probabilities, 0.5) == [list(LABELS)]
+
+
+def test_empty_gold_and_prediction_are_perfect():
+    scores = micro_macro([[]], [[]])
+    assert scores["micro_f1"] == pytest.approx(1.0)
+    assert scores["macro_f1"] == pytest.approx(1.0)

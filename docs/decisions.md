@@ -88,3 +88,53 @@ and raw articles are not: the corpus licence forbids redistribution and the
 weights are large. A run directory records `config.json`, `git_sha.txt`,
 `cv_metrics.json`, `thresholds.json`, OOF probabilities and per-label tables;
 checkpoint SHA-256 is recorded in `results/experiments.csv`.
+
+## D11 — Nested evaluation is the only trustworthy CV headline
+
+The legacy `run_cv()` tunes thresholds on the full OOF matrix and selects epochs
+on the same validation fold that is later reported as out-of-fold, so its score
+is optimistic. Both legacy paths stay untouched for reproducibility of E2–E6.
+New estimates come from `st1.train.nested`: outer folds split over Phase 3A
+document clusters, inner folds choose candidate, epoch count and thresholds, and
+outer labels are read once after predictions are frozen. Candidate selection
+defaults to inner-OOF micro-F1 with macro-F1 and per-label metrics always
+reported; micro-F1 is a selection heuristic, not a confirmed leaderboard rule.
+
+Rejected: patching `run_cv()` in place (would change historical numbers) and
+fitting a deployment model automatically after nested CV (invites accidental
+reuse of outer information and obscures what was evaluated).
+
+Resume is guarded by a content fingerprint of the nested pipeline source and
+config files, not just Git. A resumed fold is reused only after every required
+artifact passes hash, schema, identity, coverage and cross-artifact checks; the
+aggregate inner OOF is reconstructed from reused per-fold artifacts rather than
+silently omitted.
+
+## D12 — Thresholds are typed artifacts, never an implicit 0.5
+
+Calibration produces `schema_version: st1.thresholds.v1` with provenance
+(`calibrated_on`, run id, candidate, objective, support per label, fallback
+status). `objective` is recorded as `local_selection_objective`; the artifact
+also records `official_leaderboard_objective: "UNVERIFIED"`, because the
+leaderboard ranking rule has not been confirmed here. Legacy bare-list/dict
+files still load as `calibrated_on="legacy"` for historical runs, but they carry
+no provenance; `--require-calibration` rejects them. A missing or malformed
+artifact never falls back to 0.5 unless `--allow-default-thresholds` is passed
+explicitly. This prevents a missing or stale calibration file from silently
+degrading a submission to half-probability decisions.
+
+Labels with fewer than `calibration.min_positives` inner-OOF positives use the
+documented fallback threshold and are marked `fallback`; they are never tuned
+on outer-validation labels.
+
+## D13 — Grouped multilabel stratification yields to leakage prevention
+
+`grouped_multilabel_folds` balances labels across folds, but a document cluster
+is never split across folds even when that leaves a fold with zero support for
+a rare label. `require_all_labels_in_every_outer_fold` exists as an opt-in
+guard; with 96 documents and labels as rare as `Cultural_identity` (33) and
+`Public_opinion` (46), forcing full support would either leak clusters or
+reduce the number of usable outer folds.
+
+Rejected: dropping rare-label rows to make stratification easy, and merging
+clusters to satisfy label balance.

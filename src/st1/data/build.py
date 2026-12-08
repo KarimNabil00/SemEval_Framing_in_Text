@@ -199,7 +199,9 @@ def dataset_stats(df: pd.DataFrame) -> dict:
         for label in LABELS
     }
     n_paras = len(labeled)
-    words = labeled["text"].map(lambda t: len(str(t).split()))
+    # Word-length statistics describe the input text, so use every row. On the
+    # unlabelled dev/test splits ``labeled`` is empty and would report zeros.
+    words = df["text"].map(lambda t: len(str(t).split()))
 
     stats = {
         "rows": int(len(df)),
