@@ -1,0 +1,155 @@
+11:54:02 | INFO    | experiment: e5_xlmr_docaux
+11:54:02 | INFO    | data:       /kaggle/working/repo/data/processed/en_st1_train.parquet
+11:54:02 | INFO    | run dir:    /kaggle/working/repo/runs/20261210-115402_e5_xlmr_docaux
+11:54:02 | INFO    | fold 1/5: 840 train / 196 val paragraphs (20 docs)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2725.64it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+11:54:10 | INFO    | positive-class weights: min=2.078 max=4.000
+11:54:10 | INFO    | doc_aux enabled, weight=0.30
+11:54:34 | INFO    | epoch 1/8 train_loss=0.8917 val_AP=0.1335 val_best_micro_f1=0.2022
+11:54:57 | INFO    | epoch 2/8 train_loss=0.7064 val_AP=0.2178 val_best_micro_f1=0.3101
+11:55:20 | INFO    | epoch 3/8 train_loss=0.5990 val_AP=0.2983 val_best_micro_f1=0.3766
+11:55:42 | INFO    | epoch 4/8 train_loss=0.5176 val_AP=0.2318 val_best_micro_f1=0.3292
+11:56:05 | INFO    | epoch 5/8 train_loss=0.4693 val_AP=0.2501 val_best_micro_f1=0.3227
+11:56:05 | INFO    | early stopping at epoch 5 (best 3)
+11:56:06 | INFO    | fold 1: micro-F1=0.3756 macro-F1=0.3003
+11:56:06 | INFO    | fold 2/5: 839 train / 197 val paragraphs (19 docs)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2595.93it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+11:56:08 | INFO    | positive-class weights: min=2.335 max=4.000
+11:56:08 | INFO    | doc_aux enabled, weight=0.30
+11:56:31 | INFO    | epoch 1/8 train_loss=0.8791 val_AP=0.1517 val_best_micro_f1=0.2780
+11:56:54 | INFO    | epoch 2/8 train_loss=0.7165 val_AP=0.2781 val_best_micro_f1=0.3378
+11:57:17 | INFO    | epoch 3/8 train_loss=0.6049 val_AP=0.3378 val_best_micro_f1=0.4139
+11:57:40 | INFO    | epoch 4/8 train_loss=0.5365 val_AP=0.3651 val_best_micro_f1=0.4000
+11:58:03 | INFO    | epoch 5/8 train_loss=0.4813 val_AP=0.3884 val_best_micro_f1=0.4196
+11:58:26 | INFO    | epoch 6/8 train_loss=0.4398 val_AP=0.3933 val_best_micro_f1=0.4076
+11:58:48 | INFO    | epoch 7/8 train_loss=0.4010 val_AP=0.3977 val_best_micro_f1=0.4305
+11:59:11 | INFO    | epoch 8/8 train_loss=0.3814 val_AP=0.4021 val_best_micro_f1=0.4207
+11:59:12 | INFO    | fold 2: micro-F1=0.3974 macro-F1=0.2877
+11:59:12 | INFO    | fold 3/5: 785 train / 251 val paragraphs (19 docs)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2608.07it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+11:59:14 | INFO    | positive-class weights: min=2.032 max=4.000
+11:59:14 | INFO    | doc_aux enabled, weight=0.30
+11:59:36 | INFO    | epoch 1/8 train_loss=0.8749 val_AP=0.0937 val_best_micro_f1=0.1649
+11:59:58 | INFO    | epoch 2/8 train_loss=0.7562 val_AP=0.2053 val_best_micro_f1=0.2707
+12:00:20 | INFO    | epoch 3/8 train_loss=0.6088 val_AP=0.2211 val_best_micro_f1=0.3161
+12:00:42 | INFO    | epoch 4/8 train_loss=0.5264 val_AP=0.2342 val_best_micro_f1=0.3220
+12:01:04 | INFO    | epoch 5/8 train_loss=0.4594 val_AP=0.2484 val_best_micro_f1=0.3256
+12:01:26 | INFO    | epoch 6/8 train_loss=0.4136 val_AP=0.2412 val_best_micro_f1=0.3313
+12:01:48 | INFO    | epoch 7/8 train_loss=0.3807 val_AP=0.2368 val_best_micro_f1=0.3281
+12:01:48 | INFO    | early stopping at epoch 7 (best 5)
+12:01:49 | INFO    | fold 3: micro-F1=0.3055 macro-F1=0.2436
+12:01:49 | INFO    | fold 4/5: 835 train / 201 val paragraphs (19 docs)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2599.94it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+12:01:51 | INFO    | positive-class weights: min=2.070 max=4.000
+12:01:51 | INFO    | doc_aux enabled, weight=0.30
+12:02:14 | INFO    | epoch 1/8 train_loss=0.8738 val_AP=0.1935 val_best_micro_f1=0.2679
+12:02:37 | INFO    | epoch 2/8 train_loss=0.6755 val_AP=0.2547 val_best_micro_f1=0.3238
+12:03:00 | INFO    | epoch 3/8 train_loss=0.5837 val_AP=0.2650 val_best_micro_f1=0.3591
+12:03:22 | INFO    | epoch 4/8 train_loss=0.5114 val_AP=0.2576 val_best_micro_f1=0.3357
+12:03:45 | INFO    | epoch 5/8 train_loss=0.4507 val_AP=0.2594 val_best_micro_f1=0.3459
+12:03:45 | INFO    | early stopping at epoch 5 (best 3)
+12:03:46 | INFO    | fold 4: micro-F1=0.2646 macro-F1=0.1687
+12:03:46 | INFO    | fold 5/5: 845 train / 191 val paragraphs (19 docs)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2610.00it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+12:03:48 | INFO    | positive-class weights: min=2.135 max=4.000
+12:03:48 | INFO    | doc_aux enabled, weight=0.30
+12:04:11 | INFO    | epoch 1/8 train_loss=0.8703 val_AP=0.1388 val_best_micro_f1=0.1891
+12:04:34 | INFO    | epoch 2/8 train_loss=0.6949 val_AP=0.2112 val_best_micro_f1=0.3072
+12:04:57 | INFO    | epoch 3/8 train_loss=0.5907 val_AP=0.2407 val_best_micro_f1=0.2921
+12:05:21 | INFO    | epoch 4/8 train_loss=0.5086 val_AP=0.2531 val_best_micro_f1=0.3408
+12:05:44 | INFO    | epoch 5/8 train_loss=0.4518 val_AP=0.2315 val_best_micro_f1=0.3350
+12:06:07 | INFO    | epoch 6/8 train_loss=0.3993 val_AP=0.2499 val_best_micro_f1=0.3437
+12:06:07 | INFO    | early stopping at epoch 6 (best 4)
+12:06:07 | INFO    | fold 5: micro-F1=0.3005 macro-F1=0.2304
+12:06:10 | INFO    | OOF: micro-F1=0.3452 macro-F1=0.2860 (tuned, was 0.3297 at 0.5)
+12:06:10 | INFO    | done: micro-F1=0.3452 macro-F1=0.2860

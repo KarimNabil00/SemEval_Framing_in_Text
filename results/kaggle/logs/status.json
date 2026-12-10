@@ -1,0 +1,27 @@
+{
+  "e2_xlmr_para": {
+    "rc": 0,
+    "minutes": 6.9,
+    "oof": "OOF: micro-F1=0.3940 macro-F1=0.3448 (tuned, was 0.3934 at 0.5)"
+  },
+  "e3_xlmr_title": {
+    "rc": 0,
+    "minutes": 8.2,
+    "oof": "OOF: micro-F1=0.3915 macro-F1=0.3461 (tuned, was 0.3678 at 0.5)"
+  },
+  "e4_xlmr_ctx": {
+    "rc": 0,
+    "minutes": 12.1,
+    "oof": "OOF: micro-F1=0.3514 macro-F1=0.2912 (tuned, was 0.3305 at 0.5)"
+  },
+  "e5_xlmr_docaux": {
+    "rc": 0,
+    "minutes": 12.2,
+    "oof": "OOF: micro-F1=0.3452 macro-F1=0.2860 (tuned, was 0.3297 at 0.5)"
+  },
+  "e6_roberta_ctx": {
+    "rc": 0,
+    "minutes": 9.5,
+    "oof": "OOF: micro-F1=0.3917 macro-F1=0.3461 (tuned, was 0.3591 at 0.5)"
+  }
+}

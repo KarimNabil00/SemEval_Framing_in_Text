@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "paths": {
+    "data_root": null,
+    "processed": "data/processed",
+    "runs": "runs"
+  },
+  "data": {
+    "lang": "EN",
+    "text_source": "with_paragraphs",
+    "max_length": 384
+  },
+  "model": {
+    "type": "encoder",
+    "name": "FacebookAI/xlm-roberta-base",
+    "dropout": 0.1
+  },
+  "context": {
+    "mode": "title_neighbours",
+    "window": 1
+  },
+  "train": {
+    "epochs": 8,
+    "lr": 2e-05,
+    "batch_size": 4,
+    "eval_batch_size": 16,
+    "grad_accum": 4,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "pos_weight_power": 0.5,
+    "pos_weight_max": 4.0,
+    "early_stopping_patience": 2,
+    "checkpoint_threshold": 0.25,
+    "num_folds": 5,
+    "fp16": true
+  },
+  "thresholds": {
+    "grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "per_label_min_positives": 50,
+    "tune_on": "oof"
+  },
+  "nested": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "seeds": [
+      42
+    ],
+    "cluster_documents": true,
+    "cluster_jaccard": 0.4,
+    "cluster_min_shared": 2,
+    "audit_max_hash_document_frequency": 2,
+    "audit_max_cluster_size": 10,
+    "audit_strict": false,
+    "require_audit_pass": true,
+    "allow_audit_violations": false,
+    "split_stratify": true,
+    "outer_n_restarts": 20,
+    "inner_n_restarts": 20,
+    "require_all_labels_in_every_outer_fold": false,
+    "candidate_selection_metric": "micro_f1",
+    "candidate_selection_tiebreak": [
+      "macro_f1",
+      "name"
+    ],
+    "calibration": {
+      "grid": null,
+      "min_positives": 10,
+      "fallback_threshold": 0.5,
+      "objective": "micro_f1",
+      "max_passes": 2
+    },
+    "fixed_epoch": {
+      "aggregation": "median",
+      "minimum": 1
+    },
+    "bootstrap": {
+      "n_resamples": 2000,
+      "confidence": 0.95,
+      "unit": "cluster",
+      "seed": 42
+    },
+    "final_fit": {
+      "enabled": false,
+      "calibration": "median_outer"
+    }
+  },
+  "experiment": "e4_xlmr_ctx"
+}

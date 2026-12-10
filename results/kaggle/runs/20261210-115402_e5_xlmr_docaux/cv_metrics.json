@@ -1,0 +1,81 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "micro_f1": 0.3756019261637239,
+      "macro_f1": 0.30028613404340804,
+      "n_examples": 196
+    },
+    {
+      "fold": 1,
+      "micro_f1": 0.3974358974358974,
+      "macro_f1": 0.2877278434941574,
+      "n_examples": 197
+    },
+    {
+      "fold": 2,
+      "micro_f1": 0.3055198973042362,
+      "macro_f1": 0.2435913971092311,
+      "n_examples": 251
+    },
+    {
+      "fold": 3,
+      "micro_f1": 0.26459143968871596,
+      "macro_f1": 0.16865790855264537,
+      "n_examples": 201
+    },
+    {
+      "fold": 4,
+      "micro_f1": 0.3004694835680751,
+      "macro_f1": 0.2303804529438195,
+      "n_examples": 191
+    }
+  ],
+  "oof_at_0.5": {
+    "micro_f1": 0.3296634161686065,
+    "macro_f1": 0.281059595908661,
+    "n_examples": 1036
+  },
+  "oof_tuned": {
+    "micro_f1": 0.34524384355383875,
+    "macro_f1": 0.2859759415937884,
+    "n_examples": 1036
+  },
+  "thresholds": {
+    "thresholds": [
+      0.35,
+      0.3,
+      0.25,
+      0.35,
+      0.3,
+      0.5,
+      0.3,
+      0.4,
+      0.8,
+      0.35,
+      0.2,
+      0.25,
+      0.35,
+      0.3
+    ],
+    "micro_f1": 0.34524384355383875,
+    "min_positives": 50,
+    "positives": {
+      "Capacity_and_resources": 77,
+      "Crime_and_punishment": 77,
+      "Cultural_identity": 33,
+      "Economic": 82,
+      "External_regulation_and_reputation": 76,
+      "Fairness_and_equality": 61,
+      "Health_and_safety": 106,
+      "Legality_Constitutionality_and_jurisprudence": 72,
+      "Morality": 63,
+      "Policy_prescription_and_evaluation": 83,
+      "Political": 181,
+      "Public_opinion": 46,
+      "Quality_of_life": 103,
+      "Security_and_defense": 184
+    }
+  },
+  "num_folds": 5
+}
