@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import zipfile
 from pathlib import Path
 
@@ -42,3 +43,29 @@ def check_submission_zip(zip_path: str | Path) -> dict:
             raise ValueError("The prediction file inside the zip is empty")
 
     return {"zip": str(zip_path), "file": name, "size_bytes": zip_path.stat().st_size}
+
+
+def verify_submission_zip(
+    zip_path: str | Path,
+    *,
+    expected_name: str,
+    expected_bytes: bytes | None = None,
+) -> dict:
+    """Assert the ZIP holds exactly one member with the expected name/bytes."""
+    zip_path = Path(zip_path)
+    with zipfile.ZipFile(zip_path) as archive:
+        names = [name for name in archive.namelist() if not name.endswith("/")]
+        if names != [expected_name]:
+            raise ValueError(
+                f"Expected exactly one member named {expected_name!r}, found {names}"
+            )
+        payload = archive.read(expected_name)
+    if expected_bytes is not None and payload != expected_bytes:
+        raise ValueError(
+            "Packaged predictions differ from the validated TSV bytes"
+        )
+    return {
+        "file": expected_name,
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "size_bytes": len(payload),
+    }

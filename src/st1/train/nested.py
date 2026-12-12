@@ -13,12 +13,16 @@ prediction artifact has been written and hashed.
 from __future__ import annotations
 
 import datetime as _dt
+import os
 import platform
+import shutil
 import statistics
+import uuid
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from importlib import metadata
+from numbers import Integral
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -48,6 +52,8 @@ from st1.eval.reporting import (
     evaluate_predictions,
     threshold_stability_table,
 )
+from st1.infer.predict import inference_config_sha256
+from st1.models.encoder import resolved_max_length
 from st1.train.artifacts import (
     ArtifactMismatchError,
     load_json,
@@ -504,6 +510,16 @@ def prepare_nested_data(
     labeled = canonical.loc[mask].reset_index(drop=True)
     if labeled.empty:
         raise ValueError("no labelled rows available for nested evaluation")
+    if "is_labeled" in labeled.columns and not labeled["is_labeled"].astype(bool).all():
+        raise ValueError("nested evaluation received unlabelled rows after filtering")
+    if "split" in labeled.columns:
+        splits = labeled["split"].astype(str).str.lower()
+        non_train = sorted(set(splits) - {"train"})
+        if non_train:
+            raise ValueError(
+                "nested evaluation only accepts training-split rows; found "
+                f"split values {non_train}"
+            )
 
     validate_row_identity(labeled)
 
@@ -842,7 +858,9 @@ class DefaultTrainer:
             import joblib
 
             return joblib.load(handle.path).predict_proba(texts)
-        max_length = int(handle.candidate.config.get("data", {}).get("max_length", 256))
+        from st1.models.encoder import resolved_max_length
+
+        max_length = resolved_max_length(handle.candidate.config)
         return predict_texts(handle.path, texts, max_length=max_length)
 
 
@@ -1473,6 +1491,7 @@ def _files_under(path: str | Path) -> list[Path]:
 
 _ROOT_ARTIFACT_NAMES = (
     "config.json",
+    "inference_config.json",
     "cluster_audit.json",
     "dataset_manifest.json",
     "split_manifest.parquet",
@@ -1481,6 +1500,7 @@ _ROOT_ARTIFACT_NAMES = (
     "nested_metrics.json",
     "per_label_outer.csv",
     "threshold_stability.csv",
+    "git_sha.txt",
 )
 
 
@@ -1687,6 +1707,7 @@ def _build_manifest(
         inner_folds=settings.inner_folds,
         split_manifest_sha256=split_hash,
         artifacts=artifacts,
+        final_fit_status=state.get("final_fit"),
         status=status,
         failure=failure,
     )
@@ -1765,23 +1786,28 @@ def _deployment_threshold_artifact(
     candidate: CandidateSpec,
     settings: NestedSettings,
     trainer: Trainer,
-    run_dir: Path,
+    output_root: Path,
     fixed_epochs: int,
+    seed: int,
+    *,
+    run_id: str,
 ) -> ThresholdArtifact:
-    n_clusters = len(pd.unique(nested.groups))
-    folds = 3 if n_clusters >= 3 else 2
-    if folds < 2:
-        raise ValueError("deployment calibration needs at least two clusters")
+    folds = _validate_deployment_cv_sources(nested)
     deployment = replace(settings, outer_folds=folds)
-    splits = build_outer_splits(nested, deployment, seed=settings.seeds[0])
+    # The deployment split must follow the seed the run was launched with, not
+    # ``settings.seeds[0]``. Multi-seed runs otherwise calibrate on a different
+    # partition than the one they report.
+    splits = build_outer_splits(nested, deployment, seed=seed)
     oof = np.zeros((len(nested.frame), len(LABELS)), dtype=float)
+    source_hashes: dict[str, str] = {}
     for index, split in enumerate(splits):
         handle = trainer.fit_fixed(
             candidate,
             nested.frame.iloc[split.train_idx],
             fixed_epochs,
-            run_dir / "deployment_cv" / f"fold_{index:02d}",
+            output_root / "deployment_cv" / f"fold_{index:02d}",
         )
+        source_hashes[f"deployment_cv/fold_{index:02d}/model"] = sha256_path(handle.path)
         probabilities = _validate_probabilities(
             trainer.predict_proba(handle, nested.frame.iloc[split.val_idx]),
             len(split.val_idx),
@@ -1798,7 +1824,227 @@ def _deployment_threshold_artifact(
         max_passes=settings.calibration_max_passes,
         calibrated_on="deployment_cv",
     )
-    return calibration.to_artifact(run_id=run_dir.name)
+    return calibration.to_artifact(
+        run_id=run_id,
+        candidate=candidate.name,
+        source_folds=tuple(range(len(splits))),
+        source_artifact_hashes=source_hashes,
+    )
+
+
+MIN_FINAL_CALIBRATION_FOLDS = 2
+
+
+def _final_calibration_sources(
+    threshold_artifacts: Sequence[ThresholdArtifact],
+    selected_names: Sequence[str],
+    final_name: str,
+    run_dir: Path,
+) -> tuple[list[ThresholdArtifact], tuple[int, ...], dict[str, str]]:
+    """Collect per-fold artifacts that genuinely belong to the deployed candidate.
+
+    Thresholds from different candidates must never be averaged: they were
+    selected against different inner OOF partitions and model fits. Fold
+    selection is by the recorded ``selected_candidate`` for that outer fold.
+    """
+    if len(threshold_artifacts) != len(selected_names):
+        raise ValueError(
+            "final-fit calibration needs one threshold artifact per outer fold "
+            f"(got {len(threshold_artifacts)} artifacts for {len(selected_names)} selections)"
+        )
+    eligible: list[tuple[int, ThresholdArtifact]] = []
+    for index, (name, artifact) in enumerate(
+        zip(selected_names, threshold_artifacts, strict=True)
+    ):
+        if name != final_name:
+            continue
+        if artifact.candidate is not None and artifact.candidate != final_name:
+            raise ValueError(
+                f"outer fold {index} threshold artifact records candidate "
+                f"{artifact.candidate!r} but the deployed candidate is {final_name!r}"
+            )
+        if artifact.calibrated_on != "inner_oof":
+            raise ValueError(
+                f"outer fold {index} threshold artifact claims calibration source "
+                f"{artifact.calibrated_on!r}; final median_outer calibration requires "
+                "inner_oof provenance"
+            )
+        eligible.append((index, artifact))
+
+    if len(eligible) < MIN_FINAL_CALIBRATION_FOLDS:
+        counts = Counter(selected_names)
+        raise ValueError(
+            f"final-fit calibration for candidate {final_name!r} has "
+            f"{len(eligible)} eligible outer fold(s); at least "
+            f"{MIN_FINAL_CALIBRATION_FOLDS} are required. Refusing to mix "
+            f"thresholds across candidates; selection counts: {dict(counts)}"
+        )
+
+    source_folds = tuple(index for index, _ in eligible)
+    source_hashes: dict[str, str] = {}
+    for index in source_folds:
+        path = run_dir / "outer" / f"outer_{index:02d}" / "thresholds.json"
+        # Provenance is only useful when every claimed source is present. A
+        # missing threshold file is an integrity failure, not an omission.
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"final-fit calibration source for outer fold {index} is missing: {path}"
+            )
+        source_hashes[_relative(run_dir, path)] = sha256_file(path)
+    return [artifact for _, artifact in eligible], source_folds, source_hashes
+
+
+def _select_final_candidate(selected_names: Sequence[str]) -> str:
+    """Deployed candidate: modal fold winner, alphabetical tie-break.
+
+    This is the same deterministic policy used before Phase 1.2. It is kept in a
+    helper so tests can pin the tie behaviour independently of trainer details.
+    """
+    if not selected_names:
+        raise ValueError("no outer selection records available for the final fit")
+    counts = Counter(selected_names)
+    return sorted(counts, key=lambda name: (-counts[name], name))[0]
+
+
+def _candidate_consistent_epochs(
+    selected_names: Sequence[str],
+    fixed_epochs: Sequence[int],
+    final_name: str,
+    *,
+    minimum: int = MIN_FINAL_CALIBRATION_FOLDS,
+) -> int:
+    """Aggregate epoch counts only from folds that selected ``final_name``.
+
+    Policy: median of the eligible per-fold ``fixed_epochs`` values, rounded to
+    the nearest integer and clamped to at least 1. A candidate that won fewer
+    than ``minimum`` folds is not a valid deployment target, and missing,
+    non-integer, boolean or non-positive epochs are hard errors. Folds whose
+    winner was another candidate never contribute an epoch count.
+    """
+    if len(selected_names) != len(fixed_epochs):
+        raise ValueError(
+            "final-fit epochs need one value per outer fold "
+            f"(got {len(fixed_epochs)} epochs for {len(selected_names)} selections)"
+        )
+    candidate_values = [
+        value
+        for name, value in zip(selected_names, fixed_epochs, strict=True)
+        if name == final_name
+    ]
+    if len(candidate_values) < minimum:
+        counts = Counter(selected_names)
+        raise ValueError(
+            f"final-fit epochs for candidate {final_name!r} have "
+            f"{len(candidate_values)} eligible outer fold(s); at least {minimum} are "
+            f"required. Refusing to borrow epochs from other candidates; "
+            f"selection counts: {dict(counts)}"
+        )
+    invalid = [
+        value
+        for value in candidate_values
+        if isinstance(value, bool) or not isinstance(value, Integral) or int(value) < 1
+    ]
+    if invalid:
+        raise ValueError(
+            f"candidate {final_name!r} has invalid fixed_epochs values: {invalid!r}"
+        )
+    eligible = [int(value) for value in candidate_values]
+    return max(1, int(round(statistics.median(eligible))))
+
+
+def _remove_path(path: str | Path) -> None:
+    path = Path(path)
+    if path.is_symlink() or path.is_file():
+        path.unlink(missing_ok=True)
+    elif path.is_dir():
+        shutil.rmtree(path, ignore_errors=True)
+
+
+def _publish_staged(
+    staged: Sequence[tuple[Path, Path]],
+    *,
+    remove_conflicts: Sequence[Path] = (),
+) -> None:
+    """Backup-then-replace a group of staged final-fit paths.
+
+    A group of files cannot be replaced as one atomic operation. Each existing
+    target is renamed to a unique backup, staged files are moved into place, and
+    backups are deleted only after every move succeeds. Any failure removes the
+    files published by this attempt and restores the previous set.
+    """
+    backups: list[tuple[Path, Path]] = []
+    published: list[Path] = []
+    try:
+        for temp, final in staged:
+            if not temp.exists():
+                raise FileNotFoundError(f"staged final-fit artifact is missing: {temp}")
+            final.parent.mkdir(parents=True, exist_ok=True)
+            if final.exists():
+                backup = final.with_name(
+                    f".{final.name}.bak-{os.getpid()}-{uuid.uuid4().hex}"
+                )
+                os.replace(final, backup)
+                backups.append((backup, final))
+            os.replace(temp, final)
+            published.append(final)
+        for conflict in remove_conflicts:
+            conflict = Path(conflict)
+            if conflict.exists():
+                backup = conflict.with_name(
+                    f".{conflict.name}.bak-{os.getpid()}-{uuid.uuid4().hex}"
+                )
+                os.replace(conflict, backup)
+                backups.append((backup, conflict))
+    except BaseException:
+        for path in reversed(published):
+            _remove_path(path)
+        for backup, final in reversed(backups):
+            if backup.exists():
+                os.replace(backup, final)
+        raise
+    else:
+        for backup, _ in backups:
+            _remove_path(backup)
+
+
+def _invalidate_final_artifacts(run_dir: Path, state: dict) -> None:
+    """Remove stale final-fit outputs before a resumed attempt.
+
+    Only final-fit artifacts are touched; outer/inner evaluation artifacts and
+    unrelated files are left alone. The state artifact registry is pruned at the
+    same time so a later manifest cannot claim the removed files.
+    """
+    run_dir = Path(run_dir)
+    targets = (
+        run_dir / "model",
+        run_dir / "model.joblib",
+        run_dir / "inference_config.json",
+        run_dir / "st1_meta.json",
+        run_dir / "deployment_cv",
+        run_dir / ".final_fit.staging",
+    )
+    for target in targets:
+        _remove_path(target)
+    prefixes = (
+        "model/",
+        "model.joblib",
+        "inference_config.json",
+        "st1_meta.json",
+        "deployment_cv/",
+    )
+    artifacts = state.get("artifacts", {})
+    for relative in list(artifacts):
+        if relative.startswith(prefixes):
+            del artifacts[relative]
+
+
+def _validate_deployment_cv_sources(nested: NestedData) -> int:
+    """Fail before expensive training when deployment CV cannot be built."""
+    n_clusters = len(pd.unique(nested.groups))
+    folds = 3 if n_clusters >= 3 else 2
+    if folds < 2:
+        raise ValueError("deployment calibration needs at least two clusters")
+    return folds
 
 
 def fit_final_model(
@@ -1810,45 +2056,118 @@ def fit_final_model(
     fixed_epochs: Sequence[int],
     trainer: Trainer,
     run_dir: str | Path,
+    *,
+    seed: int,
 ) -> dict:
-    """Fit the deployment model. Never contributes to the nested estimate."""
+    """Fit the deployment model. Never contributes to the nested estimate.
+
+    All candidate/epoch/calibration eligibility checks run before the expensive
+    final fit. The model, thresholds, inference config and metadata are written
+    into a private staging directory and published together only after they are
+    complete, so a failed final fit cannot leave apparently valid partial output.
+    """
     run_dir = Path(run_dir)
-    if not selected_names:
-        raise ValueError("no outer selection records available for the final fit")
-    counts = Counter(selected_names)
-    final_name = sorted(counts, key=lambda name: (-counts[name], name))[0]
+    final_name = _select_final_candidate(selected_names)
     candidate = next((item for item in candidates if item.name == final_name), None)
     if candidate is None:
         raise ValueError(f"selected candidate {final_name!r} is not in the candidate set")
 
-    if fixed_epochs:
-        final_epochs = max(1, int(round(statistics.median(list(fixed_epochs)))))
-    else:  # pragma: no cover - defensive
-        final_epochs = 1
-    if not trainer.is_epoch_based(candidate):
-        final_epochs = 1
-
-    handle = trainer.fit_fixed(candidate, nested.frame, final_epochs, run_dir)
-
-    if settings.final_fit_calibration == "deployment_cv":
-        artifact = _deployment_threshold_artifact(
-            nested, candidate, settings, trainer, run_dir, final_epochs
+    if trainer.is_epoch_based(candidate):
+        final_epochs = _candidate_consistent_epochs(
+            selected_names, fixed_epochs, candidate.name
         )
     else:
-        artifact = median_threshold_artifact(threshold_artifacts, run_id=run_dir.name)
+        final_epochs = 1
 
-    write_threshold_artifact(run_dir / "thresholds.json", artifact)
-    metadata = {
-        "schema_version": "st1.nested.final.v1",
-        "run_id": run_dir.name,
-        "candidate": candidate.name,
-        "fixed_epochs": int(final_epochs),
-        "calibration": settings.final_fit_calibration,
-        "model_artifact": handle.path.name,
-        "model_artifact_id": sha256_path(handle.path),
-        "threshold_artifact_id": sha256_json(artifact.to_json()),
-    }
-    write_json_atomic(run_dir / "st1_meta.json", metadata)
+    # Validate every calibration source and compute median_outer thresholds
+    # before training. deployment_cv validates its split prerequisites here too.
+    deployment_folds: int | None = None
+    artifact: ThresholdArtifact | None = None
+    if settings.final_fit_calibration == "deployment_cv":
+        deployment_folds = _validate_deployment_cv_sources(nested)
+    else:
+        # ``median_outer`` may only combine thresholds that were produced for
+        # the candidate actually deployed. Different candidates own different
+        # inner-OOF partitions, so mixing them would misstate provenance.
+        sources, source_folds, source_hashes = _final_calibration_sources(
+            threshold_artifacts, selected_names, candidate.name, run_dir
+        )
+        artifact = median_threshold_artifact(
+            sources,
+            run_id=run_dir.name,
+            source_artifact_hashes=source_hashes,
+            candidate=candidate.name,
+            source_folds=source_folds,
+        )
+
+    staging = run_dir / ".final_fit.staging"
+    _remove_path(staging)
+    staging.mkdir(parents=True, exist_ok=True)
+    try:
+        # ``config.json`` records the base nested protocol, not the selected
+        # candidate. Persist the candidate's resolved config separately so that
+        # inference uses the same context mode and max_length the encoder was
+        # trained with (e.g. title_neighbours / 384 for E6).
+        write_json_atomic(staging / "inference_config.json", candidate.config)
+        handle = trainer.fit_fixed(candidate, nested.frame, final_epochs, staging)
+
+        if deployment_folds is not None:
+            artifact = _deployment_threshold_artifact(
+                nested,
+                candidate,
+                settings,
+                trainer,
+                staging,
+                final_epochs,
+                seed,
+                run_id=run_dir.name,
+            )
+        if artifact is None:  # pragma: no cover - defensive
+            raise RuntimeError("final calibration produced no threshold artifact")
+
+        write_threshold_artifact(staging / "thresholds.json", artifact)
+        metadata = {
+            "schema_version": "st1.nested.final.v1",
+            "run_id": run_dir.name,
+            "candidate": candidate.name,
+            "fixed_epochs": int(final_epochs),
+            "epoch_source_folds": [
+                index
+                for index, name in enumerate(selected_names)
+                if name == candidate.name
+            ],
+            "calibration": settings.final_fit_calibration,
+            "calibration_source_folds": [int(index) for index in artifact.source_folds],
+            "calibration_source_hashes": dict(artifact.source_artifact_hashes),
+            "threshold_calibrated_on": artifact.calibrated_on,
+            "model_artifact": handle.path.name,
+            "model_artifact_id": sha256_path(handle.path),
+            "threshold_artifact_id": sha256_json(artifact.to_json()),
+            "inference_config": "inference_config.json",
+            "inference_config_id": inference_config_sha256(candidate.config),
+            "context_mode": candidate.config.get("context", {}).get("mode", "paragraph"),
+            "max_length": resolved_max_length(candidate.config),
+            "seed": int(seed),
+        }
+        write_json_atomic(staging / "st1_meta.json", metadata)
+
+        staged = [
+            (handle.path, run_dir / handle.path.name),
+            (staging / "inference_config.json", run_dir / "inference_config.json"),
+            (staging / "thresholds.json", run_dir / "thresholds.json"),
+            (staging / "st1_meta.json", run_dir / "st1_meta.json"),
+        ]
+        conflicts = [
+            run_dir / ("model.joblib" if handle.path.name == "model" else "model")
+        ]
+        if deployment_folds is not None:
+            staged.append((staging / "deployment_cv", run_dir / "deployment_cv"))
+        else:
+            conflicts.append(run_dir / "deployment_cv")
+        _publish_staged(staged, remove_conflicts=conflicts)
+    finally:
+        _remove_path(staging)
+
     log.info("final inference model: candidate=%s epochs=%d", candidate.name, final_epochs)
     return metadata
 
@@ -1915,6 +2234,7 @@ def run_nested_cv(
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     write_json_atomic(run_dir / "config.json", cfg)
+    (run_dir / "git_sha.txt").write_text(f"{git_sha()}\n", encoding="utf-8")
 
     try:
         nested = prepare_nested_data(df, cfg, settings=settings)
@@ -1955,6 +2275,7 @@ def run_nested_cv(
     )
     source_fingerprint = nested_source_fingerprint()
 
+    resumed = _state_path(run_dir).exists()
     state = _load_or_init_state(
         run_dir,
         config_hash=config_hash,
@@ -1964,6 +2285,14 @@ def run_nested_cv(
         source_fingerprint=source_fingerprint,
         resume=resume,
     )
+    # A resumed run must never expose final-fit artifacts from an earlier
+    # lifecycle. Remove them before any fold is reused so `fit_final=False`
+    # cannot silently keep a stale model/metadata, and a new `fit_final=True`
+    # starts from a clean staging state. Fresh run directories are untouched.
+    if resumed:
+        _invalidate_final_artifacts(run_dir, state)
+    state["final_fit"] = {"status": "pending" if fit_final else "not_requested"}
+    write_json_atomic(_state_path(run_dir), state)
 
     if dry_run:
         _register_all_artifacts(
@@ -2419,16 +2748,51 @@ def run_nested_cv(
 
     final_metadata = None
     if fit_final:
-        final_metadata = fit_final_model(
-            nested,
-            settings,
-            candidates,
-            threshold_artifacts,
-            selected_names,
-            fixed_epochs_used,
-            trainer,
-            run_dir,
-        )
+        try:
+            final_metadata = fit_final_model(
+                nested,
+                settings,
+                candidates,
+                threshold_artifacts,
+                selected_names,
+                fixed_epochs_used,
+                trainer,
+                run_dir,
+                seed=seed,
+            )
+        except Exception as exc:  # noqa: BLE001 - persist then re-raise
+            state["last_error"] = f"{type(exc).__name__}: {exc}"
+            state["final_fit"] = {
+                "status": "failed",
+                "error": state["last_error"],
+            }
+            write_json_atomic(_state_path(run_dir), state)
+            try:
+                failure_manifest = _build_manifest(
+                    run_dir=run_dir,
+                    cfg=cfg,
+                    nested=nested,
+                    settings=settings,
+                    candidates=candidates,
+                    config_hash=config_hash,
+                    split_hash=split_hash,
+                    source_fingerprint=source_fingerprint,
+                    data_path=data_path,
+                    state=state,
+                    status="failed",
+                    failure=state["last_error"],
+                )
+                write_json_atomic(run_dir / "manifest.json", failure_manifest)
+            except Exception:  # noqa: BLE001 - never mask the original failure
+                log.exception("could not write the final-fit failure manifest")
+            raise
+        state["final_fit"] = {
+            "status": "complete",
+            "candidate": final_metadata["candidate"],
+            "model_artifact": final_metadata["model_artifact"],
+            "inference_config_id": final_metadata["inference_config_id"],
+        }
+        write_json_atomic(_state_path(run_dir), state)
 
     include_deployment_cv = (
         final_metadata is not None

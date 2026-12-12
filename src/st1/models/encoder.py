@@ -57,6 +57,16 @@ def compute_pos_weight(
     return weights.astype(np.float32)
 
 
+def _max_length(cfg: dict) -> int:
+    """Single source of truth for the tokenizer truncation length.
+
+    ``data.max_length`` wins, then the legacy ``train.max_length``, then 256.
+    Kept model-agnostic so inference can resolve it before loading a model.
+    """
+    train_cfg = cfg.get("train", {})
+    return int(cfg.get("data", {}).get("max_length", train_cfg.get("max_length", 256)))
+
+
 def _hp(cfg: dict) -> dict:
     t = cfg.get("train", {})
     power = t.get("pos_weight_power")
@@ -72,7 +82,7 @@ def _hp(cfg: dict) -> dict:
         "weight_decay": float(t.get("weight_decay", 0.01)),
         "warmup": float(t.get("warmup_ratio", 0.1)),
         # predict.py reads data.max_length, so training must use the same key
-        "max_length": int(cfg.get("data", {}).get("max_length", t.get("max_length", 256))),
+        "max_length": _max_length(cfg),
         "patience": _resolve_patience(t),
         "thr": float(t.get("checkpoint_threshold", 0.25)),
         "fp16": bool(t.get("fp16", True)),
@@ -83,6 +93,11 @@ def _hp(cfg: dict) -> dict:
         "doc_aux": bool(cfg["model"].get("doc_aux", False)),
         "doc_aux_weight": float(t.get("doc_aux_weight", 0.3)),
     }
+
+
+def resolved_max_length(cfg: dict) -> int:
+    """The single max_length resolution used by training and inference."""
+    return _max_length(cfg)
 
 
 def _micro_f1(y: np.ndarray, p: np.ndarray, thr: float) -> float:

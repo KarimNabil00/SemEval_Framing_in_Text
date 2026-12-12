@@ -6,11 +6,23 @@ Modes (the D5 ablation ladder):
   neighbours         paragraph | previous | next          (``ctx`` is an alias)
   title_neighbours   paragraph | title | previous | next
 The target paragraph is always FIRST so truncation cuts context, not the target.
+
+Preprocessing contract
+----------------------
+Training text comes from the authoritative ``*-with-paragraphs.txt`` paragraph
+column, which is whitespace-normalised (single spaces, no leading/trailing
+whitespace). Participant inference slices the *raw* article, which still holds
+CRLF, tabs and repeated spaces. To keep the tokenizer input identical, every
+model-input component is passed through :func:`st1.data.articles.normalize_ws`
+here. This is deliberately limited to the model input: stored `text`, row
+keys and output offsets are never changed.
 """
 
 from __future__ import annotations
 
 import pandas as pd
+
+from st1.data.articles import normalize_ws
 
 SEP = " | "
 _ALIASES = {
@@ -24,6 +36,15 @@ _ALIASES = {
 }
 
 
+def _model_text(value: object) -> str:
+    """Whitespace-normalise one model-input component.
+
+    Idempotent for training text (already normalised) and required for raw
+    participant slices. Never call this on offsets or the output writer path.
+    """
+    return normalize_ws(str(value))
+
+
 def build_texts(df: pd.DataFrame, mode: str = "paragraph", window: int = 1) -> list[str]:
     """One string per row of ``df``, same row order. Needs doc_id, start, text, title."""
     key = _ALIASES.get(str(mode).lower())
@@ -31,7 +52,7 @@ def build_texts(df: pd.DataFrame, mode: str = "paragraph", window: int = 1) -> l
         raise ValueError(f"Unknown context mode {mode!r}; valid: {sorted(_ALIASES)}")
 
     d = df.reset_index(drop=True)
-    texts = d["text"].astype(str).tolist()
+    texts = [_model_text(value) for value in d["text"].tolist()]
     if key == "paragraph":
         return texts
 
@@ -42,7 +63,7 @@ def build_texts(df: pd.DataFrame, mode: str = "paragraph", window: int = 1) -> l
         pos = grp.sort_values("start", kind="stable").index.tolist()
         title = ""
         if use_title and "title" in d.columns:
-            title = str(d.at[pos[0], "title"] or "").strip()
+            title = _model_text(d.at[pos[0], "title"] or "")
         for k, i in enumerate(pos):
             parts = [texts[i]]
             if title:

@@ -46,7 +46,9 @@ def sha256_path(path: str | Path) -> str:
         digest = hashlib.sha256()
         for child in sorted(path.rglob("*")):
             if child.is_file():
-                digest.update(str(child.relative_to(path)).encode("utf-8"))
+                # POSIX-normalised labels keep the digest identical when the
+                # same directory is copied between Windows and Linux.
+                digest.update(child.relative_to(path).as_posix().encode("utf-8"))
                 digest.update(b"\0")
                 digest.update(bytes.fromhex(sha256_file(child)))
         return digest.hexdigest()

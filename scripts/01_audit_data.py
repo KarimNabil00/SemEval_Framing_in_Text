@@ -28,13 +28,19 @@ def main() -> int:
     parser.add_argument("--data-root", default=None, help="Release root that contains the numbered folders")
     parser.add_argument("--lang", default="EN")
     parser.add_argument("--out", default=None, help="Optional JSON report path")
+    parser.add_argument(
+        "--sources",
+        nargs="+",
+        default=["train", "dev"],
+        help="Splits to audit; use 'train' when no dev release is mounted",
+    )
     args = parser.parse_args()
 
     cfg = load_config(None)
     data_root = resolve_data_root(cfg, args.data_root)
     log.info("data root: %s", data_root)
 
-    specs = resolve_sources(data_root, args.lang)
+    specs = resolve_sources(data_root, args.lang, sources=tuple(args.sources))
     report: dict[str, dict] = {}
 
     for name, spec in specs.items():
@@ -73,14 +79,15 @@ def main() -> int:
         for example in stats["offset_check"]["examples"][:3]:
             log.warning("  offset: %s", example)
 
-    train_counts = report["train"]["label_counts"]
-    log.info("=== label distribution (train) ===")
-    for label in LABELS:
-        count = train_counts[label]
-        share = 100 * count / max(report["train"]["paragraphs"], 1)
-        log.info("  %-48s %4d  %5.1f%%", label, count, share)
-    log.info("  %-48s %4d  %5.1f%%", "None", report["train"]["frameless_paragraphs"],
-             100 * report["train"]["frameless_rate"])
+    if "train" in report:
+        train_counts = report["train"]["label_counts"]
+        log.info("=== label distribution (train) ===")
+        for label in LABELS:
+            count = train_counts[label]
+            share = 100 * count / max(report["train"]["paragraphs"], 1)
+            log.info("  %-48s %4d  %5.1f%%", label, count, share)
+        log.info("  %-48s %4d  %5.1f%%", "None", report["train"]["frameless_paragraphs"],
+                 100 * report["train"]["frameless_rate"])
 
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=2), encoding="utf-8")

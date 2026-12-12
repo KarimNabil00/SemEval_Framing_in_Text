@@ -80,7 +80,9 @@ class ThresholdCalibration:
     score: float
 
     def to_artifact(self, *, run_id: str | None = None,
-                    source_artifact_hashes: dict[str, str] | None = None) -> ThresholdArtifact:
+                    source_artifact_hashes: dict[str, str] | None = None,
+                    candidate: str | None = None,
+                    source_folds: Sequence[int] | None = None) -> ThresholdArtifact:
         return ThresholdArtifact(
             schema_version=THRESHOLD_SCHEMA_VERSION,
             labels=self.labels,
@@ -95,6 +97,8 @@ class ThresholdCalibration:
             n_rows=int(self.n_rows),
             run_id=run_id,
             source_artifact_hashes=dict(source_artifact_hashes or {}),
+            candidate=candidate,
+            source_folds=tuple(int(index) for index in (source_folds or ())),
         )
 
 
@@ -204,9 +208,13 @@ class ThresholdArtifact:
     n_rows: int
     run_id: str | None = None
     source_artifact_hashes: dict[str, str] = field(default_factory=dict)
+    # Deployment-only provenance. Kept optional so per-fold artifacts written by
+    # the frozen nested protocol keep their existing bytes and hashes.
+    candidate: str | None = None
+    source_folds: tuple[int, ...] = ()
 
     def to_json(self) -> dict:
-        return {
+        payload = {
             "schema_version": self.schema_version,
             # Legacy loaders read the bare list under "thresholds".
             "thresholds": [float(value) for value in self.thresholds],
@@ -226,6 +234,11 @@ class ThresholdArtifact:
             "run_id": self.run_id,
             "source_artifact_hashes": dict(self.source_artifact_hashes),
         }
+        if self.candidate is not None:
+            payload["candidate"] = self.candidate
+        if self.source_folds:
+            payload["source_folds"] = [int(index) for index in self.source_folds]
+        return payload
 
     @classmethod
     def from_json(cls, payload: dict) -> ThresholdArtifact:
@@ -275,7 +288,18 @@ class ThresholdArtifact:
             n_rows=int(payload.get("n_rows", 0)),
             run_id=payload.get("run_id"),
             source_artifact_hashes=dict(payload.get("source_artifact_hashes", {})),
+            candidate=payload.get("candidate"),
+            source_folds=tuple(int(index) for index in (payload.get("source_folds") or ())),
         )
+
+
+def _merge_status(statuses: Sequence[str], support: int) -> str:
+    """Conservative status for a label after merging several artifacts."""
+    if support <= 0:
+        return "fallback_undefined"
+    if all(status == "tuned" for status in statuses):
+        return "tuned"
+    return "fallback_low_support"
 
 
 def median_threshold_artifact(
@@ -283,15 +307,51 @@ def median_threshold_artifact(
     *,
     run_id: str | None = None,
     source_artifact_hashes: dict[str, str] | None = None,
+    candidate: str | None = None,
+    source_folds: Sequence[int] | None = None,
 ) -> ThresholdArtifact:
-    """Element-wise median of several calibrated artifacts (deployment helper)."""
+    """Element-wise median of artifacts from one calibration provenance.
+
+    All inputs must share the same calibration source and fixed settings.
+    Mixing sources (for example inner OOF and deployment CV) is refused, so the
+    merged artifact can never claim a provenance its inputs do not have.
+    """
     if not artifacts:
         raise ValueError("at least one threshold artifact is required")
     for artifact in artifacts:
         if artifact.labels != tuple(LABELS):
             raise ValueError("all threshold artifacts must use the canonical LABELS order")
+
+    sources = {artifact.calibrated_on for artifact in artifacts}
+    if len(sources) != 1:
+        raise ValueError(
+            "cannot median artifacts from different calibration sources: "
+            f"{sorted(sources)}"
+        )
+    calibrated_on = sources.pop()
+
+    for field_name in ("fallback_threshold", "objective", "min_positives"):
+        values = {getattr(artifact, field_name) for artifact in artifacts}
+        if len(values) != 1:
+            raise ValueError(
+                f"cannot median artifacts with different {field_name}: {sorted(values)}"
+            )
+
     matrix = np.asarray([artifact.thresholds for artifact in artifacts], dtype=float)
     medians = np.median(matrix, axis=0)
+
+    support = {
+        label: int(sum(artifact.support.get(label, 0) for artifact in artifacts))
+        for label in LABELS
+    }
+    status = {
+        label: _merge_status(
+            [artifact.status.get(label, "fallback_undefined") for artifact in artifacts],
+            support[label],
+        )
+        for label in LABELS
+    }
+
     first = artifacts[0]
     return ThresholdArtifact(
         schema_version=THRESHOLD_SCHEMA_VERSION,
@@ -300,13 +360,15 @@ def median_threshold_artifact(
         fallback_threshold=float(first.fallback_threshold),
         objective=first.objective,
         min_positives=int(first.min_positives),
-        calibrated_on="inner_oof",
-        support=dict(first.support),
-        status=dict(first.status),
+        calibrated_on=calibrated_on,
+        support=support,
+        status=status,
         calibration_score=float(np.mean([a.calibration_score for a in artifacts])),
-        n_rows=int(np.median([a.n_rows for a in artifacts])),
+        n_rows=int(sum(a.n_rows for a in artifacts)),
         run_id=run_id,
         source_artifact_hashes=dict(source_artifact_hashes or {}),
+        candidate=candidate,
+        source_folds=tuple(int(index) for index in (source_folds or ())),
     )
 
 
