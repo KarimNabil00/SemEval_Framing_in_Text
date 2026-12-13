@@ -118,7 +118,8 @@ status). `objective` is recorded as `local_selection_objective`; the artifact
 also records `official_leaderboard_objective: "UNVERIFIED"`, because the
 leaderboard ranking rule has not been confirmed here. Legacy bare-list/dict
 files still load as `calibrated_on="legacy"` for historical runs, but they carry
-no provenance; `--require-calibration` rejects them. A missing or malformed
+no provenance, and strict inference (the default) rejects them unless
+`--allow-legacy-calibration` is passed deliberately. A missing or malformed
 artifact never falls back to 0.5 unless `--allow-default-thresholds` is passed
 explicitly. This prevents a missing or stale calibration file from silently
 degrading a submission to half-probability decisions.
@@ -138,3 +139,71 @@ reduce the number of usable outer folds.
 
 Rejected: dropping rare-label rows to make stratification easy, and merging
 clusters to satisfy label balance.
+
+## D14 — Thresholds are transferred, not re-fitted, to the deployment model
+
+The final model is trained once on the full labelled training split; there is no
+held-out set left to calibrate it on. `--fit-final` therefore has two documented
+strategies, both recorded in `st1_meta.json`:
+
+- `median_outer` combines, per label and only from outer folds that selected the
+  deployed candidate, the thresholds those folds tuned on their own inner OOF.
+  The combination is the per-label element-wise median; at least two eligible
+  folds are required. The same frozen candidate-consistent fold set supplies the
+  final epoch count.
+- `deployment_cv` re-runs a grouped cross-validation of the deployed candidate
+  over the full labelled training split with the active seed and tunes
+  thresholds on that fresh inner OOF, then trains the deployment model. This is
+  more expensive and its own OOF is no longer nested, so it is a calibration
+  aid, not a new generalization estimate.
+
+Both are transfers: the thresholds were selected for fold models of the same
+candidate and configuration family, not for the exact deployment weights. The
+assumption is that the deployed model's probability scale is close to its fold
+siblings. This is not verified against leaderboard labels and remains a stated
+limitation. Rejected: fitting thresholds on outer-validation labels (leaks), and
+silently reusing a single fold's thresholds or a bare 0.5 (D12).
+
+## D15 — Seeds are explicit, named, and separately controlled
+
+Three kinds of randomness are kept apart rather than sharing one global seed:
+
+- **split/order seeds** decide document clustering, outer/inner fold assignment
+  and any shuffling; they are part of the nested config and are covered by the
+  resume fingerprint, so changing them invalidates a resume.
+- **bootstrap seed** (`nested.bootstrap.seed`) drives confidence intervals on the
+  outer metrics only; it does not affect fitted models.
+- **training seed** drives weight init, dropout, data order and any sampled
+  regularisation inside a candidate. `--seed-index` selects which of the
+  configured `train.seeds` is used for the *deployment* fit, and the chosen
+  value is written to `st1_meta.json` and checked at inference, so a model can
+  never be scored under a different-seed config by accident.
+
+Keeping these separate means a bootstrap or split change cannot silently alter a
+deployed model, and a training-seed change cannot silently redefine the
+evaluation folds. Rejected: a single `--seed` that reseeds everything, which
+makes ablation and resume failures hard to attribute.
+
+## D16 — What "reproducible" guarantees, and what it does not
+
+Reproducibility is bounded and documented instead of implied:
+
+- Config/identity is reproducible: canonical JSON hashing (`sha256_json`, sorted
+  keys, compact separators, UTF-8), POSIX-normalised directory hashing, and
+  content fingerprints of the nested pipeline. Reformatting a file is allowed;
+  changing a value changes the hash and is rejected on resume or inference.
+- Orchestration is deterministic: given the same dataset, config, seeds and
+  artifacts, fold reuse, candidate/epoch selection (modal winner, alphabetical
+  tie-break, per-candidate median epochs) and threshold combination choose the
+  same result.
+- Bit-identical GPU training is **not** guaranteed. cuDNN/cuBLAS kernel choice,
+  atomics and library versions can change floating-point results even with fixed
+  seeds; CPU thread counts affect reduction order. The project therefore treats
+  the recorded seed, config, dependency versions, git SHA and artifact hashes as
+  the reproducible contract, not a promise of identical weights.
+- The leaderboard objective itself is recorded as
+  `official_leaderboard_objective: "UNVERIFIED"`; local selection uses inner-OOF
+  micro-F1 as a heuristic, and no local result should be read as a confirmed
+  Kaggle score.
+
+Rejected: claiming full determinism from a fixed seed alone.

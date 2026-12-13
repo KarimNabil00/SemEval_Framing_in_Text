@@ -67,16 +67,36 @@ def _find_drop(data_root: Path, prefix: str) -> Path:
         ]
     if not candidates:
         raise FileNotFoundError(f"No folder starting with {prefix!r} under {data_root}")
-    return sorted(candidates)[-1]
+    if len(candidates) > 1:
+        names = sorted(path.name for path in candidates)
+        raise ValueError(
+            f"Multiple folders start with {prefix!r} under {data_root}: {names}. "
+            "Configure the intended release root explicitly instead of guessing."
+        )
+    return candidates[0]
 
 
-def resolve_sources(data_root: Path, lang: str = "EN") -> dict[str, SourceSpec]:
-    train_root = _find_drop(data_root, "2_") / lang
-    dev_root = _find_drop(data_root, "3_") / lang
-    return {
-        "train": SourceSpec("train", lang, "train", train_root, "gold"),
-        "dev": SourceSpec("dev", lang, "dev", dev_root, "participant"),
-    }
+def resolve_sources(
+    data_root: Path,
+    lang: str = "EN",
+    sources: tuple[str, ...] = ("train", "dev"),
+) -> dict[str, SourceSpec]:
+    """Resolve only the requested splits.
+
+    The test release is not guaranteed to be mounted as ``3_*``. Callers that
+    only need the training split must not be blocked by a missing dev drop.
+    """
+    unknown = set(sources) - {"train", "dev"}
+    if unknown:
+        raise ValueError(f"Unknown source(s): {sorted(unknown)}")
+    specs: dict[str, SourceSpec] = {}
+    if "train" in sources:
+        train_root = _find_drop(data_root, "2_") / lang
+        specs["train"] = SourceSpec("train", lang, "train", train_root, "gold")
+    if "dev" in sources:
+        dev_root = _find_drop(data_root, "3_") / lang
+        specs["dev"] = SourceSpec("dev", lang, "dev", dev_root, "participant")
+    return specs
 
 
 def _build_gold(spec: SourceSpec) -> pd.DataFrame:
@@ -239,7 +259,7 @@ def build_dataset(
     sources: tuple[str, ...] = ("train", "dev"),
 ) -> dict[str, pd.DataFrame]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    specs = resolve_sources(data_root, lang)
+    specs = resolve_sources(data_root, lang, sources=tuple(sources))
     built: dict[str, pd.DataFrame] = {}
 
     for name in sources:

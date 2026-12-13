@@ -121,10 +121,10 @@ class FakeTrainer:
 
     def fit_fixed(self, candidate, train_df, epochs, output_dir):
         self.fit_fixed_calls += 1
-        output_dir = Path(output_dir)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        np.save(output_dir / "priors.npy", self._priors(train_df))
-        return ModelHandle(path=output_dir, kind="fake", candidate=candidate)
+        model_dir = Path(output_dir) / "model"
+        model_dir.mkdir(parents=True, exist_ok=True)
+        np.save(model_dir / "priors.npy", self._priors(train_df))
+        return ModelHandle(path=model_dir, kind="fake", candidate=candidate)
 
     def predict_proba(self, handle: ModelHandle, df: pd.DataFrame) -> np.ndarray:
         priors = np.load(handle.path / "priors.npy")
@@ -144,10 +144,10 @@ class InterruptingTrainer(FakeTrainer):
             raise RuntimeError("simulated interruption")
         # FakeTrainer.fit_fixed increments the counter again; keep this override
         # self-contained so the failure index is exact.
-        output_dir = Path(output_dir)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        np.save(output_dir / "priors.npy", self._priors(train_df))
-        return ModelHandle(path=output_dir, kind="fake", candidate=candidate)
+        model_dir = Path(output_dir) / "model"
+        model_dir.mkdir(parents=True, exist_ok=True)
+        np.save(model_dir / "priors.npy", self._priors(train_df))
+        return ModelHandle(path=model_dir, kind="fake", candidate=candidate)
 
 
 def _candidates() -> list[CandidateSpec]:
@@ -276,7 +276,7 @@ def test_fit_final_is_explicit_and_writes_inference_metadata(tmp_path):
     assert metadata["candidate"] == "fake_candidate"
     assert metadata["fixed_epochs"] == 3
     assert metadata["calibration"] == "median_outer"
-    assert (result.run_dir / "priors.npy").exists()
+    assert (result.run_dir / "model" / "priors.npy").exists()
     artifact = load_threshold_artifact(result.run_dir / "thresholds.json")
     assert artifact.calibrated_on == "inner_oof"
     manifest = load_json(result.manifest_path)
