@@ -1,0 +1,141 @@
+﻿experiment: model_zoo_ensemble
+schema_version: st1.zoo.experiment.v1
+seed: 42
+
+# The frozen nested protocol is inherited from configs/base.yaml. These keys
+# record and lock the ensemble experiment to the same protocol: 5 outer x 3
+# inner document-clustered folds, seed 42, inner-only selection/calibration.
+nested:
+  outer_folds: 5
+  inner_folds: 3
+  seeds: [42]
+  cluster_documents: true
+  require_audit_pass: true
+  allow_audit_violations: false
+  split_stratify: true
+  candidate_selection_metric: micro_f1
+  candidate_selection_tiebreak: [macro_f1, name]
+  calibration:
+    grid: null
+    min_positives: 10
+    fallback_threshold: 0.5
+    objective: micro_f1
+    max_passes: 2
+  bootstrap:
+    n_resamples: 2000
+    confidence: 0.95
+    unit: cluster
+    seed: 42
+
+candidates:
+  - id: e2_xlmr_para
+    config: e2_xlmr_para
+  - id: e3_xlmr_title
+    config: e3_xlmr_title
+  - id: e6_roberta_ctx
+    config: e6_roberta_ctx
+  - id: e7_deberta_v3_base
+    config: e7_deberta_v3_base
+  - id: e8_roberta_large
+    config: e8_roberta_large
+  - id: e9_electra_base
+    config: e9_electra_base
+
+resources:
+  # Resource-aware deterministic overrides. The chosen profile is recorded in
+  # experiment_config.json and every candidate reference artifact.
+  profiles:
+    t4_16gb:
+      when:
+        cuda: true
+        min_gpu_memory_gb: 12
+        max_gpu_memory_gb: 18
+      candidate_overrides:
+        e2_xlmr_para: {}
+        e3_xlmr_title: {}
+        e6_roberta_ctx: {}
+        e7_deberta_v3_base:
+          train:
+            batch_size: 4
+            grad_accum: 4
+            gradient_checkpointing: true
+            dataloader_num_workers: 2
+        e8_roberta_large:
+          train:
+            batch_size: 4
+            grad_accum: 4
+            lr: 1.0e-5
+            gradient_checkpointing: true
+            dataloader_num_workers: 2
+        e9_electra_base:
+          train:
+            batch_size: 16
+            grad_accum: 2
+            dataloader_num_workers: 2
+    low_memory_gpu:
+      when:
+        cuda: true
+        max_gpu_memory_gb: 12
+      candidate_overrides:
+        e2_xlmr_para:
+          train: {batch_size: 4, grad_accum: 4, gradient_checkpointing: true}
+        e3_xlmr_title:
+          train: {batch_size: 4, grad_accum: 4, gradient_checkpointing: true}
+        e6_roberta_ctx:
+          train: {batch_size: 2, grad_accum: 8, gradient_checkpointing: true}
+        e7_deberta_v3_base:
+          train: {batch_size: 2, grad_accum: 8, gradient_checkpointing: true}
+        e8_roberta_large:
+          train: {batch_size: 2, grad_accum: 8, lr: 1.0e-5, gradient_checkpointing: true}
+        e9_electra_base:
+          train: {batch_size: 8, grad_accum: 4, gradient_checkpointing: true}
+    cpu:
+      when:
+        cuda: false
+      candidate_overrides:
+        e2_xlmr_para:
+          train: {batch_size: 2, grad_accum: 8, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+        e3_xlmr_title:
+          train: {batch_size: 2, grad_accum: 8, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+        e6_roberta_ctx:
+          train: {batch_size: 1, grad_accum: 16, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+        e7_deberta_v3_base:
+          train: {batch_size: 2, grad_accum: 8, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+        e8_roberta_large:
+          train: {batch_size: 1, grad_accum: 16, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+        e9_electra_base:
+          train: {batch_size: 4, grad_accum: 4, fp16: false, mixed_precision: none, dataloader_num_workers: 0}
+
+ensemble:
+  selection_metric: micro_f1
+  tiebreak: [macro_f1, fewer_models, id]
+  min_models: 2
+  max_models: 3
+  include_all_pairs: true
+  include_all_triples: true
+  allow_larger_subsets: false
+  max_subset_size: 3
+  max_combinations: 128
+  weight_search:
+    enabled: true
+    step: 0.25
+    max_candidates_per_subset: 64
+    normalize: true
+    min_weight: 0.0
+    max_weight: 1.0
+    sum_tolerance: 1.0e-6
+  thresholds:
+    grid: null
+    min_positives: 10
+    fallback_threshold: 0.5
+    objective: micro_f1
+    passes: 2
+  diagnostics:
+    include_diversity: true
+    include_error_overlap: true
+
+artifacts:
+  save_checkpoints: false
+  checkpoint_policy: references_only
+  write_markdown_report: true
+  package_zip: true

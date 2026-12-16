@@ -1,0 +1,28 @@
+﻿experiment: e8_roberta_large
+model:
+  type: encoder
+  name: FacebookAI/roberta-large
+  tokenizer_name: null
+  revision: null
+  tokenizer_revision: null
+context:
+  mode: paragraph
+  window: 1
+data:
+  max_length: 256
+train:
+  epochs: 8
+  batch_size: 4
+  grad_accum: 4
+  lr: 1.0e-5
+  head_lr: 5.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  scheduler: linear
+  early_stopping_patience: 2
+  min_epochs: 4
+  fp16: true
+  mixed_precision: fp16
+  gradient_checkpointing: true
+  dataloader_num_workers: 2
+  seed: 42
