@@ -33,6 +33,23 @@ evaluation, inference and packaging are all restart-aware; the exported
 `UNVERIFIED`, and the official leaderboard objective stays `UNVERIFIED` because
 the dev/test release has no ST1 gold.
 
+Separate exploratory experiment:
+
+`model_zoo_ensemble_experiment.ipynb` is the orchestrator for the
+`exp-ensemble-model-zoo` branch (Phase A Model Zoo + Phase B ensemble). It only
+calls `scripts/09_zoo_ensemble.py` and the package modules in `src/st1/zoo/`
+and `src/st1/ensemble/`; it does not re-implement training, metrics or
+packaging. It has 14 sections covering environment/GPU, secure retrieval of the
+Kaggle Secret `GITHUB_TOKEN` for cloning the exact `exp-ensemble-model-zoo`
+branch (never embedded in a URL, command argument or artifact), Kaggle dataset
+discovery and validation, config fingerprint/resume validation, Model Zoo
+execution, per-model and alignment checks, inner-only ensemble selection,
+outer-fold ensemble evaluation, report and artifact export under
+`/kaggle/working`. The experiment and its honest status distinctions are
+documented in `docs/zoo_ensemble_experiment.md`; it is not the operational
+submission notebook above and makes no official-score claim
+(`official_leaderboard_objective = UNVERIFIED`).
+
 Exploration:
 
 - `01_eda.ipynb` - label co-occurrence, paragraph length, per-document label
