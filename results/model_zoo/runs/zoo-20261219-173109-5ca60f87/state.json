@@ -1,0 +1,73 @@
+{
+  "schema_version": "st1.zoo.state.v1",
+  "run_id": "zoo-20261219-173109-5ca60f87",
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633",
+  "source_fingerprint": "fb516cfc393373e7b9821703f2c3f607a6cbc22208128b67cb78b6fc338ee3a6",
+  "dataset_hash": "b32dd3cae8cff272eb286971465e578f07130f5328a9c9591765a9a8f9168272",
+  "split_hash": "4b3a2fd862146398bf5056032532b1f80f50f4d931402c2fb734ec382408672d",
+  "candidates_hash": "98198bf73fc3133bc6647235a83c5cc9a9c6857428a116d7820c2fbc22e0b468",
+  "seed": 42,
+  "run_identity": "f3118aaa08dc80a7a832247a94879249e2acf92153af46adb7fb2f02b9abc053",
+  "created_at_utc": "2026-12-19T17:31:18Z",
+  "updated_at_utc": "2026-12-19T20:31:23Z",
+  "status": "complete_with_candidate_failures",
+  "completed_outer": [
+    "outer_00",
+    "outer_01",
+    "outer_02",
+    "outer_03",
+    "outer_04"
+  ],
+  "fold_meta_sha256": {
+    "outer_00": "af3f2b493e808f6dbcb38578bee2562fb89af988f41e36ac649a7f339ccc0ff4",
+    "outer_01": "771903a11733c9bb7b0fb67eb1c1ce712f257fc8bf3cf12df2ca2dd2c13ecc72",
+    "outer_02": "04403ba3bdf10deeca873a9ed2e462de615eabd41fc374f538cb193a24a14abb",
+    "outer_03": "1c8b6f70c628b020595d184cd5d9cd09730f657e00d3af7bd4e9c9eacc0f49a4",
+    "outer_04": "b612c4f9d35b521030efd57be7d2aeb44d85f8fb9dd5408415259b182122fdf8"
+  },
+  "last_error": null,
+  "summary_path": "run_summary.json",
+  "report_path": "report.md",
+  "headline_metrics": {
+    "ensemble_micro_f1": 0.37594862813776997,
+    "ensemble_macro_f1": 0.3471453158958281,
+    "ensemble_macro_f1_defined": 0.3471453158958281,
+    "n_examples": 1036,
+    "n_folds": 5,
+    "n_candidates_configured": 6,
+    "n_candidates_trained_all_folds": 5,
+    "trained_all_folds": [
+      "e2_xlmr_para",
+      "e3_xlmr_title",
+      "e6_roberta_ctx",
+      "e8_roberta_large",
+      "e9_electra_base"
+    ],
+    "trained_partial": [],
+    "failed_candidates": [
+      "e7_deberta_v3_base"
+    ],
+    "failed_any_fold": [
+      "e7_deberta_v3_base"
+    ],
+    "best_single_model_outer": {
+      "candidate": "e8_roberta_large",
+      "micro_f1": 0.37916666666666665,
+      "macro_f1": 0.3375312851307087,
+      "macro_f1_defined": 0.3375312851307088,
+      "n_examples": 1036,
+      "outer_folds_evaluated": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_folds_evaluated": true
+    },
+    "evaluation_context": "outer_nested_ensemble",
+    "official_leaderboard_objective": "UNVERIFIED"
+  },
+  "packaging_status": "PACKAGED",
+  "artifacts_zip_sha256": "67db9d5231d17fd78e20d1bdc449660474f793c8439701fe3d3b46071ccb94d1"
+}

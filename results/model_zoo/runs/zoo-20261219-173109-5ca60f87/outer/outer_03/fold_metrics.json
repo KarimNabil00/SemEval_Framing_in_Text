@@ -1,0 +1,1643 @@
+{
+  "schema_version": "st1.zoo.fold_metrics.v1",
+  "stage": "outer_nested_ensemble",
+  "evaluation_context": "outer_validation_frozen_ensemble",
+  "outer_fold": 3,
+  "seed": 42,
+  "label_order": [
+    "Capacity_and_resources",
+    "Crime_and_punishment",
+    "Cultural_identity",
+    "Economic",
+    "External_regulation_and_reputation",
+    "Fairness_and_equality",
+    "Health_and_safety",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Morality",
+    "Policy_prescription_and_evaluation",
+    "Political",
+    "Public_opinion",
+    "Quality_of_life",
+    "Security_and_defense"
+  ],
+  "inner_valid_candidates": [
+    "e2_xlmr_para",
+    "e3_xlmr_title",
+    "e6_roberta_ctx",
+    "e8_roberta_large",
+    "e9_electra_base"
+  ],
+  "valid_candidates": [
+    "e2_xlmr_para",
+    "e3_xlmr_title",
+    "e6_roberta_ctx",
+    "e8_roberta_large",
+    "e9_electra_base"
+  ],
+  "failed_candidates": [
+    {
+      "schema_version": "st1.zoo.candidate_failure.v1",
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 3,
+      "stage": "inner_training",
+      "inner_fold": 0,
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients.",
+      "message": "ValueError: Attempting to unscale FP16 gradients.",
+      "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633"
+    }
+  ],
+  "decision": {
+    "models": [
+      "e2_xlmr_para",
+      "e3_xlmr_title",
+      "e6_roberta_ctx"
+    ],
+    "weights": {
+      "e2_xlmr_para": 0.5,
+      "e3_xlmr_title": 0.25,
+      "e6_roberta_ctx": 0.25
+    },
+    "thresholds": [
+      0.6,
+      0.35,
+      0.25,
+      0.6,
+      0.6,
+      0.55,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.4,
+      0.2,
+      0.45,
+      0.45
+    ],
+    "decision_hash": "4b8bb435adeea2ea1e348cfc4b119473f33da45e78070b9b980f3c6b6509b067",
+    "inner_metrics": {
+      "micro_f1": 0.42684887459807075,
+      "macro_f1": 0.39470188030236636,
+      "macro_f1_defined": 0.3947018803023663,
+      "n_examples": 828
+    },
+    "weight_search_score": 0.38725693007860984,
+    "calibration_score": 0.42684887459807075,
+    "combination_count": 20
+  },
+  "ensemble": {
+    "stage": "outer_nested_ensemble",
+    "outer_fold": 3,
+    "threshold_calibrated_on": "inner_oof",
+    "decision_hash": "4b8bb435adeea2ea1e348cfc4b119473f33da45e78070b9b980f3c6b6509b067",
+    "micro_f1": 0.3831932773109244,
+    "macro_f1": 0.33084770167251315,
+    "macro_f1_defined": 0.33084770167251315,
+    "n_examples": 208,
+    "n_labels_defined": 15,
+    "support": {
+      "Capacity_and_resources": 17,
+      "Crime_and_punishment": 17,
+      "Cultural_identity": 7,
+      "Economic": 14,
+      "External_regulation_and_reputation": 13,
+      "Fairness_and_equality": 9,
+      "Health_and_safety": 19,
+      "Legality_Constitutionality_and_jurisprudence": 18,
+      "Morality": 12,
+      "Policy_prescription_and_evaluation": 18,
+      "Political": 34,
+      "Public_opinion": 9,
+      "Quality_of_life": 22,
+      "Security_and_defense": 32,
+      "None": 53
+    },
+    "bootstrap": {
+      "micro_f1": {
+        "lower": 0.29006824373533296,
+        "upper": 0.4630000566475953,
+        "mean": 0.380557684923935,
+        "std": 0.04529053397654767,
+        "n_resamples": 2000,
+        "confidence": 0.95
+      },
+      "macro_f1": {
+        "lower": 0.2381097472821495,
+        "upper": 0.3939050622999529,
+        "mean": 0.31516546982958354,
+        "std": 0.041580364904979815,
+        "n_resamples": 2000,
+        "confidence": 0.95
+      }
+    }
+  },
+  "models": {
+    "e2_xlmr_para": {
+      "micro_f1": 0.3713355048859935,
+      "macro_f1": 0.3129894858243712,
+      "macro_f1_defined": 0.31298948582437125,
+      "n_examples": 208
+    },
+    "e3_xlmr_title": {
+      "micro_f1": 0.3606060606060606,
+      "macro_f1": 0.32189923829049083,
+      "macro_f1_defined": 0.32189923829049083,
+      "n_examples": 208
+    },
+    "e6_roberta_ctx": {
+      "micro_f1": 0.3833634719710669,
+      "macro_f1": 0.2738125240310172,
+      "macro_f1_defined": 0.2738125240310172,
+      "n_examples": 208
+    },
+    "e8_roberta_large": {
+      "micro_f1": 0.38699186991869916,
+      "macro_f1": 0.34240478692051013,
+      "macro_f1_defined": 0.3424047869205102,
+      "n_examples": 208
+    },
+    "e9_electra_base": {
+      "micro_f1": 0.3469721767594108,
+      "macro_f1": 0.25470964059461665,
+      "macro_f1_defined": 0.2547096405946166,
+      "n_examples": 208
+    }
+  },
+  "diagnostics": {
+    "schema_version": "st1.zoo.diagnostics.v1",
+    "outer_fold": 3,
+    "stage": "outer_validation_diagnostics",
+    "diversity": {
+      "models": [
+        "e2_xlmr_para",
+        "e3_xlmr_title",
+        "e6_roberta_ctx",
+        "e8_roberta_large",
+        "e9_electra_base"
+      ],
+      "n_rows": 208,
+      "pairwise": [
+        {
+          "left": "e2_xlmr_para",
+          "right": "e3_xlmr_title",
+          "prediction_disagreement_rate": 0.625,
+          "mean_label_set_jaccard": 0.5691506410256411,
+          "probability_mean_absolute_difference": 0.054258950039174136,
+          "both_wrong_count": 158,
+          "union_wrong_count": 183,
+          "error_jaccard": 0.8633879781420765
+        },
+        {
+          "left": "e2_xlmr_para",
+          "right": "e6_roberta_ctx",
+          "prediction_disagreement_rate": 0.6490384615384616,
+          "mean_label_set_jaccard": 0.47780448717948715,
+          "probability_mean_absolute_difference": 0.07989374426314508,
+          "both_wrong_count": 140,
+          "union_wrong_count": 189,
+          "error_jaccard": 0.7407407407407407
+        },
+        {
+          "left": "e2_xlmr_para",
+          "right": "e8_roberta_large",
+          "prediction_disagreement_rate": 0.7307692307692307,
+          "mean_label_set_jaccard": 0.4247252747252747,
+          "probability_mean_absolute_difference": 0.0829021723905968,
+          "both_wrong_count": 147,
+          "union_wrong_count": 188,
+          "error_jaccard": 0.7819148936170213
+        },
+        {
+          "left": "e2_xlmr_para",
+          "right": "e9_electra_base",
+          "prediction_disagreement_rate": 0.7259615384615384,
+          "mean_label_set_jaccard": 0.40217490842490844,
+          "probability_mean_absolute_difference": 0.10018898464798084,
+          "both_wrong_count": 143,
+          "union_wrong_count": 187,
+          "error_jaccard": 0.7647058823529411
+        },
+        {
+          "left": "e3_xlmr_title",
+          "right": "e6_roberta_ctx",
+          "prediction_disagreement_rate": 0.7644230769230769,
+          "mean_label_set_jaccard": 0.4025641025641026,
+          "probability_mean_absolute_difference": 0.07813784715925887,
+          "both_wrong_count": 141,
+          "union_wrong_count": 195,
+          "error_jaccard": 0.7230769230769231
+        },
+        {
+          "left": "e3_xlmr_title",
+          "right": "e8_roberta_large",
+          "prediction_disagreement_rate": 0.8028846153846154,
+          "mean_label_set_jaccard": 0.37042124542124544,
+          "probability_mean_absolute_difference": 0.08465876190887055,
+          "both_wrong_count": 146,
+          "union_wrong_count": 196,
+          "error_jaccard": 0.7448979591836735
+        },
+        {
+          "left": "e3_xlmr_title",
+          "right": "e9_electra_base",
+          "prediction_disagreement_rate": 0.8028846153846154,
+          "mean_label_set_jaccard": 0.3571085164835165,
+          "probability_mean_absolute_difference": 0.10093043433269881,
+          "both_wrong_count": 147,
+          "union_wrong_count": 190,
+          "error_jaccard": 0.7736842105263158
+        },
+        {
+          "left": "e6_roberta_ctx",
+          "right": "e8_roberta_large",
+          "prediction_disagreement_rate": 0.6730769230769231,
+          "mean_label_set_jaccard": 0.469551282051282,
+          "probability_mean_absolute_difference": 0.06467008985501897,
+          "both_wrong_count": 143,
+          "union_wrong_count": 187,
+          "error_jaccard": 0.7647058823529411
+        },
+        {
+          "left": "e6_roberta_ctx",
+          "right": "e9_electra_base",
+          "prediction_disagreement_rate": 0.6875,
+          "mean_label_set_jaccard": 0.4091346153846154,
+          "probability_mean_absolute_difference": 0.09783245724090497,
+          "both_wrong_count": 138,
+          "union_wrong_count": 187,
+          "error_jaccard": 0.7379679144385026
+        },
+        {
+          "left": "e8_roberta_large",
+          "right": "e9_electra_base",
+          "prediction_disagreement_rate": 0.7019230769230769,
+          "mean_label_set_jaccard": 0.4361378205128205,
+          "probability_mean_absolute_difference": 0.09577774165024498,
+          "both_wrong_count": 147,
+          "union_wrong_count": 184,
+          "error_jaccard": 0.7989130434782609
+        }
+      ],
+      "model_errors": {
+        "e2_xlmr_para": {
+          "wrong_rows": 167,
+          "row_error_rate": 0.8028846153846154
+        },
+        "e3_xlmr_title": {
+          "wrong_rows": 174,
+          "row_error_rate": 0.8365384615384616
+        },
+        "e6_roberta_ctx": {
+          "wrong_rows": 162,
+          "row_error_rate": 0.7788461538461539
+        },
+        "e8_roberta_large": {
+          "wrong_rows": 168,
+          "row_error_rate": 0.8076923076923077
+        },
+        "e9_electra_base": {
+          "wrong_rows": 163,
+          "row_error_rate": 0.7836538461538461
+        }
+      }
+    },
+    "model_metrics": {
+      "e2_xlmr_para": {
+        "micro_f1": 0.3713355048859935,
+        "macro_f1": 0.3129894858243712,
+        "macro_f1_defined": 0.31298948582437125,
+        "n_examples": 208,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        },
+        "per_label": [
+          {
+            "label": "None",
+            "support": 53,
+            "precision": 0.37735849056603776,
+            "recall": 0.37735849056603776,
+            "f1": 0.37735849056603776
+          },
+          {
+            "label": "Political",
+            "support": 34,
+            "precision": 0.5625,
+            "recall": 0.7941176470588235,
+            "f1": 0.6585365853658537
+          },
+          {
+            "label": "Security_and_defense",
+            "support": 32,
+            "precision": 0.22580645161290322,
+            "recall": 0.21875,
+            "f1": 0.2222222222222222
+          },
+          {
+            "label": "Quality_of_life",
+            "support": 22,
+            "precision": 0.27906976744186046,
+            "recall": 0.5454545454545454,
+            "f1": 0.36923076923076925
+          },
+          {
+            "label": "Health_and_safety",
+            "support": 19,
+            "precision": 0.32,
+            "recall": 0.42105263157894735,
+            "f1": 0.36363636363636365
+          },
+          {
+            "label": "Policy_prescription_and_evaluation",
+            "support": 18,
+            "precision": 0.3,
+            "recall": 0.3333333333333333,
+            "f1": 0.3157894736842105
+          },
+          {
+            "label": "Legality_Constitutionality_and_jurisprudence",
+            "support": 18,
+            "precision": 0.5714285714285714,
+            "recall": 0.4444444444444444,
+            "f1": 0.5
+          },
+          {
+            "label": "Capacity_and_resources",
+            "support": 17,
+            "precision": 0.6,
+            "recall": 0.17647058823529413,
+            "f1": 0.2727272727272727
+          },
+          {
+            "label": "Crime_and_punishment",
+            "support": 17,
+            "precision": 0.38461538461538464,
+            "recall": 0.29411764705882354,
+            "f1": 0.3333333333333333
+          },
+          {
+            "label": "Economic",
+            "support": 14,
+            "precision": 0.37037037037037035,
+            "recall": 0.7142857142857143,
+            "f1": 0.4878048780487805
+          },
+          {
+            "label": "External_regulation_and_reputation",
+            "support": 13,
+            "precision": 0.2857142857142857,
+            "recall": 0.15384615384615385,
+            "f1": 0.2
+          },
+          {
+            "label": "Morality",
+            "support": 12,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Fairness_and_equality",
+            "support": 9,
+            "precision": 0.13333333333333333,
+            "recall": 0.2222222222222222,
+            "f1": 0.16666666666666666
+          },
+          {
+            "label": "Public_opinion",
+            "support": 9,
+            "precision": 0.21428571428571427,
+            "recall": 0.3333333333333333,
+            "f1": 0.2608695652173913
+          },
+          {
+            "label": "Cultural_identity",
+            "support": 7,
+            "precision": 0.2,
+            "recall": 0.14285714285714285,
+            "f1": 0.16666666666666666
+          }
+        ]
+      },
+      "e3_xlmr_title": {
+        "micro_f1": 0.3606060606060606,
+        "macro_f1": 0.32189923829049083,
+        "macro_f1_defined": 0.32189923829049083,
+        "n_examples": 208,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        },
+        "per_label": [
+          {
+            "label": "None",
+            "support": 53,
+            "precision": 0.5,
+            "recall": 0.20754716981132076,
+            "f1": 0.29333333333333333
+          },
+          {
+            "label": "Political",
+            "support": 34,
+            "precision": 0.5208333333333334,
+            "recall": 0.7352941176470589,
+            "f1": 0.6097560975609756
+          },
+          {
+            "label": "Security_and_defense",
+            "support": 32,
+            "precision": 0.19696969696969696,
+            "recall": 0.40625,
+            "f1": 0.2653061224489796
+          },
+          {
+            "label": "Quality_of_life",
+            "support": 22,
+            "precision": 0.2191780821917808,
+            "recall": 0.7272727272727273,
+            "f1": 0.3368421052631579
+          },
+          {
+            "label": "Health_and_safety",
+            "support": 19,
+            "precision": 0.34782608695652173,
+            "recall": 0.42105263157894735,
+            "f1": 0.38095238095238093
+          },
+          {
+            "label": "Policy_prescription_and_evaluation",
+            "support": 18,
+            "precision": 0.375,
+            "recall": 0.6666666666666666,
+            "f1": 0.48
+          },
+          {
+            "label": "Legality_Constitutionality_and_jurisprudence",
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.3888888888888889,
+            "f1": 0.4375
+          },
+          {
+            "label": "Capacity_and_resources",
+            "support": 17,
+            "precision": 0.375,
+            "recall": 0.17647058823529413,
+            "f1": 0.24
+          },
+          {
+            "label": "Crime_and_punishment",
+            "support": 17,
+            "precision": 0.3333333333333333,
+            "recall": 0.35294117647058826,
+            "f1": 0.34285714285714286
+          },
+          {
+            "label": "Economic",
+            "support": 14,
+            "precision": 0.34615384615384615,
+            "recall": 0.6428571428571429,
+            "f1": 0.45
+          },
+          {
+            "label": "External_regulation_and_reputation",
+            "support": 13,
+            "precision": 0.23529411764705882,
+            "recall": 0.3076923076923077,
+            "f1": 0.26666666666666666
+          },
+          {
+            "label": "Morality",
+            "support": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Fairness_and_equality",
+            "support": 9,
+            "precision": 0.25,
+            "recall": 0.1111111111111111,
+            "f1": 0.15384615384615385
+          },
+          {
+            "label": "Public_opinion",
+            "support": 9,
+            "precision": 0.4,
+            "recall": 0.2222222222222222,
+            "f1": 0.2857142857142857
+          },
+          {
+            "label": "Cultural_identity",
+            "support": 7,
+            "precision": 0.2857142857142857,
+            "recall": 0.2857142857142857,
+            "f1": 0.2857142857142857
+          }
+        ]
+      },
+      "e6_roberta_ctx": {
+        "micro_f1": 0.3833634719710669,
+        "macro_f1": 0.2738125240310172,
+        "macro_f1_defined": 0.2738125240310172,
+        "n_examples": 208,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        },
+        "per_label": [
+          {
+            "label": "None",
+            "support": 53,
+            "precision": 0.4,
+            "recall": 0.4528301886792453,
+            "f1": 0.4247787610619469
+          },
+          {
+            "label": "Political",
+            "support": 34,
+            "precision": 0.49122807017543857,
+            "recall": 0.8235294117647058,
+            "f1": 0.6153846153846154
+          },
+          {
+            "label": "Security_and_defense",
+            "support": 32,
+            "precision": 0.36363636363636365,
+            "recall": 0.5,
+            "f1": 0.42105263157894735
+          },
+          {
+            "label": "Quality_of_life",
+            "support": 22,
+            "precision": 0.3076923076923077,
+            "recall": 0.18181818181818182,
+            "f1": 0.22857142857142856
+          },
+          {
+            "label": "Health_and_safety",
+            "support": 19,
+            "precision": 0.42857142857142855,
+            "recall": 0.47368421052631576,
+            "f1": 0.45
+          },
+          {
+            "label": "Policy_prescription_and_evaluation",
+            "support": 18,
+            "precision": 0.8,
+            "recall": 0.2222222222222222,
+            "f1": 0.34782608695652173
+          },
+          {
+            "label": "Legality_Constitutionality_and_jurisprudence",
+            "support": 18,
+            "precision": 1.0,
+            "recall": 0.05555555555555555,
+            "f1": 0.10526315789473684
+          },
+          {
+            "label": "Capacity_and_resources",
+            "support": 17,
+            "precision": 0.25,
+            "recall": 0.058823529411764705,
+            "f1": 0.09523809523809523
+          },
+          {
+            "label": "Crime_and_punishment",
+            "support": 17,
+            "precision": 0.2857142857142857,
+            "recall": 0.11764705882352941,
+            "f1": 0.16666666666666666
+          },
+          {
+            "label": "Economic",
+            "support": 14,
+            "precision": 0.4,
+            "recall": 0.5714285714285714,
+            "f1": 0.47058823529411764
+          },
+          {
+            "label": "External_regulation_and_reputation",
+            "support": 13,
+            "precision": 0.3181818181818182,
+            "recall": 0.5384615384615384,
+            "f1": 0.4
+          },
+          {
+            "label": "Morality",
+            "support": 12,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Fairness_and_equality",
+            "support": 9,
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182
+          },
+          {
+            "label": "Public_opinion",
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Cultural_identity",
+            "support": 7,
+            "precision": 0.3333333333333333,
+            "recall": 0.14285714285714285,
+            "f1": 0.2
+          }
+        ]
+      },
+      "e8_roberta_large": {
+        "micro_f1": 0.38699186991869916,
+        "macro_f1": 0.34240478692051013,
+        "macro_f1_defined": 0.3424047869205102,
+        "n_examples": 208,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        },
+        "per_label": [
+          {
+            "label": "None",
+            "support": 53,
+            "precision": 0.41509433962264153,
+            "recall": 0.41509433962264153,
+            "f1": 0.41509433962264153
+          },
+          {
+            "label": "Political",
+            "support": 34,
+            "precision": 0.5161290322580645,
+            "recall": 0.47058823529411764,
+            "f1": 0.49230769230769234
+          },
+          {
+            "label": "Security_and_defense",
+            "support": 32,
+            "precision": 0.29850746268656714,
+            "recall": 0.625,
+            "f1": 0.40404040404040403
+          },
+          {
+            "label": "Quality_of_life",
+            "support": 22,
+            "precision": 0.3225806451612903,
+            "recall": 0.45454545454545453,
+            "f1": 0.37735849056603776
+          },
+          {
+            "label": "Health_and_safety",
+            "support": 19,
+            "precision": 0.3055555555555556,
+            "recall": 0.5789473684210527,
+            "f1": 0.4
+          },
+          {
+            "label": "Policy_prescription_and_evaluation",
+            "support": 18,
+            "precision": 0.4444444444444444,
+            "recall": 0.2222222222222222,
+            "f1": 0.2962962962962963
+          },
+          {
+            "label": "Legality_Constitutionality_and_jurisprudence",
+            "support": 18,
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6
+          },
+          {
+            "label": "Capacity_and_resources",
+            "support": 17,
+            "precision": 0.2777777777777778,
+            "recall": 0.29411764705882354,
+            "f1": 0.2857142857142857
+          },
+          {
+            "label": "Crime_and_punishment",
+            "support": 17,
+            "precision": 0.5,
+            "recall": 0.23529411764705882,
+            "f1": 0.32
+          },
+          {
+            "label": "Economic",
+            "support": 14,
+            "precision": 0.7,
+            "recall": 0.5,
+            "f1": 0.5833333333333334
+          },
+          {
+            "label": "External_regulation_and_reputation",
+            "support": 13,
+            "precision": 0.17391304347826086,
+            "recall": 0.3076923076923077,
+            "f1": 0.2222222222222222
+          },
+          {
+            "label": "Morality",
+            "support": 12,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385
+          },
+          {
+            "label": "Fairness_and_equality",
+            "support": 9,
+            "precision": 0.3076923076923077,
+            "recall": 0.4444444444444444,
+            "f1": 0.36363636363636365
+          },
+          {
+            "label": "Public_opinion",
+            "support": 9,
+            "precision": 0.2222222222222222,
+            "recall": 0.2222222222222222,
+            "f1": 0.2222222222222222
+          },
+          {
+            "label": "Cultural_identity",
+            "support": 7,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      },
+      "e9_electra_base": {
+        "micro_f1": 0.3469721767594108,
+        "macro_f1": 0.25470964059461665,
+        "macro_f1_defined": 0.2547096405946166,
+        "n_examples": 208,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        },
+        "per_label": [
+          {
+            "label": "None",
+            "support": 53,
+            "precision": 0.3717948717948718,
+            "recall": 0.5471698113207547,
+            "f1": 0.44274809160305345
+          },
+          {
+            "label": "Political",
+            "support": 34,
+            "precision": 0.5405405405405406,
+            "recall": 0.5882352941176471,
+            "f1": 0.5633802816901409
+          },
+          {
+            "label": "Security_and_defense",
+            "support": 32,
+            "precision": 0.18181818181818182,
+            "recall": 0.3125,
+            "f1": 0.22988505747126436
+          },
+          {
+            "label": "Quality_of_life",
+            "support": 22,
+            "precision": 0.3333333333333333,
+            "recall": 0.6363636363636364,
+            "f1": 0.4375
+          },
+          {
+            "label": "Health_and_safety",
+            "support": 19,
+            "precision": 0.375,
+            "recall": 0.47368421052631576,
+            "f1": 0.4186046511627907
+          },
+          {
+            "label": "Policy_prescription_and_evaluation",
+            "support": 18,
+            "precision": 0.4375,
+            "recall": 0.3888888888888889,
+            "f1": 0.4117647058823529
+          },
+          {
+            "label": "Legality_Constitutionality_and_jurisprudence",
+            "support": 18,
+            "precision": 0.3,
+            "recall": 0.16666666666666666,
+            "f1": 0.21428571428571427
+          },
+          {
+            "label": "Capacity_and_resources",
+            "support": 17,
+            "precision": 0.24,
+            "recall": 0.35294117647058826,
+            "f1": 0.2857142857142857
+          },
+          {
+            "label": "Crime_and_punishment",
+            "support": 17,
+            "precision": 0.1,
+            "recall": 0.058823529411764705,
+            "f1": 0.07407407407407407
+          },
+          {
+            "label": "Economic",
+            "support": 14,
+            "precision": 0.5,
+            "recall": 0.21428571428571427,
+            "f1": 0.3
+          },
+          {
+            "label": "External_regulation_and_reputation",
+            "support": 13,
+            "precision": 0.3,
+            "recall": 0.23076923076923078,
+            "f1": 0.2608695652173913
+          },
+          {
+            "label": "Morality",
+            "support": 12,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Fairness_and_equality",
+            "support": 9,
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182
+          },
+          {
+            "label": "Public_opinion",
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": "Cultural_identity",
+            "support": 7,
+            "precision": 1.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ]
+      }
+    },
+    "ensemble_vs_models": {
+      "e2_xlmr_para": {
+        "delta_micro_f1": 0.011857772424930912,
+        "direction_micro_f1": "improved",
+        "delta_macro_f1": 0.017858215848141956,
+        "direction_macro_f1": "improved"
+      },
+      "e3_xlmr_title": {
+        "delta_micro_f1": 0.0225872167048638,
+        "direction_micro_f1": "improved",
+        "delta_macro_f1": 0.00894846338202232,
+        "direction_macro_f1": "improved"
+      },
+      "e6_roberta_ctx": {
+        "delta_micro_f1": -0.00017019466014250861,
+        "direction_micro_f1": "degraded",
+        "delta_macro_f1": 0.05703517764149596,
+        "direction_macro_f1": "improved"
+      },
+      "e8_roberta_large": {
+        "delta_micro_f1": -0.0037985926077747645,
+        "direction_micro_f1": "degraded",
+        "delta_macro_f1": -0.011557085247996979,
+        "direction_macro_f1": "degraded"
+      },
+      "e9_electra_base": {
+        "delta_micro_f1": 0.03622110055151362,
+        "direction_micro_f1": "improved",
+        "delta_macro_f1": 0.0761380610778965,
+        "direction_macro_f1": "improved"
+      }
+    },
+    "error_overlap": "see diversity.pairwise error_jaccard / both_wrong_count",
+    "candidate_failures": [
+      {
+        "schema_version": "st1.zoo.candidate_failure.v1",
+        "candidate": "e7_deberta_v3_base",
+        "outer_fold": 3,
+        "stage": "inner_training",
+        "inner_fold": 0,
+        "error_type": "ValueError",
+        "error": "Attempting to unscale FP16 gradients.",
+        "message": "ValueError: Attempting to unscale FP16 gradients.",
+        "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633"
+      }
+    ]
+  },
+  "candidate_records": {
+    "e2_xlmr_para": {
+      "candidate": "e2_xlmr_para",
+      "status": "trained",
+      "inner_status": "trained",
+      "inner_failed_stage": null,
+      "failed_stage": null,
+      "error_type": null,
+      "error": null,
+      "inner_fold": null,
+      "fixed_epochs": 5,
+      "best_epochs": [
+        7,
+        5,
+        5
+      ],
+      "inner_metrics": {
+        "micro_f1": 0.40513013956997357,
+        "macro_f1": 0.37183259238853417,
+        "macro_f1_defined": 0.3718325923885341,
+        "n_examples": 828,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 60,
+          "Crime_and_punishment": 60,
+          "Cultural_identity": 26,
+          "Economic": 68,
+          "External_regulation_and_reputation": 63,
+          "Fairness_and_equality": 52,
+          "Health_and_safety": 87,
+          "Legality_Constitutionality_and_jurisprudence": 54,
+          "Morality": 51,
+          "Policy_prescription_and_evaluation": 65,
+          "Political": 147,
+          "Public_opinion": 37,
+          "Quality_of_life": 81,
+          "Security_and_defense": 152,
+          "None": 205
+        }
+      },
+      "outer_metrics": {
+        "micro_f1": 0.3713355048859935,
+        "macro_f1": 0.3129894858243712,
+        "macro_f1_defined": 0.31298948582437125,
+        "n_examples": 208,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        }
+      },
+      "thresholds": [
+        0.6,
+        0.35,
+        0.2,
+        0.35,
+        0.75,
+        0.45,
+        0.5,
+        0.45,
+        0.8,
+        0.65,
+        0.35,
+        0.15,
+        0.45,
+        0.55
+      ],
+      "threshold_status": {
+        "Capacity_and_resources": "tuned",
+        "Crime_and_punishment": "tuned",
+        "Cultural_identity": "tuned",
+        "Economic": "tuned",
+        "External_regulation_and_reputation": "tuned",
+        "Fairness_and_equality": "tuned",
+        "Health_and_safety": "tuned",
+        "Legality_Constitutionality_and_jurisprudence": "tuned",
+        "Morality": "tuned",
+        "Policy_prescription_and_evaluation": "tuned",
+        "Political": "tuned",
+        "Public_opinion": "tuned",
+        "Quality_of_life": "tuned",
+        "Security_and_defense": "tuned"
+      },
+      "threshold_support": {
+        "Capacity_and_resources": 60,
+        "Crime_and_punishment": 60,
+        "Cultural_identity": 26,
+        "Economic": 68,
+        "External_regulation_and_reputation": 63,
+        "Fairness_and_equality": 52,
+        "Health_and_safety": 87,
+        "Legality_Constitutionality_and_jurisprudence": 54,
+        "Morality": 51,
+        "Policy_prescription_and_evaluation": 65,
+        "Political": 147,
+        "Public_opinion": 37,
+        "Quality_of_life": 81,
+        "Security_and_defense": 152
+      },
+      "threshold_artifact_id": "cf528fa1e1dc72ffe339424d02253c8b9171f401a0c1be7d9952011bcb914980",
+      "inner_oof_sha256": "edc1cc3330858aa02529812020adc0f39d1419b5044c2f1e01bdb4e2429a8a95",
+      "model_artifact_id": "6e6c1415814d4b5c4a76d13d6069fc32bb93f696ff969fbd6aa837565393aac7",
+      "model_kind": "encoder_reference",
+      "model_path_relative": "outer_fit/model_reference",
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": 233.4017791569995,
+        "outer": 70.75472742400052
+      }
+    },
+    "e3_xlmr_title": {
+      "candidate": "e3_xlmr_title",
+      "status": "trained",
+      "inner_status": "trained",
+      "inner_failed_stage": null,
+      "failed_stage": null,
+      "error_type": null,
+      "error": null,
+      "inner_fold": null,
+      "fixed_epochs": 7,
+      "best_epochs": [
+        8,
+        3,
+        7
+      ],
+      "inner_metrics": {
+        "micro_f1": 0.40566741237882176,
+        "macro_f1": 0.36081144946602156,
+        "macro_f1_defined": 0.36081144946602156,
+        "n_examples": 828,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 60,
+          "Crime_and_punishment": 60,
+          "Cultural_identity": 26,
+          "Economic": 68,
+          "External_regulation_and_reputation": 63,
+          "Fairness_and_equality": 52,
+          "Health_and_safety": 87,
+          "Legality_Constitutionality_and_jurisprudence": 54,
+          "Morality": 51,
+          "Policy_prescription_and_evaluation": 65,
+          "Political": 147,
+          "Public_opinion": 37,
+          "Quality_of_life": 81,
+          "Security_and_defense": 152,
+          "None": 205
+        }
+      },
+      "outer_metrics": {
+        "micro_f1": 0.3606060606060606,
+        "macro_f1": 0.32189923829049083,
+        "macro_f1_defined": 0.32189923829049083,
+        "n_examples": 208,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        }
+      },
+      "thresholds": [
+        0.55,
+        0.25,
+        0.3,
+        0.35,
+        0.6,
+        0.6,
+        0.4,
+        0.3,
+        0.8,
+        0.45,
+        0.3,
+        0.3,
+        0.25,
+        0.35
+      ],
+      "threshold_status": {
+        "Capacity_and_resources": "tuned",
+        "Crime_and_punishment": "tuned",
+        "Cultural_identity": "tuned",
+        "Economic": "tuned",
+        "External_regulation_and_reputation": "tuned",
+        "Fairness_and_equality": "tuned",
+        "Health_and_safety": "tuned",
+        "Legality_Constitutionality_and_jurisprudence": "tuned",
+        "Morality": "tuned",
+        "Policy_prescription_and_evaluation": "tuned",
+        "Political": "tuned",
+        "Public_opinion": "tuned",
+        "Quality_of_life": "tuned",
+        "Security_and_defense": "tuned"
+      },
+      "threshold_support": {
+        "Capacity_and_resources": 60,
+        "Crime_and_punishment": 60,
+        "Cultural_identity": 26,
+        "Economic": 68,
+        "External_regulation_and_reputation": 63,
+        "Fairness_and_equality": 52,
+        "Health_and_safety": 87,
+        "Legality_Constitutionality_and_jurisprudence": 54,
+        "Morality": 51,
+        "Policy_prescription_and_evaluation": 65,
+        "Political": 147,
+        "Public_opinion": 37,
+        "Quality_of_life": 81,
+        "Security_and_defense": 152
+      },
+      "threshold_artifact_id": "d50254f6ec1233ecfeba9ffb442d8bd600fa27ae400a6b8871cdbb7309896f6d",
+      "inner_oof_sha256": "8024ef2b16e18a2e23ff8370e842a305b31c22ad218766b8134b60336b3107e7",
+      "model_artifact_id": "8afebf830c53d84cc55601ff8d7b9883b8ed7ce0e995bbf72c1f998a4fef9aff",
+      "model_kind": "encoder_reference",
+      "model_path_relative": "outer_fit/model_reference",
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": 224.07264217900047,
+        "outer": 101.352718559001
+      }
+    },
+    "e6_roberta_ctx": {
+      "candidate": "e6_roberta_ctx",
+      "status": "trained",
+      "inner_status": "trained",
+      "inner_failed_stage": null,
+      "failed_stage": null,
+      "error_type": null,
+      "error": null,
+      "inner_fold": null,
+      "fixed_epochs": 6,
+      "best_epochs": [
+        8,
+        6,
+        5
+      ],
+      "inner_metrics": {
+        "micro_f1": 0.37925574030087095,
+        "macro_f1": 0.35113756953759995,
+        "macro_f1_defined": 0.35113756953759995,
+        "n_examples": 828,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 60,
+          "Crime_and_punishment": 60,
+          "Cultural_identity": 26,
+          "Economic": 68,
+          "External_regulation_and_reputation": 63,
+          "Fairness_and_equality": 52,
+          "Health_and_safety": 87,
+          "Legality_Constitutionality_and_jurisprudence": 54,
+          "Morality": 51,
+          "Policy_prescription_and_evaluation": 65,
+          "Political": 147,
+          "Public_opinion": 37,
+          "Quality_of_life": 81,
+          "Security_and_defense": 152,
+          "None": 205
+        }
+      },
+      "outer_metrics": {
+        "micro_f1": 0.3833634719710669,
+        "macro_f1": 0.2738125240310172,
+        "macro_f1_defined": 0.2738125240310172,
+        "n_examples": 208,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        }
+      },
+      "thresholds": [
+        0.5,
+        0.4,
+        0.25,
+        0.25,
+        0.45,
+        0.6,
+        0.45,
+        0.65,
+        0.8,
+        0.75,
+        0.3,
+        0.35,
+        0.7,
+        0.45
+      ],
+      "threshold_status": {
+        "Capacity_and_resources": "tuned",
+        "Crime_and_punishment": "tuned",
+        "Cultural_identity": "tuned",
+        "Economic": "tuned",
+        "External_regulation_and_reputation": "tuned",
+        "Fairness_and_equality": "tuned",
+        "Health_and_safety": "tuned",
+        "Legality_Constitutionality_and_jurisprudence": "tuned",
+        "Morality": "tuned",
+        "Policy_prescription_and_evaluation": "tuned",
+        "Political": "tuned",
+        "Public_opinion": "tuned",
+        "Quality_of_life": "tuned",
+        "Security_and_defense": "tuned"
+      },
+      "threshold_support": {
+        "Capacity_and_resources": 60,
+        "Crime_and_punishment": 60,
+        "Cultural_identity": 26,
+        "Economic": 68,
+        "External_regulation_and_reputation": 63,
+        "Fairness_and_equality": 52,
+        "Health_and_safety": 87,
+        "Legality_Constitutionality_and_jurisprudence": 54,
+        "Morality": 51,
+        "Policy_prescription_and_evaluation": 65,
+        "Political": 147,
+        "Public_opinion": 37,
+        "Quality_of_life": 81,
+        "Security_and_defense": 152
+      },
+      "threshold_artifact_id": "72d4091f61fd45f2243b1e64443948ec8efc87a7bb878c4315482c85c71c176d",
+      "inner_oof_sha256": "3c63128c012c8f83604d80d9f0630ea6c3f387b3aa5c738bb7f93fb860fce363",
+      "model_artifact_id": "7f97bd3a1e8e971e476ce0e4433f1a115744464034e72322c873f80aded00c14",
+      "model_kind": "encoder_reference",
+      "model_path_relative": "outer_fit/model_reference",
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": 286.05145491500025,
+        "outer": 100.48482469600094
+      }
+    },
+    "e7_deberta_v3_base": {
+      "candidate": "e7_deberta_v3_base",
+      "status": "failed",
+      "inner_status": "failed",
+      "inner_failed_stage": "inner_training",
+      "failed_stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients.",
+      "inner_fold": 0,
+      "fixed_epochs": null,
+      "best_epochs": null,
+      "inner_metrics": null,
+      "outer_metrics": null,
+      "thresholds": null,
+      "threshold_status": null,
+      "threshold_support": null,
+      "threshold_artifact_id": null,
+      "inner_oof_sha256": null,
+      "model_artifact_id": null,
+      "model_kind": null,
+      "model_path_relative": null,
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": null,
+        "outer": null
+      }
+    },
+    "e8_roberta_large": {
+      "candidate": "e8_roberta_large",
+      "status": "trained",
+      "inner_status": "trained",
+      "inner_failed_stage": null,
+      "failed_stage": null,
+      "error_type": null,
+      "error": null,
+      "inner_fold": null,
+      "fixed_epochs": 6,
+      "best_epochs": [
+        6,
+        7,
+        6
+      ],
+      "inner_metrics": {
+        "micro_f1": 0.3819628647214854,
+        "macro_f1": 0.3570292057527816,
+        "macro_f1_defined": 0.35702920575278163,
+        "n_examples": 828,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 60,
+          "Crime_and_punishment": 60,
+          "Cultural_identity": 26,
+          "Economic": 68,
+          "External_regulation_and_reputation": 63,
+          "Fairness_and_equality": 52,
+          "Health_and_safety": 87,
+          "Legality_Constitutionality_and_jurisprudence": 54,
+          "Morality": 51,
+          "Policy_prescription_and_evaluation": 65,
+          "Political": 147,
+          "Public_opinion": 37,
+          "Quality_of_life": 81,
+          "Security_and_defense": 152,
+          "None": 205
+        }
+      },
+      "outer_metrics": {
+        "micro_f1": 0.38699186991869916,
+        "macro_f1": 0.34240478692051013,
+        "macro_f1_defined": 0.3424047869205102,
+        "n_examples": 208,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        }
+      },
+      "thresholds": [
+        0.35,
+        0.35,
+        0.35,
+        0.45,
+        0.25,
+        0.45,
+        0.35,
+        0.4,
+        0.75,
+        0.7,
+        0.45,
+        0.2,
+        0.4,
+        0.3
+      ],
+      "threshold_status": {
+        "Capacity_and_resources": "tuned",
+        "Crime_and_punishment": "tuned",
+        "Cultural_identity": "tuned",
+        "Economic": "tuned",
+        "External_regulation_and_reputation": "tuned",
+        "Fairness_and_equality": "tuned",
+        "Health_and_safety": "tuned",
+        "Legality_Constitutionality_and_jurisprudence": "tuned",
+        "Morality": "tuned",
+        "Policy_prescription_and_evaluation": "tuned",
+        "Political": "tuned",
+        "Public_opinion": "tuned",
+        "Quality_of_life": "tuned",
+        "Security_and_defense": "tuned"
+      },
+      "threshold_support": {
+        "Capacity_and_resources": 60,
+        "Crime_and_punishment": 60,
+        "Cultural_identity": 26,
+        "Economic": 68,
+        "External_regulation_and_reputation": 63,
+        "Fairness_and_equality": 52,
+        "Health_and_safety": 87,
+        "Legality_Constitutionality_and_jurisprudence": 54,
+        "Morality": 51,
+        "Policy_prescription_and_evaluation": 65,
+        "Political": 147,
+        "Public_opinion": 37,
+        "Quality_of_life": 81,
+        "Security_and_defense": 152
+      },
+      "threshold_artifact_id": "04e343c3480929a4986c009ff42372ff2ed05282cd5a5d4a531b06b4c2222ba1",
+      "inner_oof_sha256": "570d58e59a505ed89811ecb74be54b4c2bf2df14fa8b63ebd1e500c4f2354879",
+      "model_artifact_id": "c34f077c8b26b92bf7839259530974ccc27939654ee2d3d00f130024df97e928",
+      "model_kind": "encoder_reference",
+      "model_path_relative": "outer_fit/model_reference",
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": 675.3346872169996,
+        "outer": 234.33241835700028
+      }
+    },
+    "e9_electra_base": {
+      "candidate": "e9_electra_base",
+      "status": "trained",
+      "inner_status": "trained",
+      "inner_failed_stage": null,
+      "failed_stage": null,
+      "error_type": null,
+      "error": null,
+      "inner_fold": null,
+      "fixed_epochs": 8,
+      "best_epochs": [
+        8,
+        8,
+        8
+      ],
+      "inner_metrics": {
+        "micro_f1": 0.3196751568844592,
+        "macro_f1": 0.24724103993811247,
+        "macro_f1_defined": 0.24724103993811244,
+        "n_examples": 828,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 60,
+          "Crime_and_punishment": 60,
+          "Cultural_identity": 26,
+          "Economic": 68,
+          "External_regulation_and_reputation": 63,
+          "Fairness_and_equality": 52,
+          "Health_and_safety": 87,
+          "Legality_Constitutionality_and_jurisprudence": 54,
+          "Morality": 51,
+          "Policy_prescription_and_evaluation": 65,
+          "Political": 147,
+          "Public_opinion": 37,
+          "Quality_of_life": 81,
+          "Security_and_defense": 152,
+          "None": 205
+        }
+      },
+      "outer_metrics": {
+        "micro_f1": 0.3469721767594108,
+        "macro_f1": 0.25470964059461665,
+        "macro_f1_defined": 0.2547096405946166,
+        "n_examples": 208,
+        "n_labels_defined": 15,
+        "support": {
+          "Capacity_and_resources": 17,
+          "Crime_and_punishment": 17,
+          "Cultural_identity": 7,
+          "Economic": 14,
+          "External_regulation_and_reputation": 13,
+          "Fairness_and_equality": 9,
+          "Health_and_safety": 19,
+          "Legality_Constitutionality_and_jurisprudence": 18,
+          "Morality": 12,
+          "Policy_prescription_and_evaluation": 18,
+          "Political": 34,
+          "Public_opinion": 9,
+          "Quality_of_life": 22,
+          "Security_and_defense": 32,
+          "None": 53
+        }
+      },
+      "thresholds": [
+        0.3,
+        0.55,
+        0.5,
+        0.3,
+        0.45,
+        0.6,
+        0.35,
+        0.3,
+        0.8,
+        0.5,
+        0.4,
+        0.45,
+        0.35,
+        0.45
+      ],
+      "threshold_status": {
+        "Capacity_and_resources": "tuned",
+        "Crime_and_punishment": "tuned",
+        "Cultural_identity": "tuned",
+        "Economic": "tuned",
+        "External_regulation_and_reputation": "tuned",
+        "Fairness_and_equality": "tuned",
+        "Health_and_safety": "tuned",
+        "Legality_Constitutionality_and_jurisprudence": "tuned",
+        "Morality": "tuned",
+        "Policy_prescription_and_evaluation": "tuned",
+        "Political": "tuned",
+        "Public_opinion": "tuned",
+        "Quality_of_life": "tuned",
+        "Security_and_defense": "tuned"
+      },
+      "threshold_support": {
+        "Capacity_and_resources": 60,
+        "Crime_and_punishment": 60,
+        "Cultural_identity": 26,
+        "Economic": 68,
+        "External_regulation_and_reputation": 63,
+        "Fairness_and_equality": 52,
+        "Health_and_safety": 87,
+        "Legality_Constitutionality_and_jurisprudence": 54,
+        "Morality": 51,
+        "Policy_prescription_and_evaluation": 65,
+        "Political": 147,
+        "Public_opinion": 37,
+        "Quality_of_life": 81,
+        "Security_and_defense": 152
+      },
+      "threshold_artifact_id": "01aa909db0be9264fc5f36b1333fb4a27a030201d84a7634f850ee992223d74e",
+      "inner_oof_sha256": "a9827d83ae09e46e7b3f2e8734ef9f701f60744c98c15e13cb3c74739ce61bf8",
+      "model_artifact_id": "08745c2da63cdff5e04911704f9cc9657bb57357b97a30709796efe8a53d1933",
+      "model_kind": "encoder_reference",
+      "model_path_relative": "outer_fit/model_reference",
+      "saved_checkpoint": false,
+      "duration_seconds": {
+        "inner": 150.13940720100072,
+        "outer": 64.2065230399985
+      }
+    }
+  },
+  "overall_ensemble_stage_note": "outer-fold validation metrics use frozen inner-selected decisions; not an official leaderboard evaluation"
+}

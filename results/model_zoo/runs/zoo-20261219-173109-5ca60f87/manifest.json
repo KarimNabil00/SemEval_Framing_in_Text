@@ -1,0 +1,2387 @@
+{
+  "schema_version": "st1.zoo.manifest.v1",
+  "run_id": "zoo-20261219-173109-5ca60f87",
+  "created_at_utc": "2026-12-19T20:31:23Z",
+  "git_sha": "206bee1ecfa4685a3dbb6fd54694087aa950c92c",
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633",
+  "source_fingerprint": "fb516cfc393373e7b9821703f2c3f607a6cbc22208128b67cb78b6fc338ee3a6",
+  "python_version": "3.13.16",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "pyarrow": "23.0.1",
+    "PyYAML": "6.0.3",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "sentencepiece": "0.2.2",
+    "protobuf": "7.36.2",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "1.33.0"
+  },
+  "seed": 42,
+  "seeds": [
+    42
+  ],
+  "dataset": {
+    "sha256": "b32dd3cae8cff272eb286971465e578f07130f5328a9c9591765a9a8f9168272",
+    "n_rows": 1036,
+    "n_documents": 96,
+    "n_clusters": 93,
+    "n_rows_input": 1036,
+    "path": "/kaggle/working/st1_zoo/data/processed/en_st1_train.parquet",
+    "label_order": [
+      "Capacity_and_resources",
+      "Crime_and_punishment",
+      "Cultural_identity",
+      "Economic",
+      "External_regulation_and_reputation",
+      "Fairness_and_equality",
+      "Health_and_safety",
+      "Legality_Constitutionality_and_jurisprudence",
+      "Morality",
+      "Policy_prescription_and_evaluation",
+      "Political",
+      "Public_opinion",
+      "Quality_of_life",
+      "Security_and_defense"
+    ]
+  },
+  "candidates": [
+    "e2_xlmr_para",
+    "e3_xlmr_title",
+    "e6_roberta_ctx",
+    "e7_deberta_v3_base",
+    "e8_roberta_large",
+    "e9_electra_base"
+  ],
+  "resource_profile": "t4_16gb",
+  "artifacts": [
+    {
+      "path": "artifacts.zip",
+      "sha256": "67db9d5231d17fd78e20d1bdc449660474f793c8439701fe3d3b46071ccb94d1"
+    },
+    {
+      "path": "cluster_audit.json",
+      "sha256": "a70ea508327559c54fa731fc12d5c4eb47381a97df1de95a38ea8e281c4d0076"
+    },
+    {
+      "path": "dataset_manifest.json",
+      "sha256": "232d8ec3be44a4db8286ddfeb4e9f5a2ea77d3ca82344cb1c4b34629622b0a91"
+    },
+    {
+      "path": "ensemble_oof.parquet",
+      "sha256": "6687c7dd42f057189ad5519182ff7a9c8263228bfa215feaca22b62e95077b7e"
+    },
+    {
+      "path": "ensemble_results.csv",
+      "sha256": "6c0c16e8998bb6528f4906ec37c32ea6fd913d7c3875f81b547da879a6275d6a"
+    },
+    {
+      "path": "ensemble_thresholds.json",
+      "sha256": "e9786c0829786a65c519353bf1d9f5caa2b4943a134398e378e6a85a1ac8b9ab"
+    },
+    {
+      "path": "ensemble_weights.json",
+      "sha256": "20dda341fddeff0ba66e8164edea408b16c14e78227a82a0a615b66dda58cefb"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "4f166591edd743e8b3ee48e03312b4c8e3d1c0f3a58f5e388005a4158155268e"
+    },
+    {
+      "path": "experiment_config.json",
+      "sha256": "19ddb32d9834c1af8f0087b4231a85dfab006c283b60e96eb452c13781c4190b"
+    },
+    {
+      "path": "fold_metrics.json",
+      "sha256": "386775bfc85c832368d6737b95f036b1d1ed74f12e3af801d75c5549be579e5e"
+    },
+    {
+      "path": "model_histories.json",
+      "sha256": "e1c9a01d36c8580c1ca35a7abaaa8ca5cc34e94add219c6c6a8430bf8d249c7a"
+    },
+    {
+      "path": "model_results.csv",
+      "sha256": "1a57a6f07e01d367e48cb10bf02d87d52271c9263aaa2c6a35aee274791beab4"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/candidate_config.json",
+      "sha256": "8d025f6464874433973b1bd2686503bed319c05a3bf0322ecddd34c32febbbf1"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_00/best_epoch.json",
+      "sha256": "582c35cb51a7ac3d518ddd9f08d48835d7ce298843df430cbb673f4db9a0d29e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_00/inner_record.json",
+      "sha256": "e0dc455e4fa8dc0c1547334aa09488e2b7360fba97a2658323b1eaa1b56751db"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_01/best_epoch.json",
+      "sha256": "87ddcd569aab84c9d70fa7ff2ab1995138826897eac55951b90eb8e0dab98708"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_01/inner_record.json",
+      "sha256": "a014b2d6aa438a663087836bb1f2cbbfa75ffca86e74aae20577ea1eb5a3faeb"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_02/best_epoch.json",
+      "sha256": "333e06e8b15b9b55917367067910a786c26e0abd589042fcf4e7d99980a59b16"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds/inner_02/inner_record.json",
+      "sha256": "a15cee1187e2decdae256f7dca026f79713434c3c1816b9a15808d6dd3269649"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_folds.json",
+      "sha256": "64a7044b2fb05ff2c180d95d27e0bfb769a40f6816f2ca12fa3511902e952ecb"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_gold.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_history.json",
+      "sha256": "28648dcad5c9af796ea0c0debdf931723d30c824fab339cd3d2bb6bb28712eda"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_metrics.json",
+      "sha256": "c2c66c22b3fb8d15a632e1e34acebe7aef33bc3d43b9b5c322e0aabccb63355a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/inner_oof.parquet",
+      "sha256": "f1a2cc759360241eae583d7e6e737430b0aee8ad9f12ee7b1a5e1e804fbf20a6"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/model_reference.json",
+      "sha256": "d27ec405895accd1f921a1e00e6c21f1e7cea419cab6bf97e1a487f567c70e68"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/outer_fit/fit_history.json",
+      "sha256": "ae4a89a0f8014ef2f99abe449389ac61f87d8029fe41a573adde81f67287bd65"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "5de9e0a76d281902fa3b050afdf8e43e88a572e8900317cf9ae09fee09706b41"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/outer_metrics.json",
+      "sha256": "81f27711279c395d1a10a8ce32d8429a17c1c8459671a599b21b8dc5b2cc739a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/outer_prediction.parquet",
+      "sha256": "c98c29f92638176a54f98f4648399862fe6af8284b130c8284279a10d637d20d"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/per_label_outer.csv",
+      "sha256": "fe5c7bea5152981ef98c667d7e2fbb2a62a8fd8e24f10756d6e69d2733c4e702"
+    },
+    {
+      "path": "outer/outer_00/candidates/e2_xlmr_para/thresholds.json",
+      "sha256": "cbfb62f074bb3af09f9bf899bb39f201306125a1fd10034512c26612e02da3bb"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/candidate_config.json",
+      "sha256": "0ff030bd8d3e2fc7f04e1fbcdc505adbaf049fb9bcf062a1d954ec1485eea09a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_00/best_epoch.json",
+      "sha256": "9bc3ef6bd5c5ae2acc508512ab9f65060a44dc47f56c2c5e5b09129bddbf8138"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_00/inner_record.json",
+      "sha256": "2342213e850bbd98be81a2bd27f3ed650f1f83b6068d062d2f93d9e87f0afa49"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_01/best_epoch.json",
+      "sha256": "155288ce96515b0cc735761acc2e77606849f68f1e79fc9e3de0ede7a1a81bd6"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_01/inner_record.json",
+      "sha256": "f4fe1259c6c9ed6af946c71cb7448de3476d337fbfa2fecd3874bafdb482e86f"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_02/best_epoch.json",
+      "sha256": "7bb7a6e7572d0bb862c9cf399e75316f873609dfaec08194c4ae703c2f9f936e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds/inner_02/inner_record.json",
+      "sha256": "4379955ec231e8841f53a46ac60b0a581d007e12e3144888f1d7a13d0a482cc5"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_folds.json",
+      "sha256": "92b4be6328cdef8285063d055124685d9499e5191fc0fc940caf0028a63e0ad7"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_gold.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_history.json",
+      "sha256": "768fe137da710f09f9f1cd1bdc9796d328c040a535c71fdcdaea06bc9ff4f943"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_metrics.json",
+      "sha256": "d0b323a5ca3644b49256f49a9bfc2fe475de923103344a91c1c9190f9eea8f6b"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/inner_oof.parquet",
+      "sha256": "5467c0cd59f4e82d799654610666eface1c3c5bb521fa3cbc6dcd047390647f1"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/model_reference.json",
+      "sha256": "c069ce5f89b1260f7b8af760e63cb0d9a8f2c46de0127bd067b613c868d76fbc"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/outer_fit/fit_history.json",
+      "sha256": "dc76c2e74c1a77d53c4b853954de848244466e9eacf5029fd2f6193e6b16a13e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "f832917461c61132b8d1d355a8b96b68efb0d110f8dea6878a766a2610afaea6"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/outer_metrics.json",
+      "sha256": "573a3d4c865bbab75377051901ebf975ac8e72f59f42e79619b7e54e557a8a8f"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/outer_prediction.parquet",
+      "sha256": "e5f7e1cdadeb69b87a06ffa038633133d94deb94b37511dede412fdd1fe21058"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/per_label_outer.csv",
+      "sha256": "297c94441a1d659d1db0b03402f816088438780f962437ba5486dacf6b0bf1a4"
+    },
+    {
+      "path": "outer/outer_00/candidates/e3_xlmr_title/thresholds.json",
+      "sha256": "b2ae495ba94ba95dfbfbd5ec253321e273f500ba02cd0beddeba535db8c9823c"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/candidate_config.json",
+      "sha256": "bf213a8f42fb2224cbb6fdb1fb451842a240b2582baa18073b0bcbb0c3a4ea18"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_00/best_epoch.json",
+      "sha256": "43d1f883f314b23552a98e4e83a54710ba02e25e7ee5266d9c6f0b749fda2ac1"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_00/inner_record.json",
+      "sha256": "1f4dd6e967e163b6e6acd29e3601916f228dec0fcc4b285f4e6922917a30d2cf"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_01/best_epoch.json",
+      "sha256": "ac6e4ae02180e8cd1fc2d7238e11f4c9c6eb00a89fc31d58a95bb171814f5490"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_01/inner_record.json",
+      "sha256": "7737b8f7278af4a09088ad42339bd15b6c8a83f535857db75f28966fd9aa284c"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_02/best_epoch.json",
+      "sha256": "961484c321be4fa52b3f2145243ac4a7cbd8d1232f604f1a878f4117e122465e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds/inner_02/inner_record.json",
+      "sha256": "9668f81965d4e7c846b84596851fa53b442f7372fc39f421571beb5cab3b186e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_folds.json",
+      "sha256": "048387bae790a23c32c817e20dc49a76f18994a598f87d9fa3060336e11b4586"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_gold.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_history.json",
+      "sha256": "11d34855e4dac45c43694f1aa97873dc26ec13883d7662c89f82a1bf6ece0318"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_metrics.json",
+      "sha256": "2687259a11b115a920a12380a98dfea38517db9d47097edff8aae88a03dee0d0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/inner_oof.parquet",
+      "sha256": "e96d5c4eb3886e59674f9cb85652e00dadb589cddf6108af7b87305f88d5ac89"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/model_reference.json",
+      "sha256": "b5dff9a7137d371aeec9feca86eca089b4110f3ede376dd99bc1479fd3f0fb06"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/outer_fit/fit_history.json",
+      "sha256": "b2ad9ba9e81c6ed133b5b51e012c393d63e2063b58fa7a9a1249e3dfac2a31dd"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "b9c489757e1d1cd590e332a0998506c00d68666cef6a4e944ff98e1148c6548c"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/outer_metrics.json",
+      "sha256": "722dd6862c597fead68ef5fb4263be931708f022e37dae37085c363b7ee30c5a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/outer_prediction.parquet",
+      "sha256": "c0fa0d35bc455f916c84b72ca5e557e9b5f324633004836337d1356653092c51"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/per_label_outer.csv",
+      "sha256": "45dc316f7d7eafe0afdedd1568cd974a645c84df597dfe57c692bb4a154faf95"
+    },
+    {
+      "path": "outer/outer_00/candidates/e6_roberta_ctx/thresholds.json",
+      "sha256": "465616cf2dceafbf8f9c6ee6743d10351ba23aea5560109a7e9e77878f41fc50"
+    },
+    {
+      "path": "outer/outer_00/candidates/e7_deberta_v3_base/candidate_config.json",
+      "sha256": "8dd728a0e1a012057be43f1264cba7d457e3e02152cb35d391e11f113043f241"
+    },
+    {
+      "path": "outer/outer_00/candidates/e7_deberta_v3_base/failure.json",
+      "sha256": "6877048f55208180e74fe46a5dd09b7a39eac18d78ce542dc1d139b2d494ad25"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/candidate_config.json",
+      "sha256": "29f2a602667c0821cb77c37ade38727dd54e477f45e42d63216160b65b2d592a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_00/best_epoch.json",
+      "sha256": "888feff27d9e1216b4c75aef6a174acdd05a189bb953035fc72a89de989c5751"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_00/inner_record.json",
+      "sha256": "039bbb593ed6890b55a99e38fde1ed7929af19258e20cd30ea22e3853d853bdb"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_01/best_epoch.json",
+      "sha256": "05409ac7fc15bf9c6498072be2b88276113053a8fc4ffb933a34150a3dcfb4ef"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_01/inner_record.json",
+      "sha256": "fdaabd48ec9365085d444609fe5d2b76f9270438e3afd449a8e6e05341e0df0e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_02/best_epoch.json",
+      "sha256": "82c77de2e1afdd00fcf86c9f33cf97619f7db2689b427404dbcd792e4af75a38"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds/inner_02/inner_record.json",
+      "sha256": "5449233cc42bf18a116c9291dbc5ee10338e20baf9c841be676983091c20de99"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_folds.json",
+      "sha256": "db9f9abb2c667884a0726e47ee7fd07dcbcd381779076f739b5c5726ebaf6366"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_gold.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_history.json",
+      "sha256": "c64f5eb0baf0484c0e42e106824fd9477d8ae45dece7d757ebd68ae86f3caa30"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_metrics.json",
+      "sha256": "97e765f2dc03c62aaa5ac841344d5b10145f0122dee0fbb89685d914a1b16dbc"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/inner_oof.parquet",
+      "sha256": "769b1c8bd2c6def94bcfea544345a73d89bcd372a45275a95e295cd6295128d8"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/model_reference.json",
+      "sha256": "c2961b5ab4876bc11704b3bfff158d6e8dd2986525586c278d66f2848e2202a5"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/outer_fit/fit_history.json",
+      "sha256": "8b0d548d105514c4e48e37028666773e1ccd1c8ee73fca4454aa498bafc63616"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "47af378ea9b8edf573bd4efadde0e58cfa7ef0be03cfc45746cd4cad2508a7b3"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/outer_metrics.json",
+      "sha256": "68fc938e944515e9e3c7a65b4a1bac4c4a3430a0322f98fa4d9a2ae4747a7be5"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/outer_prediction.parquet",
+      "sha256": "7487991f233cbca1de1c239e0ed74afa795399e3e2611469d39363978e812e3a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/per_label_outer.csv",
+      "sha256": "8d145ead594e32fe25b323a58e754b9ae6d309a6abce895c75b6831270dd74fa"
+    },
+    {
+      "path": "outer/outer_00/candidates/e8_roberta_large/thresholds.json",
+      "sha256": "be0a0458fc10a579a304c0ce4232ff100c92d7848cb3e2828c43bf0727277e97"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/candidate_config.json",
+      "sha256": "2b615ca0db5c9251c31b91c643f37e020b0d43aca7a76aeb956c27bad1267fe8"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_00/best_epoch.json",
+      "sha256": "3d617a7cdf07a6acfbb42498eef5d57d5431f6c2ae8687f51bad54d5114e921a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_00/inner_record.json",
+      "sha256": "16430e5d221ec418ee80583acd5150b0667eb05a64ab1ca5344b34d5bd497f09"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_01/best_epoch.json",
+      "sha256": "57fa77041daa7eff6ed63f4bc6133d003687cbc8020d20472d9c23fe2209896e"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_01/inner_record.json",
+      "sha256": "11b25feb91799c0cef2688dafef615291a979517b51e9a5139e4d7f05d8e084c"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_02/best_epoch.json",
+      "sha256": "43b2ec6d5d8359b50325915cd42a4363d9745a1602ac69bec4adba13c43a9f20"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds/inner_02/inner_record.json",
+      "sha256": "716fce0f94635eff1061fa17b17de6facd63165636f5b1d1b4c3a0163d14e959"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_folds.json",
+      "sha256": "f422e0ef9d81cf1a5aa4433b0a726b03e64a93bd02bfcaae0a8ad15346e47d61"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_gold.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_history.json",
+      "sha256": "ea31f6131c15c33e00c7f1b1e9c86c3be232884e9cd48b967c4ae311adf54663"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_metrics.json",
+      "sha256": "ee8ae80c8bae0737568616e2401df5138e8bdf556f3670582cc789c15dd342b0"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/inner_oof.parquet",
+      "sha256": "4aed276b3f9d3543a3763fa099ed4a7ec736f5f5f7c73d969c664f6d269c071f"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/model_reference.json",
+      "sha256": "ed5844bbd309593169a845804a130fb99b166050f0f4bd3519f79b8f256dccca"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/outer_fit/fit_history.json",
+      "sha256": "1ba3bc1d1ad57953d213a825dcb0b9556f1f38d10684aa64f27a1b4c6c2aac5c"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "65f524cd15df4fb39b6e68e981e7ec2f2566b31630d00fd27b42cd9551df57cc"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/outer_metrics.json",
+      "sha256": "8fcc04b55b8a477fe3efd72e9dbc87bd16046a49d5c8d092f7b18c510ddf0140"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/outer_prediction.parquet",
+      "sha256": "092c36ca8ad0ba0b4cf0caf385ee023372545e739b63c22d589826ea9246fa8b"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/per_label_outer.csv",
+      "sha256": "8713348e7d988815e883cdee37e87f0ad8b3c7870940ea665eff5e9fa8bdb36a"
+    },
+    {
+      "path": "outer/outer_00/candidates/e9_electra_base/thresholds.json",
+      "sha256": "ea977e487e9c4cd06f383d7fbef5d97311812a324e1fd786d947aff6cd8a34af"
+    },
+    {
+      "path": "outer/outer_00/decision.json",
+      "sha256": "2e631d6111ce4f56b1dcadba05236797005b4503fc8d0a37df95897e428b715f"
+    },
+    {
+      "path": "outer/outer_00/ensemble/diagnostics.json",
+      "sha256": "7bd26a330f0e1ea73202f1cfa2d8265f9b065138c7c0a4cfa449e3c6899bb1bd"
+    },
+    {
+      "path": "outer/outer_00/ensemble/ensemble_outer.parquet",
+      "sha256": "3555d7916b91c32469456edf2cb375de3d5b05a0bfea9d7cf791dac93fb3fc40"
+    },
+    {
+      "path": "outer/outer_00/ensemble/ensemble_thresholds.json",
+      "sha256": "4052737adb3bff98d332aca397a7c25cd215fc34dd7b7f2866985717d163162a"
+    },
+    {
+      "path": "outer/outer_00/ensemble/ensemble_weights.json",
+      "sha256": "1fade42022840278856e67a70c04159756578e972da273c6fc4994b9c2bbf006"
+    },
+    {
+      "path": "outer/outer_00/fold_meta.json",
+      "sha256": "af3f2b493e808f6dbcb38578bee2562fb89af988f41e36ac649a7f339ccc0ff4"
+    },
+    {
+      "path": "outer/outer_00/fold_metrics.json",
+      "sha256": "0c31e5135555470d2ca11c249c590adba12a128ae87f5bd26fe365c6bfad1cff"
+    },
+    {
+      "path": "outer/outer_00/inner_truth.parquet",
+      "sha256": "ad0a5e7c37385781517d4740424d610bfd98cc5e7a9cf501143eba30f56b2cb0"
+    },
+    {
+      "path": "outer/outer_00/per_label_metrics.csv",
+      "sha256": "92843b2c7004b950023030fbdcc3d290e52f865bbf1a658dcbb40a94c579c9c8"
+    },
+    {
+      "path": "outer/outer_00/validation_truth.parquet",
+      "sha256": "39d9c8cc017d5b9cc62134005f02db024530ecd724248a1c0b6ac76515148f8e"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/candidate_config.json",
+      "sha256": "373542a8d4b7dd019921cf6b1eb18d6fee119b22aa17baa6afe39203e0041b37"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_00/best_epoch.json",
+      "sha256": "5fb7724fd5fa99b246b14a82ed4a75e337f26c704f8d10d2568d2be794dabd45"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_00/inner_record.json",
+      "sha256": "ece95bd0063263733496108b24ef06eac667fcdacd2b1786a491bce16ed04deb"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_01/best_epoch.json",
+      "sha256": "73615c89f4a667888658315573eb33eb94b92ecc7b090b039512d246937563db"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_01/inner_record.json",
+      "sha256": "7e996046aab9f06997fc5b3ca2df7712f6d45b7b5365bfa8c28b9d871d7b4e12"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_02/best_epoch.json",
+      "sha256": "441d3bba4e734c425c10dab4388c63124f8c3f0ad6d1957c875a1bd46581346a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds/inner_02/inner_record.json",
+      "sha256": "17bae14cf76544e04784bb0ef3e4889052c69a961fbc37bd9af25de44b4357f9"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_folds.json",
+      "sha256": "a5c81a26b9d01c2cdbb0a2d6fecf693ea0fb9afa699b2fb25ad37fcac8839c0d"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_gold.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_history.json",
+      "sha256": "340db16306ed4eb08b6b977a14afa3548a93bf8e3c43814fd64cb243bc0303d3"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_metrics.json",
+      "sha256": "a7406b9180118a8ded0630f2411a9f309bacd362a86401e598bd829d3bc3a96f"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/inner_oof.parquet",
+      "sha256": "82f332c2b792ad34b111080429286b1d25a8a91dddd2ebbeb54c78414bd611b1"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/model_reference.json",
+      "sha256": "f00962ad14f4ea17eade788b89f6b1b7de283f95ec442661d75e882f8e0a15ba"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/outer_fit/fit_history.json",
+      "sha256": "e4559cfadd5e1fda83ccb184b05a28f14dde08a2421aa26657b6bb2bb5006038"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "aceccad21ed6fb009f86a11123bcd736fe8e97b98fc8d0616f1b8793467aeabf"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/outer_metrics.json",
+      "sha256": "4402453f1bbfcfc849d63405c8cc526b6d464c26e8650e8b6d61fe770f2f81cc"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/outer_prediction.parquet",
+      "sha256": "120920fdc7aeaffee8a4a8416dbbc063e9bffa949e41a0353356983d28b19ff2"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/per_label_outer.csv",
+      "sha256": "1530056afd692f803e700248af0f6e18483d83eb80c20c01b9fb3b722fdf3971"
+    },
+    {
+      "path": "outer/outer_01/candidates/e2_xlmr_para/thresholds.json",
+      "sha256": "a4c2b47c1c6fa46e23caf2fcaafb910afb5f151587efaab28b81b802e087cfd9"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/candidate_config.json",
+      "sha256": "8cd11b2cc49f00b912a2e79f8ad9184c235ea53462c7b84d841f2d5f1345ce0a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_00/best_epoch.json",
+      "sha256": "87310c7d200d7f9dd6ddc5c33c84aa5ae879878e5da25788f0d3d46ff9ca62d3"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_00/inner_record.json",
+      "sha256": "c072a7fe40167ef23942899ce3ea24253299ef3f347116fbe0ca56313621131d"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_01/best_epoch.json",
+      "sha256": "3bf0fc6e268ed3e93ce522e7ecc8a5f14725e202d56a0a0f41e2df89f76267f9"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_01/inner_record.json",
+      "sha256": "57697eae7af8bf1fe013aca6a369538aba25204d4c9503905b89913caf6e0543"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_02/best_epoch.json",
+      "sha256": "82b604db942280a3e9cd5eab56079a64f1edf997e810230975b7d24b57b98433"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds/inner_02/inner_record.json",
+      "sha256": "42fb943c9344a84b5aac8dc41c0601674314ebb5d2754e2ac3de3e4c0acca71c"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_folds.json",
+      "sha256": "d669ae578b3bc1f875b8723137a0164a20388429e6730841e606b0c9db2665a0"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_gold.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_history.json",
+      "sha256": "fd7fe919fb20df490bf7e6f24649dd93472acc5f4f9cfc4d7542d3bb92334e66"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_metrics.json",
+      "sha256": "446f99442cb6aeadcd1256f9ea330317e34ce74102012d87848e6f4abb58ace9"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/inner_oof.parquet",
+      "sha256": "f8f260ca9df38df19394746176b8fe89307a8351226c9e4d2feb91b4d77342e7"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/model_reference.json",
+      "sha256": "4f4c85662c5fe503d6fad1dbabff251c2d8c9d5b7f35c32409c2556a392b9c57"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/outer_fit/fit_history.json",
+      "sha256": "864ea4b655e0b855b0acf2ae75a665303067a6613194effdb02266796f7b9894"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "e66068c8506a53a3d1c6fdfc12eed4955e35c986ffb3b5c8bde15b3fd1bc7497"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/outer_metrics.json",
+      "sha256": "94afea71a000b4e87c5064647c193c57f6df608f96ae2ebd2857e713671a409f"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/outer_prediction.parquet",
+      "sha256": "3da7fe33ba50e0182c1f8a487a8a096f28d350abba3f77099e8d0c51e2f7e823"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/per_label_outer.csv",
+      "sha256": "48a8c6a60c9d18fd1a23be88dedfb4775eb796c7a8f93db4352aa8d329a38549"
+    },
+    {
+      "path": "outer/outer_01/candidates/e3_xlmr_title/thresholds.json",
+      "sha256": "f4dd699bf5854fab57788413f8d8c0f8756fd0d9a6e743739d8520f0b6c7529d"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/candidate_config.json",
+      "sha256": "9c0182f8bf12bb9f9f5d287a5bf9cd400d052433df3ffab0d4ddc266e4699847"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_00/best_epoch.json",
+      "sha256": "535e349fd86d9f7b0bb5d37de3e648daaf7de14408fca9def97b9cecf9557df3"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_00/inner_record.json",
+      "sha256": "7ad97f38a5b9c4c42f29fb7155db3738bc29d7e7c0cb9c35614584b608eeb154"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_01/best_epoch.json",
+      "sha256": "8d09dbb41d6b34897d52eebe94460399719058fc0402ef6300b16942dc37ab72"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_01/inner_record.json",
+      "sha256": "be56f08facd2c8aba803dc5c2aa89e7b415fabafbd64a917c2a3db46ba1aa9d6"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_02/best_epoch.json",
+      "sha256": "1620af439c59ad02d875205644cad583bc6c680af814c9785b0acff657c90510"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds/inner_02/inner_record.json",
+      "sha256": "5ef73aaa7d149c77b6fe475ed70c659c364944cdfc3058f1b3b2f72e8006b60e"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_folds.json",
+      "sha256": "c2f0c4a151ed029343986c08c9e7e587f995a154df7cdea145ab180d76fd8e6f"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_gold.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_history.json",
+      "sha256": "9d48566d4aa7a4912748bcde18e1dcd6c89ee05ed1bf74eb441776656923c30b"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_metrics.json",
+      "sha256": "5837143c34d465dc62bfb541c690f874fd9f64c571b46a2d5545591d42424f5a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/inner_oof.parquet",
+      "sha256": "9ac5343573078d6d7de92bb5283bf28552325480e67bf7dfa1b8865b5ca829fb"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/model_reference.json",
+      "sha256": "eeeeff885de109245d4145cdc7c21cafd733eea6b792c629313bd52ce881ca8b"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/outer_fit/fit_history.json",
+      "sha256": "ce14db8271f9ee876562037fba854eb13e2e0ca0938feb3d778fd58b94d6d573"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "bd3fdf14ca86acf7fb8756bd6c3c37b896e63bba6e8d8902e33c7abc70121051"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/outer_metrics.json",
+      "sha256": "20cada21037121d5da05e2a22637c78a856d2e48df087580d8f52b6942fa7463"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/outer_prediction.parquet",
+      "sha256": "153b63e3f6c0b197846fd8b472cdf2db8ac7fc0cbc173d68da3d312c9f9f5e6f"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/per_label_outer.csv",
+      "sha256": "95df7d3377ea7109fad7edf684671b35ef92f41ad8834b7c7e6de49a87442094"
+    },
+    {
+      "path": "outer/outer_01/candidates/e6_roberta_ctx/thresholds.json",
+      "sha256": "2900a429bfd7aa90a801b2836c1f6f007b029a8e4d5b9ed9c45d6aff22556566"
+    },
+    {
+      "path": "outer/outer_01/candidates/e7_deberta_v3_base/candidate_config.json",
+      "sha256": "b84f779705514c5fa996ddc5a3e0937aff42a45b9e51a3b791a1dc0dd590522e"
+    },
+    {
+      "path": "outer/outer_01/candidates/e7_deberta_v3_base/failure.json",
+      "sha256": "6eedf8f2924a43c84c3232aa0603f5015055263664f6689093e6e96705bfe0fb"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/candidate_config.json",
+      "sha256": "e4e77d105761ac20b2eb3813ec965bfa74d7d735843d8af5f28f5f49464789a5"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_00/best_epoch.json",
+      "sha256": "e6e8de144bf7a9173cb420a8f5dee5222a6d54181c9b094ddf4ead0c6f25c59a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_00/inner_record.json",
+      "sha256": "4efde3f62f1b80e4c33c168861c2a35bce61165f36b19275451e38850a54aeea"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_01/best_epoch.json",
+      "sha256": "bdef58666a32e1991434d384deedeab712cfcd8373737c44aee4482a1e86c2c5"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_01/inner_record.json",
+      "sha256": "fcf7c42c8e2f8ef5a6a0dd12f2bd66c9f522dd6439d7f1b88404d2a8c48c694b"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_02/best_epoch.json",
+      "sha256": "02e724ec5079bbc269ed7a2bb78b4226297785037272524c1252bfd25633d662"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds/inner_02/inner_record.json",
+      "sha256": "caa95839c51df034e15043582774a1d9fb7f5876f1ed7aacc65264ecd1fba858"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_folds.json",
+      "sha256": "321edbf24e12f58353f9ec6e63b4fdeebe29e2b5055bf17ed4369adf7f2f1aed"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_gold.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_history.json",
+      "sha256": "35e6ef9cd34e65a70e2af89dbaf2d2ef6e4251c918d3b787623c4970d2ef0a84"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_metrics.json",
+      "sha256": "c684e6da128cd2cea89fae017860d16f71f0a96e449a854e3706d8a4289e54dd"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/inner_oof.parquet",
+      "sha256": "716e7214203aafa8f4262ffc1b2a6cfda901563e2cdec87d4637cfcba1a0ef73"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/model_reference.json",
+      "sha256": "3df4160de411b31a4c46ec249e5a2a6239881f9c81b41a6efc01b67bc2d6b022"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/outer_fit/fit_history.json",
+      "sha256": "20b69b7d82705da7f919a24a5955be8d4261890ae71217ec9f11e805c5b8a2a9"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "6084117eb602fae076a61b8f30e2b52d6f8afed15c3eea2fed8ff9ce973a8e5d"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/outer_metrics.json",
+      "sha256": "46d20868c0607e382cf4a5a60bcbb07eef7a2ad65e116501adb10d8de0d81434"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/outer_prediction.parquet",
+      "sha256": "c0353c7d91ac2444eb0f4109c61fd2a8af83f34b42a83e0d759b47efad39e893"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/per_label_outer.csv",
+      "sha256": "27075645870a978c48b5b8d300ed423d7dad90e3e344a3e05ea736f38fdd43d7"
+    },
+    {
+      "path": "outer/outer_01/candidates/e8_roberta_large/thresholds.json",
+      "sha256": "a858bb7b80a2fd35fc8ea0dd8709b9e53ecbb2dadc7fb0e4aa5d9554c996f48a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/candidate_config.json",
+      "sha256": "d5edccffe5f229f6ba4fae30161d524be1e75e548ffff3dad8c2490ef7d8c402"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_00/best_epoch.json",
+      "sha256": "caa99b089c4488cc0d002affaec3218c263d22a5c73810ee4a0164f0b973510a"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_00/inner_record.json",
+      "sha256": "d4bdb789e4a8d5127f61d0cd7ca661ca346804173ef185da919d01f5bfeda39c"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_01/best_epoch.json",
+      "sha256": "f30649afc264c6aa19fdc9c3dec88b95b8855d3d6dfc6c4071a7d5bf22070171"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_01/inner_record.json",
+      "sha256": "825325681ca4515cc6a13bc9f8ceabfbba4ebba4ca65690fb97ca1aac7050fe5"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_02/best_epoch.json",
+      "sha256": "63fbd7c2d4d17c894dd847cbf200423115a6df93c982d2add9a642a26b47bda1"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds/inner_02/inner_record.json",
+      "sha256": "37b747f956e6a6a5227dbdb90b433b020844182de7b388bcf3d63ccf05276418"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_folds.json",
+      "sha256": "b21583e59d549f347fe2ba89eb9ecc3544773beda1431748244d953613d1b021"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_gold.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_history.json",
+      "sha256": "92072066d5015e8dc0e0db01bdec57b35d4d9a8c8e85e551d29d14b5a3a644d3"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_metrics.json",
+      "sha256": "b82ab12ea3ef7d5b194417811fbda6c76d3408c3bc53217e9f3c6dac75a8c89c"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/inner_oof.parquet",
+      "sha256": "daf2695c31e22f0814960f22f9166ea266729b0aa2e01382932cec3d600e51aa"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/model_reference.json",
+      "sha256": "f534a2eb3cc6d9dcf3762da3b9d832bc7768669150def68a3ce970f037b47c11"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/outer_fit/fit_history.json",
+      "sha256": "ff54b6d794119e2f3bc497175fe32091bd7067c61cd1b0d0026c396022652726"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "609e1fbc649c4c515042cc865bbe64bc178cfd32f3fdb9420776065656bf2af6"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/outer_metrics.json",
+      "sha256": "662497814d457ce5b2c2db860aa93c0b4168e5f33f1fcaae40686234eb563168"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/outer_prediction.parquet",
+      "sha256": "d8cd7d5e04fa29134796e101069ed6a7da7342398219a9eb8bfa40e8cd91bbb7"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/per_label_outer.csv",
+      "sha256": "86616a7364321ccac6e33214ead9800b6419104cfea4f7e2a7fa3b51b950dc63"
+    },
+    {
+      "path": "outer/outer_01/candidates/e9_electra_base/thresholds.json",
+      "sha256": "5f4a5a501c330cb367c183cdb6097ff3dfc13aceef7272a6eff69249ba21f9a2"
+    },
+    {
+      "path": "outer/outer_01/decision.json",
+      "sha256": "884fc29f128e157d3cd03999f590b899ae271969fe7fcd41800581d79a656432"
+    },
+    {
+      "path": "outer/outer_01/ensemble/diagnostics.json",
+      "sha256": "0c83cd7b9e39c1c495ddf16448e7613a167b53de41da37ff760eda59d4bc9812"
+    },
+    {
+      "path": "outer/outer_01/ensemble/ensemble_outer.parquet",
+      "sha256": "77399827064870aa8c038be7ebd134fc9613afc840c62222b75549def8386537"
+    },
+    {
+      "path": "outer/outer_01/ensemble/ensemble_thresholds.json",
+      "sha256": "5c532f029aa9e71c290b0dc54ddb938b653519aaeabdee23f396e7943d2bb250"
+    },
+    {
+      "path": "outer/outer_01/ensemble/ensemble_weights.json",
+      "sha256": "c2c8ad657d92546fe0bfa25b951386e2efb339378b25826058f4fb3c465bcdc0"
+    },
+    {
+      "path": "outer/outer_01/fold_meta.json",
+      "sha256": "771903a11733c9bb7b0fb67eb1c1ce712f257fc8bf3cf12df2ca2dd2c13ecc72"
+    },
+    {
+      "path": "outer/outer_01/fold_metrics.json",
+      "sha256": "21e5021eec2f2ad6dc27ab58c3524e49c5bb520376bbaa3eb88c337359ee3f1e"
+    },
+    {
+      "path": "outer/outer_01/inner_truth.parquet",
+      "sha256": "31228538b8760659f9b6bb5ea0066482a1d8e9f399d8c82444d8fedd8eb2f421"
+    },
+    {
+      "path": "outer/outer_01/per_label_metrics.csv",
+      "sha256": "5ba81bef88e4717cfd4a7b8ead27b5b5fc1f0eb18df4e8a96043ceecd1f6392e"
+    },
+    {
+      "path": "outer/outer_01/validation_truth.parquet",
+      "sha256": "7da60237fd7697e2a94ca347c8141d1efd5c7e823df097e6bd10f0e6da3b2437"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/candidate_config.json",
+      "sha256": "0fbf5b497f208f9d0e6de8e8ca924a46ab62b28b1de31b0ede0b568ec1014904"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_00/best_epoch.json",
+      "sha256": "7c043372316ad935bec610e59b25b6f61c1d18172acd4dcd9aa2320422a3e2a3"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_00/inner_record.json",
+      "sha256": "922d69399e949f1652bf3b8236e5412d4cb1b32ad317835f2e558e72105c8f56"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_01/best_epoch.json",
+      "sha256": "15ce1132c33123da1f89a1f06840d72eeba2171226bbde10cb2bda9ce76bc906"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_01/inner_record.json",
+      "sha256": "2c1ed82986485977ec8dab2f26c299699ccf672c7a0a9c7831bef5bef715eda7"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_02/best_epoch.json",
+      "sha256": "6def9db8bd8a97e97d5d23f01d2470ae9bfb46e0e103c8dbab3813c4ee99491e"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds/inner_02/inner_record.json",
+      "sha256": "419bb51981455ab29480d2fdb5980dc1fc2b92bc8048b0c5fdd8b52630653621"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_folds.json",
+      "sha256": "04f82b8510a9b6a8124ecae39debadf78211b12ac9322e3a24c488f2ee01f905"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_gold.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_history.json",
+      "sha256": "5e147daa31e52d84803d189f50138470fa63f8f30053e6bca63dc15bc3e3cf13"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_metrics.json",
+      "sha256": "e9dcef983607d12739f128f0c063fd5e9ba716917b96a794d24f68a5c04bd69c"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/inner_oof.parquet",
+      "sha256": "3c293aba957a292ed819c1e7d4f689010067d618b12f03ebc2207919f28226be"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/model_reference.json",
+      "sha256": "546aa5b99617af1663b5a4a5b0adb4da35aec805779f2943be173aa4cee1a103"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/outer_fit/fit_history.json",
+      "sha256": "ec23d656e65e448696b1d41d6be847421d63b613279bf25fe754409d4c86f732"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "aceccad21ed6fb009f86a11123bcd736fe8e97b98fc8d0616f1b8793467aeabf"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/outer_metrics.json",
+      "sha256": "80c29036057c60f181528575a30218c4d814007b04ab6ee2cd3edae13e220a95"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/outer_prediction.parquet",
+      "sha256": "3c8c8496b61f6fe9f16364f319f8b4de398dee4a5c551b1db04fc63a866da610"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/per_label_outer.csv",
+      "sha256": "aa3064c4feec7c8d46f601b4d172eaa5d94b433014b32bb918ebe4715999dd2e"
+    },
+    {
+      "path": "outer/outer_02/candidates/e2_xlmr_para/thresholds.json",
+      "sha256": "b6e94474c3bfdbd37aace6542a7b35714172f6c0a8b65f0cd005102a0cd11e30"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/candidate_config.json",
+      "sha256": "a1b4cbe87a870d2ad823622e13e2148002dfd2a91c644feaedf2c507430b9cf1"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_00/best_epoch.json",
+      "sha256": "2c4bf6c7097e4a261477ec79240182a46c4a1eaa70336119dd65ba261dd07bfa"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_00/inner_record.json",
+      "sha256": "554065ece2cb09a419737a1e86d6d688c8e907d91078617b8e090ccf1ac398eb"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_01/best_epoch.json",
+      "sha256": "afc68f4d9061987c87f4076f0ce32a3025fc3c6f1e343043138f971b07ad3103"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_01/inner_record.json",
+      "sha256": "d7bfc26f98435b175acd7d3384d9cb0f3cc11e52b446975565e4e998149a9845"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_02/best_epoch.json",
+      "sha256": "cedc517ab5800d9ac94b39b6f3f70b53613179e170690c1d89149a7707ff3987"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds/inner_02/inner_record.json",
+      "sha256": "04d1de54d95d1f9ad323fcbfa60249bb873ea562c69829576b36c7d7c655cda1"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_folds.json",
+      "sha256": "9d31d70739156cd5d50557f1943491c745ac85dca65c0ffd27e4f2e75af5748b"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_gold.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_history.json",
+      "sha256": "8b98b256ebe90d808edeff10f9a554093bc92f150d1e8267e893d0ac9612c528"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_metrics.json",
+      "sha256": "5c0ed999682c23fc35cde95fe5508cf74ce8d60066bd5755e5b975a6b268ce49"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/inner_oof.parquet",
+      "sha256": "86529f9529aab424a5a450468c983b6b6f099423864ca15e726d465b5cc834b8"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/model_reference.json",
+      "sha256": "9664b262f05b9b5e6845c49d22c154250d59597fdf8c85077c13bb0259ee04e6"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/outer_fit/fit_history.json",
+      "sha256": "5311fbfc2c2264a4cb34c3a78d60615771883edb8fb119fbc65396d00c3e0459"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "f832917461c61132b8d1d355a8b96b68efb0d110f8dea6878a766a2610afaea6"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/outer_metrics.json",
+      "sha256": "88a0866061300053913926682cfea909a9f2baa06a0dd259e932983ffa3e4d72"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/outer_prediction.parquet",
+      "sha256": "09afea1279154378c8da63370f5bec308fa769a87afed89a8cacc1d254f01648"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/per_label_outer.csv",
+      "sha256": "c3f2636219216c64ce272ff24abb09506105ac512c610271504fab5949257e8c"
+    },
+    {
+      "path": "outer/outer_02/candidates/e3_xlmr_title/thresholds.json",
+      "sha256": "1b1cc6adf76e033d7c3424c8aac65045cbcf01ccede5bb8a9d3712bfae99ae6d"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/candidate_config.json",
+      "sha256": "ef965ad587a31f70e0419899ca5dec8651c8b3d9ca5568ecdd7c017cb47fe4e4"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_00/best_epoch.json",
+      "sha256": "92d28bf58825227cf343f33697737885923d1660d426457e834cd3cf9e576f89"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_00/inner_record.json",
+      "sha256": "d676d761d389f0fae185a6c67ac869f67ae1d50db1410fa876d2d76f1de47e68"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_01/best_epoch.json",
+      "sha256": "976709ffba8fcfea5d2d9b1f279952f1ace34bb9dedb489970d1d01a254baf3d"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_01/inner_record.json",
+      "sha256": "1cf0467a49db1216516d0620269e17866d700262499277856b9bca4a2a80f540"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_02/best_epoch.json",
+      "sha256": "5cdc99c5e00f5961d69107c0483acb92a2c19f6eedd36b854712c50d01c9f61f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds/inner_02/inner_record.json",
+      "sha256": "23b3fb6a75e68bf54776d07b8c54de423d1383e0c5738dddb942a7abbfed28e5"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_folds.json",
+      "sha256": "c30afbec10f2b31bb39f17b67f790c669cf9f0b346794168bfffbe56da19892c"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_gold.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_history.json",
+      "sha256": "ae175b63bbf07cdd683bd9ee221fd3196a94182bcaedae4c767f8916c82b4fb6"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_metrics.json",
+      "sha256": "d0b42f05c1784efcc1d72db763ce87a20fdf26d43cbcf418fd8582eb4f1c0068"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/inner_oof.parquet",
+      "sha256": "e4cf4ad4cee28c3a21c5ea6633abcd08980a77720e07d5d60eaa9d7c5fbc7a46"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/model_reference.json",
+      "sha256": "d8445e790f3ccd01078ee1b8263168f7a0abc40baf4abc0fc93b167cb0adbd8c"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/outer_fit/fit_history.json",
+      "sha256": "d352773f59360ee768ec68d88e39731620a1095d43fddf35a98c02a1699fa89d"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "bd3fdf14ca86acf7fb8756bd6c3c37b896e63bba6e8d8902e33c7abc70121051"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/outer_metrics.json",
+      "sha256": "1d3c1528c129f0cedd1ed01335180749bdfe09ab6ea0f62f5bd1e08741ee890b"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/outer_prediction.parquet",
+      "sha256": "7c08fc09f600787a6a0fdc3fce03946c21a66be03e2bda3e950639b72c9318c6"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/per_label_outer.csv",
+      "sha256": "32007eef6c112f71d5212136132a810aae02f507775bb9c88cd48c355f1dae3a"
+    },
+    {
+      "path": "outer/outer_02/candidates/e6_roberta_ctx/thresholds.json",
+      "sha256": "15ba10ce270d9c75878eabf366579dfc652d6c64654131f6d9af7c342428546f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e7_deberta_v3_base/candidate_config.json",
+      "sha256": "97aa1b7f20ebddbe4d51068bb1096e3231553bdf227702d8f706e5df1cab5efc"
+    },
+    {
+      "path": "outer/outer_02/candidates/e7_deberta_v3_base/failure.json",
+      "sha256": "e1e50ea9f1928c95548566087ef55f3df5a8e999fefe1826016e5ab21fce2a9f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/candidate_config.json",
+      "sha256": "b9badfe25eb66affc5a0d49c57f60ea7e4493c35c648ca87bacb2b43ee53feeb"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_00/best_epoch.json",
+      "sha256": "f9e8b825f7685fef53aa1a8ca724eb3d1d4c531f19f5b0d62a4332ac671adec2"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_00/inner_record.json",
+      "sha256": "36e187127afc705833ce53971747bba81f2eb52f4f42b2d8de206b798722620a"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_01/best_epoch.json",
+      "sha256": "3607c125d2264de08a60f4dd88ff9ec311af8923f7a6b034454536356ff608cd"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_01/inner_record.json",
+      "sha256": "404645429b6fb8dabe0cc2554c0f8f7b2e7cd13b1c4cfa25223d663809a47603"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_02/best_epoch.json",
+      "sha256": "0effe5d2bc59f08025f416eb1b093b7a712ed23b2299be4ee7ab13d8fb100748"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds/inner_02/inner_record.json",
+      "sha256": "1a064a2c4cd74a6e6a4cce3344570718471bd34d5ed1102af3cf0db24d7a22c5"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_folds.json",
+      "sha256": "1bdd16df1360de8d4fddbf0ea548d1b66b9d6963b387c1a6b97610db619b4195"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_gold.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_history.json",
+      "sha256": "edd9592a526afb7f05f3283034d0bb60eaf4d05eb7944af5542888818dc67346"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_metrics.json",
+      "sha256": "8e65f7c8b3e35afaaa9f75747b7bf0a7afac59cf2a80d267bc437721b8797bc5"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/inner_oof.parquet",
+      "sha256": "2207a6b8227db66359108f9275a82bc34c74cd75bb43376304e4a8a5f211eb4c"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/model_reference.json",
+      "sha256": "0b11d1b06e6660e87e2ebb0dfc38a3414b9c2d07393dea8f0ef9a10a58254e1f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/outer_fit/fit_history.json",
+      "sha256": "43a1b1d1788ae372d4a10cba1907fb47a5cb0c530160a5b78b4bcb9308980e11"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "6084117eb602fae076a61b8f30e2b52d6f8afed15c3eea2fed8ff9ce973a8e5d"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/outer_metrics.json",
+      "sha256": "abd88a19093f176422a9e3c25206c1e282f5815dda851714ae836a4f0099e9da"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/outer_prediction.parquet",
+      "sha256": "5d1d4e182689d7b72be955ef5e969184d6a34eec3e5148453a39a975866de203"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/per_label_outer.csv",
+      "sha256": "8a80a1369b38ae7035c8529ea8f3f2c689761a8e8f514f3e5fc8ccb7305062ea"
+    },
+    {
+      "path": "outer/outer_02/candidates/e8_roberta_large/thresholds.json",
+      "sha256": "553ec9e29c1f3e2691c2dd780ffd425b5ce5fb5291532671b0ac59769998a036"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/candidate_config.json",
+      "sha256": "724d3717dd85325be7f38b205c815feb5e90f1d2f408319aceb039bbe2d6c4f8"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_00/best_epoch.json",
+      "sha256": "1e77e0e29d0a24515ce05a4bd533943aeaed3e990b65583ab0fdadc52cbf3617"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_00/inner_record.json",
+      "sha256": "62a75864407666348bdff0d8a8947932c0db0257447c4dae6bb007baa99d7958"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_01/best_epoch.json",
+      "sha256": "ab6eeab4a77e7b85496d5064e31c5144e2e51a2abea2d66995e7fddcae99f3cd"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_01/inner_record.json",
+      "sha256": "cfb3ce67c2a71a8de8fc111b49c2d39db0481478504e9d7158bf50a9d58f1585"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_02/best_epoch.json",
+      "sha256": "2d95c10f7523062823690644618ea9b140e1fd1eceaf3383aa2367956b4316f7"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds/inner_02/inner_record.json",
+      "sha256": "86b870640de2c2fc1884ba5c7dcce607e7cec1010a1abc0fd346b83841e0cc51"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_folds.json",
+      "sha256": "03602a0511534dd5f78432c808b9f8789d36fa159811298177314d5c96190d18"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_gold.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_history.json",
+      "sha256": "d1e09a3d52c3f96038c0f9862d83912e32e8892463fe6d790800a203e1aab887"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_metrics.json",
+      "sha256": "60da14665344e9ff93cfc81f986879ed3c64a84fe670e15219e94944970c8e86"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/inner_oof.parquet",
+      "sha256": "68d8c335208284bdd2b4e3b3bf72420a6359ae53a2ffed82bf93da14fb292578"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/model_reference.json",
+      "sha256": "996efe1285d5315d50601c766a442eb4e8885906895e34e7fb6cef823019dff7"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/outer_fit/fit_history.json",
+      "sha256": "aa357394bad0d0295684174ea1a48e2444bc2656f0ac79e036c451e2045770d8"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "e4666d746c2027c0691d158c3afaef5cd008eaad30bbab8f98574826afe4d25b"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/outer_metrics.json",
+      "sha256": "8623bea421963d4ce22dfdc358811226a86e5ea8d6c6217f2e92bc1b4437c4f0"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/outer_prediction.parquet",
+      "sha256": "f81631025fd7ca600add49bc3f2f49bad881ed8418b21ca0f92d8494212c7147"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/per_label_outer.csv",
+      "sha256": "e3db730753fc0ee7c009b0c7e24efbcbbe890182b1e23a441a38f1b9a9dd03cc"
+    },
+    {
+      "path": "outer/outer_02/candidates/e9_electra_base/thresholds.json",
+      "sha256": "e5ce30187c9175da4dcb31ee2f6889451fa85df30fbe6a66f55ef53cf0524443"
+    },
+    {
+      "path": "outer/outer_02/decision.json",
+      "sha256": "52ef2d2208bef088848cf392a9abd3ea3ef40645f38abba3d7341388f46abe08"
+    },
+    {
+      "path": "outer/outer_02/ensemble/diagnostics.json",
+      "sha256": "859e09e4070a68b8dd17232c116fcf2eda7be7e28f58614514e1e95734c5934b"
+    },
+    {
+      "path": "outer/outer_02/ensemble/ensemble_outer.parquet",
+      "sha256": "176d2b0d7cf7d264942fc129d4f739b72f50232498c69ba18f31fe60edca8b62"
+    },
+    {
+      "path": "outer/outer_02/ensemble/ensemble_thresholds.json",
+      "sha256": "200490ab3ff0e587fb1e45e8204131656c9bcf78a79c9062c69b635e95f33698"
+    },
+    {
+      "path": "outer/outer_02/ensemble/ensemble_weights.json",
+      "sha256": "d83d1df2d21dd7496ff01c17597b647f30c46b934da42a7d4c36a7cf87be4c8f"
+    },
+    {
+      "path": "outer/outer_02/fold_meta.json",
+      "sha256": "04403ba3bdf10deeca873a9ed2e462de615eabd41fc374f538cb193a24a14abb"
+    },
+    {
+      "path": "outer/outer_02/fold_metrics.json",
+      "sha256": "0773566814c4275243bbd8d22fa7c348b35deff376589de262701a1690f8241c"
+    },
+    {
+      "path": "outer/outer_02/inner_truth.parquet",
+      "sha256": "8aaec8fc3814b1014c8a0b187221d2f12820c6bb889504be4c1c7d0756a49e8f"
+    },
+    {
+      "path": "outer/outer_02/per_label_metrics.csv",
+      "sha256": "1657589eb7f3e5cce1cdcb5033274f616cef815a3c2f5d7203e375da232585ed"
+    },
+    {
+      "path": "outer/outer_02/validation_truth.parquet",
+      "sha256": "2515498069b36d03c111d95c6c1688c4d19ace83cbb47d481daa6d6c2b7c3e86"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/candidate_config.json",
+      "sha256": "0f6d1663d98f7047aa80a7f7c1d651256dc5645a58cee2df61e666d9bfcbb3ff"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_00/best_epoch.json",
+      "sha256": "28d4e1e4211094d7315479868a9b2e4ecda3e310c2a8300dbbed08a579bcd0e7"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_00/inner_record.json",
+      "sha256": "e8b5dadcabc1bb4492c259f4f103800569e1eee9cf1d9698efb7ad236c0c22f2"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_01/best_epoch.json",
+      "sha256": "054e7e309cb3d00fe402f8a13ca52059699e2132fdc97c862c966eee100a4f40"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_01/inner_record.json",
+      "sha256": "3bd486e0b3307952748a9ad4c5a8462deac96a2a35f618bd7fb17c5f4d116ff4"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_02/best_epoch.json",
+      "sha256": "594581732e465be6db77a617139d9bb71f377bd704940a893df390127c68e556"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds/inner_02/inner_record.json",
+      "sha256": "59bbfe2382d572bc8bd3d8e2de7e99da0a72c656227579474d64a8d30574feb7"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_folds.json",
+      "sha256": "8a4c512206499796e813a6ba2f6ae4c7b9a3615cef5e22dd6521f9f25f111313"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_gold.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_history.json",
+      "sha256": "ca07fd347df314b33d1de4793eb68fbb69b7bd5f080d31707a4863651e1f5343"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_metrics.json",
+      "sha256": "5e9896beaf5a61114005c7340884ab359c48558dc79ac28087817c58721b42c3"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/inner_oof.parquet",
+      "sha256": "edc1cc3330858aa02529812020adc0f39d1419b5044c2f1e01bdb4e2429a8a95"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/model_reference.json",
+      "sha256": "6972b009354654017226c7cbcd199422fd85e1ae2e67a5494e3afbe98dcfb241"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/outer_fit/fit_history.json",
+      "sha256": "c3371a4c1c9040986b257d103762e84d98f4a48ba150795e15e2aca424c87b62"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "5de9e0a76d281902fa3b050afdf8e43e88a572e8900317cf9ae09fee09706b41"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/outer_metrics.json",
+      "sha256": "8e2d220619f18ffb7752ac8104ee4e1c4744cd0da3a740c61939d29cc97833d9"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/outer_prediction.parquet",
+      "sha256": "e15356927ca8d2272f3e9870d26ea49210d048549f770cb2706870d944186f90"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/per_label_outer.csv",
+      "sha256": "f68096a1b233404e700ccb0612f80d04ae720a4d847992c531505defebb6abdc"
+    },
+    {
+      "path": "outer/outer_03/candidates/e2_xlmr_para/thresholds.json",
+      "sha256": "aad42f025349db6a1e6ccb51aa93c931658bc98b3888c54d2b16c4825f04574f"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/candidate_config.json",
+      "sha256": "267af8ca9ef2bf1cd3c1465034470188934fd0affae895578464859605100150"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_00/best_epoch.json",
+      "sha256": "b019bb35247d9779c3396cc76d7f501a9a7c5db48b41bea7fbfc933159d714aa"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_00/inner_record.json",
+      "sha256": "f960837a6cdccae411bf7c09624119b98349fcc0c7a95a49edf36a1cc3cf1178"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_01/best_epoch.json",
+      "sha256": "a826cda8453ce8c4c39d41d9dc920c0e1e961626b40bcf30435fe37672cd88e5"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_01/inner_record.json",
+      "sha256": "e2b79a9f01ddf5021be88318fa84ab1884d33d02ca6c913e75c529b71c33ba68"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_02/best_epoch.json",
+      "sha256": "bcbdf49b6cbc0d234d4c09fbdd8a5f2bce9879b620ad373f6fcc628375277833"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds/inner_02/inner_record.json",
+      "sha256": "77664b47fcbbdae98e411b76679b72417b3a72eac1ea975284bf32bc880f6625"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_folds.json",
+      "sha256": "b107389d0956eaad0a89e3c15e855cf7d0046b75a5dcd9d9b0b441c8fbd07b0f"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_gold.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_history.json",
+      "sha256": "edc15b1eb75c5071d0c2030a2e4da05cd64b667395328458263d94baa93efd27"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_metrics.json",
+      "sha256": "172dd3ad6963cfeaa9a5b2f17d896edae30474ea892a0b51c739af0622d922da"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/inner_oof.parquet",
+      "sha256": "8024ef2b16e18a2e23ff8370e842a305b31c22ad218766b8134b60336b3107e7"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/model_reference.json",
+      "sha256": "ab42cc1fb5aca94ec432fdf54ef1fa495673503cda505810000b6a641c6d5473"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/outer_fit/fit_history.json",
+      "sha256": "3e7b4112d919e384656ba7be171c0372fe338f6df34bdf736973b6c2c2cb823f"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "b8a470cd1919705504bab37174fde01ef955f101ad51eca47c63e4eb9c5dfe05"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/outer_metrics.json",
+      "sha256": "76f135bb2cb6cd8aeb068ee6268eb6755e79757cd5bc6d83d1ca943144b26076"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/outer_prediction.parquet",
+      "sha256": "4f2f108a076933df2fe02f14a9cd0ba59e13aaa842f731bd819520c99ce38dcd"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/per_label_outer.csv",
+      "sha256": "b0ad511b011b584049810fb108a41d048eb510ffce697c747ba8ed35db69a6f7"
+    },
+    {
+      "path": "outer/outer_03/candidates/e3_xlmr_title/thresholds.json",
+      "sha256": "f7589ccaf74dc9994d546351b205b2794caedfba952270612ed05f04ad4220ff"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/candidate_config.json",
+      "sha256": "05db12ec38a7a93872f8b52064206798da18c84c9653ec330c77d9796fb53243"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_00/best_epoch.json",
+      "sha256": "ce99d0cb7ee360d5b7a80f34182743267ce5b131c1127a8d6aac646f416ad052"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_00/inner_record.json",
+      "sha256": "da1f51d354c6707ac6f6b896d47a53f6acb387e23087a434ff80d97fc9185d04"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_01/best_epoch.json",
+      "sha256": "c8d5958bc54fd03e01ee9a5525915eebb5dbf3716d3e0d4f4382f2f646012de4"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_01/inner_record.json",
+      "sha256": "23509c98ca27b34299058a27886ca881f04cf84c390d857f7ec018689db3133b"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_02/best_epoch.json",
+      "sha256": "78a7e447b706c3706fbbd04d602e69feda48df5424a969c72dc7cc76b73744b0"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds/inner_02/inner_record.json",
+      "sha256": "aa0f44acb1f7efc77a9ad32f4413524bf17f5b5436b08eb59d6faf3219bcfcf4"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_folds.json",
+      "sha256": "84a340d54ca52b6d6337a891e4a5d828f44c03f95b5d610fe2e7938bd233a167"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_gold.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_history.json",
+      "sha256": "113e6f5f01bf4fd838a9de6b4a37fa3ac79ed892380e32ab98d07ea033c2aab0"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_metrics.json",
+      "sha256": "9bd65eeee6ff08beb112f82697eeed7b93baf31789aeb5556bc87b94c43ebb32"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/inner_oof.parquet",
+      "sha256": "3c63128c012c8f83604d80d9f0630ea6c3f387b3aa5c738bb7f93fb860fce363"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/model_reference.json",
+      "sha256": "edf52799a36e6d2c56e13b85ba40dba1aef18b17dc5b9cfed9250144e652260a"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/outer_fit/fit_history.json",
+      "sha256": "2819ee80b48fd0d94c746e5b2eeb6d23f2d1fff77a0fb5ef1877ea3d220e9875"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "042da7dd9593b00d7a9ba35da32562a3aa9188b106fa95b0500cda37ca0e945e"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/outer_metrics.json",
+      "sha256": "37d7efc51cba2b849eca5b26f8f2afcadc48e9bc6077e45e1f86581313baa78a"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/outer_prediction.parquet",
+      "sha256": "82771916d262e82787ccdffd7ccaf3b0ddfdf553901f11d790e437d9ecd05156"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/per_label_outer.csv",
+      "sha256": "019daa0212c3456f7b5fedb4b2cfd7f52566a8e898a2a9f113a67dc44e06c49c"
+    },
+    {
+      "path": "outer/outer_03/candidates/e6_roberta_ctx/thresholds.json",
+      "sha256": "c920a65e557ad46379f4349f50ac3443cebacd5e789a00a32539102536ba5730"
+    },
+    {
+      "path": "outer/outer_03/candidates/e7_deberta_v3_base/candidate_config.json",
+      "sha256": "d5007621c2fd2d577c22cb787ac8c222eb2e1d4656b1bc1886f57fae85f941f1"
+    },
+    {
+      "path": "outer/outer_03/candidates/e7_deberta_v3_base/failure.json",
+      "sha256": "83cf5c0bc7e392835233bd6a374b88f392acf8cbcbc290124aaf5f58957e7f5c"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/candidate_config.json",
+      "sha256": "83bc6f16a9fbdf80eabbea3113ce5e4c0fc9cfcf4e527feb5058f6baa29be8a8"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_00/best_epoch.json",
+      "sha256": "ae864d6f9bd8f5048a17485bb8fa4eb74b52b7d207be725a9b111fad52a4f693"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_00/inner_record.json",
+      "sha256": "61cbb8b156f249b09041175a2cfe83fd0e8afe8de62bb0e04e8f1c4cef3e38bc"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_01/best_epoch.json",
+      "sha256": "e7f4c3152aa196e30db9ea3b646ca5984d5d25a912eeb492156193892352c89b"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_01/inner_record.json",
+      "sha256": "33c2186a62813abc2b7b2dbb3b9909fddd9534c1297420ba3addc558401d4965"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_02/best_epoch.json",
+      "sha256": "3b20cd53dce1849686f3dc565631ef5e520d4a6ff879341c385330f5b7099842"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds/inner_02/inner_record.json",
+      "sha256": "b39a8aba18ceb3a118f0c70a52693bb9242479085b3e8232f5a579f167e496c6"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_folds.json",
+      "sha256": "2a5689b2ee8becb665d69f44dea20cc9ebc5332e48cac035d46114b8079b5c17"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_gold.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_history.json",
+      "sha256": "220fbe9eb6447d18f92660b059cb7e4f77878d58c196c36364ba3deb505ab3ac"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_metrics.json",
+      "sha256": "8937ff3c2e484b75f63e6d2cc7fad0fee43f4d3e5dc1eb239b332f740a859076"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/inner_oof.parquet",
+      "sha256": "570d58e59a505ed89811ecb74be54b4c2bf2df14fa8b63ebd1e500c4f2354879"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/model_reference.json",
+      "sha256": "81a8663fab5215928e16cd23654a243f4d059b35e46d8c40d27ca4a259f614ed"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/outer_fit/fit_history.json",
+      "sha256": "6ad3a021e14925fc906661525d686a3c63795fcdcc68062f0cf7f1cbd3d5f875"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "47af378ea9b8edf573bd4efadde0e58cfa7ef0be03cfc45746cd4cad2508a7b3"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/outer_metrics.json",
+      "sha256": "e456237e00b2b7cd22cdc3cec87bcab699c22ce41deb32b9f072473e5b95ecaf"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/outer_prediction.parquet",
+      "sha256": "1aa8b203f92e6ca8db2a915646b8011e683743933b29719d1180bb231412ce61"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/per_label_outer.csv",
+      "sha256": "0bf128164c3cdf28c4eddcc1430cffb245d688453f3a9cb7411af71a45bcb8e1"
+    },
+    {
+      "path": "outer/outer_03/candidates/e8_roberta_large/thresholds.json",
+      "sha256": "f0cf41506554152ff4691c61bb07ee7435ee3b74871c6f225a4726d8aa2e235d"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/candidate_config.json",
+      "sha256": "6d077d281ff9a358c49283ba2bed6fdcb8c36eeea70b3be941d2eeb56480bf70"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_00/best_epoch.json",
+      "sha256": "288c56d952bae85ba00180d285d0ed97eb2016bafaf5680fa151deb86ce3c4d4"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_00/inner_record.json",
+      "sha256": "68455a3a643f9628e92e0136be88e4dec4b924194231516c860dd52efd5338e5"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_01/best_epoch.json",
+      "sha256": "ebc6f1c9ee1835688424ebb7b7a0bd8726c170a77eb0363d387f77f35cc46392"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_01/inner_record.json",
+      "sha256": "d55b65699158c0a350c73ef3dda4ef32a9589ea2c5045434589f40bf5809228d"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_02/best_epoch.json",
+      "sha256": "f982992d74bdbd648f805ef115e973933cb03bf143d51d303b44c87f615aa37b"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds/inner_02/inner_record.json",
+      "sha256": "8bbc014a41f843f935fff32fb6d495e06f583f560a5e9c8040567cd2745f3893"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_folds.json",
+      "sha256": "e46125e43223632e57dc1d0f27262c0ab065ff34a50de6500f0f01d57c1fc580"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_gold.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_history.json",
+      "sha256": "94c0afc0f9983ebdf85b89374be97ab539dd0a5c3e799d57167dd4afdcfc6163"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_metrics.json",
+      "sha256": "186d14cdc6f681890b2f26e973b3c8a5a7fdea20ed987936be718658fd8ffc94"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/inner_oof.parquet",
+      "sha256": "a9827d83ae09e46e7b3f2e8734ef9f701f60744c98c15e13cb3c74739ce61bf8"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/model_reference.json",
+      "sha256": "1ea41d4bd7e3519636845669614aaef5b0a6a98beef6258c3b18f5dfa3dec9cc"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/outer_fit/fit_history.json",
+      "sha256": "6e867a0c8e77482513f0d9dfde11e16dca2c9d270f082fa804994a7df86e6506"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "65f524cd15df4fb39b6e68e981e7ec2f2566b31630d00fd27b42cd9551df57cc"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/outer_metrics.json",
+      "sha256": "d36dba904c575a07aee36d3d7635b8fd14d27652b29a186e9854e680ae6939c4"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/outer_prediction.parquet",
+      "sha256": "efe2debc2fa19d06abfab7e667056ffba07ea4ca9fb8131b1cd6a85e22b4fedb"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/per_label_outer.csv",
+      "sha256": "087538add4de711dd7fa73a27fa3a4de56b9594d192ed7dcb6a755cb381b2afc"
+    },
+    {
+      "path": "outer/outer_03/candidates/e9_electra_base/thresholds.json",
+      "sha256": "49ed7ba16eee08ad4bbb4f980e967105381eab54ddc0d5082b79adb0d89e66a6"
+    },
+    {
+      "path": "outer/outer_03/decision.json",
+      "sha256": "916be6256495c7bf2e0c64c35557972b9efccdad17150069bbaf1b3ec2906701"
+    },
+    {
+      "path": "outer/outer_03/ensemble/diagnostics.json",
+      "sha256": "09bb9183923d2001ecdd147fd9751da17441153a16b70a5f653d01d459337626"
+    },
+    {
+      "path": "outer/outer_03/ensemble/ensemble_outer.parquet",
+      "sha256": "c2a818c7f50af378f3677b67e3eac76dea706db128e7bad5e0208bd1c1898c6d"
+    },
+    {
+      "path": "outer/outer_03/ensemble/ensemble_thresholds.json",
+      "sha256": "4052cce14114aaa15989567ae7a4ce390c7834bcb91903de9156dbb839b03ebd"
+    },
+    {
+      "path": "outer/outer_03/ensemble/ensemble_weights.json",
+      "sha256": "54ec58a467d99be8e1c4d30b511611b8ef684e5ca44d37ed5d38e92dec5500ae"
+    },
+    {
+      "path": "outer/outer_03/fold_meta.json",
+      "sha256": "1c8b6f70c628b020595d184cd5d9cd09730f657e00d3af7bd4e9c9eacc0f49a4"
+    },
+    {
+      "path": "outer/outer_03/fold_metrics.json",
+      "sha256": "55319b0d6b424720aaf126b0fba8c1db55c0843728eed19a90ed683a08cc47ee"
+    },
+    {
+      "path": "outer/outer_03/inner_truth.parquet",
+      "sha256": "02d555c4b109cdfb1174c4807de696986bc4732974a1dd52cde4f3caea6e3776"
+    },
+    {
+      "path": "outer/outer_03/per_label_metrics.csv",
+      "sha256": "ee7036a028f5c2cf3f7803ca0c0bdbe159e21ae24433dda68da0c9b9829b5d22"
+    },
+    {
+      "path": "outer/outer_03/validation_truth.parquet",
+      "sha256": "6cdfc630f6feb4c64a6df22ed2fcaec4f23794a8df618874b399300351e305da"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/candidate_config.json",
+      "sha256": "f17076210c6c5ee4a0197e6802a8579707bca32f912ef2ea2432683496ea09f4"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_00/best_epoch.json",
+      "sha256": "eb3174232f7cacf2f1d25cad7b265eabb14c3750b1dcaf63f50eaa686b2a473e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_00/inner_record.json",
+      "sha256": "f7a72e1316ed33bda9ad9c01e9b0f4c652457e1cc978e671e8e9ae8146148a1d"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_01/best_epoch.json",
+      "sha256": "4caa189b41caaf7f8a6bbd9adfa2e7042853387fd2254d2293888f9a2f916f89"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_01/inner_record.json",
+      "sha256": "1914da6ca406e6397ee5496c60c6ca46f061e9dd81292a3b1ca17d635ea06b63"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_02/best_epoch.json",
+      "sha256": "611739e34a466eadcd61b0563b5cad494efb6c0649224cfbb864b6924df705e0"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds/inner_02/inner_record.json",
+      "sha256": "79b01c63bdde1f8bc1f6deff599b4cb3a7456bd2449d935427235ae69a90f71a"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_folds.json",
+      "sha256": "5d539d0a7ddeb193f44d6c18cf4ff42f882fc34cfc0bf2b7f7d0910c6b231903"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_gold.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_history.json",
+      "sha256": "9384be960cbc27f8e455f94bbc621df9cfaa7b2bc0c3084e24d532d12133a98b"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_metrics.json",
+      "sha256": "22ab9806ac05c5adc699526cead2ccff0d3594fe7668ecbda710f4c19ef19c69"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/inner_oof.parquet",
+      "sha256": "c5889862db6746f9836f995a22006c015c62eb23b7bb2b6b5c2e71cb5a64914e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/model_reference.json",
+      "sha256": "4be1d8c94c7a16cdd7171bfe015ea48532b779f7797e327ec53c3dfb54d832dc"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/outer_fit/fit_history.json",
+      "sha256": "848d123ccd122da121791015e3ab442fa59a5142d17feea8c109de21202d3750"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "aceccad21ed6fb009f86a11123bcd736fe8e97b98fc8d0616f1b8793467aeabf"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/outer_metrics.json",
+      "sha256": "f815b36408078622ebf73dc2d8f6ed9e3377150d489b7c074974bdd845e32be0"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/outer_prediction.parquet",
+      "sha256": "5684aa38635ab22948b102a2ffb7d17de1484632575485c6258c875a52b9e8f0"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/per_label_outer.csv",
+      "sha256": "bae1b7fe8065df68fb909d1859b2412ad7770524b4ad75048a1d8ad677e7d26e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e2_xlmr_para/thresholds.json",
+      "sha256": "1a3539b27b6e3cfabd13d0cfb3bfda440f6ee7524504e00edccb34230ab61321"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/candidate_config.json",
+      "sha256": "d23427d34657d49449161f8c7549fcaf6a3a1db14ae1cd9315dacde7755af187"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_00/best_epoch.json",
+      "sha256": "cceaf4a008c6c3eb0a8a6a7d03817c322ac0c23cab5c3361157cf92722e34361"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_00/inner_record.json",
+      "sha256": "776d13b6d37d037342cef1c92e3daff923b1435cd0fc8562206f323dcb6b4b6f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_01/best_epoch.json",
+      "sha256": "e5225de7419b07dc1553b75ac18136d1041091059643ef1a10ca3b82fd09b4fe"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_01/inner_record.json",
+      "sha256": "b4bb8c8fa2271c02a1de6993975ab652c95d338af31ca7058bf59209253cd2f7"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_02/best_epoch.json",
+      "sha256": "e9a3ee4f557f66bef397a928416dd21e45d136961dd9d885a2a459405e67ea93"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds/inner_02/inner_record.json",
+      "sha256": "402e2c370178f06941ca05734ba33f3fda44e91e4ece91a731a00b54489403f5"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_folds.json",
+      "sha256": "2322c7c99a6771ea2f9629d1b5a1f1a7e255c1b4b9bbebcded19e0a032e5b897"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_gold.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_history.json",
+      "sha256": "402b673ca85227f135e2e7c5d2a82c12a1bd9327572a3cd1b1b9c82fbea1f92e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_metrics.json",
+      "sha256": "34bbd4e21e76c30940db6a8b264e54e24d5a460330feaa4d43b72ecf485acc9e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/inner_oof.parquet",
+      "sha256": "8c78ce9f7974470cbf6ab33da2d727899a572537e52fdf5ab8682c960d5f585c"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/model_reference.json",
+      "sha256": "10ab2c108ff8e4e4354de50936e7c87cc5f7a9fcd40c0b309ed82dbf3006a94f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/outer_fit/fit_history.json",
+      "sha256": "6f3f356cc8a955ccb81641360965a358e16e7e6bf45afaf863b5c72cd6dc27c5"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "d7b8a6893fc6f360444d93d0d89261e4f1a770c1a995ae8abb565ec29bc96d86"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/outer_metrics.json",
+      "sha256": "f2cba253238faee1012164872d1a43d71f6ded764e820830aa9c6ebeeb6c6c3c"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/outer_prediction.parquet",
+      "sha256": "3cea187fb633bdf344ce628d9b37a8b4648788e1b136e19f8d9fd14b76bdf3c5"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/per_label_outer.csv",
+      "sha256": "c7c592821f4b7c7b013609c4d864ceedbc1c59f05de494aee9b85a3e79cef68f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e3_xlmr_title/thresholds.json",
+      "sha256": "cf11c201079d91a97b93c00dc9f6c6249d443f3574dd13d1730a2a0a968b2b81"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/candidate_config.json",
+      "sha256": "d8e7193a594e0ec7608d60f4a195f2bcc7efbe5bf10e659f72ea0d9164722a53"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_00/best_epoch.json",
+      "sha256": "64d62ad980569ba5cb3eed8a32657ba2b831728efdf36487679f21445bff1a6c"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_00/inner_record.json",
+      "sha256": "315baacb99340ffba9a26812defa58656fe79be6da9471f671e596b88cb4f156"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_01/best_epoch.json",
+      "sha256": "e4d6116dc99f31099fb9be75ee0708ed9c9f098575557499749a1ecda8261039"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_01/inner_record.json",
+      "sha256": "dff48a58f101be8af3f6186037f4a3a9a640301b6b92b45f65cc7cebbb4c6186"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_02/best_epoch.json",
+      "sha256": "4cfed80ab0162697560c31da58f3b4651c845788902870914c803f8fb77bd141"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds/inner_02/inner_record.json",
+      "sha256": "fca7d53b4cdc519fea409d76c3d6fd8a6ef6aec065680f3d797d53ef2d517b6c"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_folds.json",
+      "sha256": "3a78bacaada704c1bfd3e2be18d051b339fe69ff8111ac70cf15792360548dd5"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_gold.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_history.json",
+      "sha256": "56a77e0cc52b86304cd28b24c73087ba151056c5623787d3aa7739f8fabadc81"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_metrics.json",
+      "sha256": "9e533ec11337e5d647c4cb5f5634094ab742d2ab0fd080a89d7490daa9f18825"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/inner_oof.parquet",
+      "sha256": "cfdba2dc8e3a8cf409c9e2c872b9dd503150777f8625be54cd8a5c8024a477df"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/model_reference.json",
+      "sha256": "d77cea4542311693fbf423e8dc0ac271f8c4770b6a9c0af7e118300b0d05d1cb"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/outer_fit/fit_history.json",
+      "sha256": "36141281d5e95f11ff7fd741e32ccf5cc8188320aa3734f20c307d2848f9d79b"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "864e82828e65318a19abca91fff7f64daf4cea6a89f3992b74d68f3defa94fe8"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/outer_metrics.json",
+      "sha256": "996f751832f07d6030c93f6758bab2922c520e3c382fce6bd68c2520f2e048f0"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/outer_prediction.parquet",
+      "sha256": "5d8685ae161dd53ccbe4a78e30e28470348c9533e1bee277d7e2f2b99b5120d6"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/per_label_outer.csv",
+      "sha256": "d124ede30a60b14597242885009fdfa2fd7941b52aed75d6d7eb14cca64052d8"
+    },
+    {
+      "path": "outer/outer_04/candidates/e6_roberta_ctx/thresholds.json",
+      "sha256": "1e22bfc1475326cb3cce08cf335a84be1e50fa37a31e35cc159f9cd902285d36"
+    },
+    {
+      "path": "outer/outer_04/candidates/e7_deberta_v3_base/candidate_config.json",
+      "sha256": "29d1705f8ad91b2eff3484ae47a7e7ca1a485674ed6154ebae4f901468acfc34"
+    },
+    {
+      "path": "outer/outer_04/candidates/e7_deberta_v3_base/failure.json",
+      "sha256": "ab0f6b2c53b701aff21b84eba49df86b42e3f82744bde691681cfab21dba9b79"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/candidate_config.json",
+      "sha256": "813a7b8aea7550a52a040aa355a09c02302769ec8541081095c4e31b0a7c48a0"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_00/best_epoch.json",
+      "sha256": "1f2e00465eedf7b8458fa5f9dcfe3926f1fd826b9390c10e5db2c64a422ef55e"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_00/inner_record.json",
+      "sha256": "ba1fdb2a300885bddbad6143c3ca23622ae15f7e98b03c6f6894a72b528d67fd"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_01/best_epoch.json",
+      "sha256": "9d205a5da483d7da62ed60e02ea91c801ffdbb366e6460d0a8a820583864b6b2"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_01/inner_record.json",
+      "sha256": "72375cd4274bde9b8da24dce9787bd46ec2ee9922a47e093446fcca5fa9cbcd2"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_02/best_epoch.json",
+      "sha256": "b3c61a73aeee1e04d10926932ee123c24f878cba8f0114cc9c641c3d36b4c483"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds/inner_02/inner_record.json",
+      "sha256": "7c7a4786eef54e943db627c968f0f1928f79d27acc9269bc26073c9de3a8c552"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_folds.json",
+      "sha256": "8ea5ca2c595f6f37a6e9c5715c795f8e029508f3a856e6b9d6d028ef52c3ec17"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_gold.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_history.json",
+      "sha256": "f8aae6d9aab89aa6cfd943b2332c10f598923957f153f78912cd35a09293e480"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_metrics.json",
+      "sha256": "ccfe2bcc1e4c947b6da7d6e26f4f56d5bfcefd69b534b70544b727d933174bb7"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/inner_oof.parquet",
+      "sha256": "5f48eb9de3ecc09f0354a9c33435b40aaf9c4fbd9090fa99409a796bd4ccb27d"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/model_reference.json",
+      "sha256": "8c229132184b3683fa2a6b5566517b8ef202e06b55cf2ac86af69aa65da785af"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/outer_fit/fit_history.json",
+      "sha256": "3f20704231dfb62ef0166696f2802ae81b5a1f6963e4edbc95f5906686d37bc1"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "d9377d2b634ae504a8d152b07f9486b52b6a13735792c42632545deaed766fda"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/outer_metrics.json",
+      "sha256": "503e4f6571bc374258488543c1c21b0a09fad9eb439914acff044d49c04bac53"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/outer_prediction.parquet",
+      "sha256": "fb5541f5d70bff220d9e683d20804f067d9c2e9fa1665ab669c43ba73e655ac4"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/per_label_outer.csv",
+      "sha256": "17921355771bbeeac8808a1c7b0a33339dd185b119750b3a28c2f4b1bc0aad4a"
+    },
+    {
+      "path": "outer/outer_04/candidates/e8_roberta_large/thresholds.json",
+      "sha256": "43a2ae232aeac7e8b8c62aeba15cf8792ba1aff99f3e1c4b2182b8b335bbc6ef"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/candidate_config.json",
+      "sha256": "a8bc82b303f3d9ebd1015ac341e2026f6dd9272b3d49182f1dbb7873069d4bd3"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_00/best_epoch.json",
+      "sha256": "deaab0df23ae78e413a9c3c9cdae164108f42e05e6fb1fa8ed243afb2d18876d"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_00/inner_record.json",
+      "sha256": "6a9c8ed05ba076e37964c4dc7892f9f2f31b72e7abc161f47258a1f1fee9b10f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_01/best_epoch.json",
+      "sha256": "4445b51966cf48b7bf5c2771d03d70008744a7fa96d973cbb2fb67421958013f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_01/inner_record.json",
+      "sha256": "34927bed1353d7539696571cffd7e52d159d6a1bad1c3cb6c2a3c481cdca2512"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_02/best_epoch.json",
+      "sha256": "a9865ecfd91db223fc8b7a95379ede1a309db65b6143d6dd45e90c6e464baff2"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds/inner_02/inner_record.json",
+      "sha256": "f243ba66ec553a84f0081b41ca32d78b1b29a6e7ddc36755d4d4ca66de9c34e9"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_folds.json",
+      "sha256": "bae850e03fe85fc2365724894abce923e4d48d9c773a97b1572015532a951db9"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_gold.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_history.json",
+      "sha256": "5de095a4c3a854d78f98750b8b45c654f2f554eb598daa59ca356ab8ad1eb2ad"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_metrics.json",
+      "sha256": "cacd295f7720a8cb1f252a31a29ed957581c9af6acb88749481091cb1107e658"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/inner_oof.parquet",
+      "sha256": "bfacd82fe065293bc6f6f4ff999f644ea09a9282c7f76b76bc5a8ad5b448216f"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/model_reference.json",
+      "sha256": "56d965f04e39c50ea2348531f2cfa852c9373461351e4b0a3a76943a7d1f0663"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/outer_fit/fit_history.json",
+      "sha256": "be8ba5d21ff8fdc52f083641602eaaf3043a4e642235f2a170f003a1911f95df"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/outer_fit/model_reference/zoo_checkpoint_meta.json",
+      "sha256": "71e8fce99f48bff1e5343b884bd82a278e26dd9b0c74152b8fb154d2b468d844"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/outer_metrics.json",
+      "sha256": "ac773939a718effd7c0b3ca5741f420fb7d0aab70e784ef8a3c12cc2cda9577c"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/outer_prediction.parquet",
+      "sha256": "525ca48d9319c817734fc60fca96ea2152be9f59ce89c3cfb73b2392e600fa91"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/per_label_outer.csv",
+      "sha256": "0bf933656f18cf6c86933da30a97758a063ba0152ef049e8397ac7e663b7a093"
+    },
+    {
+      "path": "outer/outer_04/candidates/e9_electra_base/thresholds.json",
+      "sha256": "3c78c7b2fd3b6623979ff026875920768d105ec408330fe3296c6a6ddc311edb"
+    },
+    {
+      "path": "outer/outer_04/decision.json",
+      "sha256": "6a6d73c27662527c61a4b5d0cd56c89ea7e506bb48915231728f30562ab8963b"
+    },
+    {
+      "path": "outer/outer_04/ensemble/diagnostics.json",
+      "sha256": "e74e8539896d8d360b631f789bdf2bafaa2d44a151c70bcc3aebe09aa6504201"
+    },
+    {
+      "path": "outer/outer_04/ensemble/ensemble_outer.parquet",
+      "sha256": "dc2766fca422b29b8e2156924c37f18c67fb58c8118ee4c3782c54eb2de1ffc0"
+    },
+    {
+      "path": "outer/outer_04/ensemble/ensemble_thresholds.json",
+      "sha256": "df2bdd6308c1b1bb43037588dc143248c803ce816870f8cc7c7f8e1d85230e98"
+    },
+    {
+      "path": "outer/outer_04/ensemble/ensemble_weights.json",
+      "sha256": "78d030d4a1f27e53138797b9e783858a41076e0e7ce5378833d13c201949c5ba"
+    },
+    {
+      "path": "outer/outer_04/fold_meta.json",
+      "sha256": "b612c4f9d35b521030efd57be7d2aeb44d85f8fb9dd5408415259b182122fdf8"
+    },
+    {
+      "path": "outer/outer_04/fold_metrics.json",
+      "sha256": "ca44736d2ef065b6036e1333759ffabc4b2f17a05f7bd8d74e1b52ca06fffa8e"
+    },
+    {
+      "path": "outer/outer_04/inner_truth.parquet",
+      "sha256": "e1203ff73cda68714ff4b909c3181d4f9561117e15bc6b08d79c0f92e0ae8e45"
+    },
+    {
+      "path": "outer/outer_04/per_label_metrics.csv",
+      "sha256": "2ae3f420a47b9e8f38181916b8ed950c9564d4ad3f49159d111155eb9dc0e9d4"
+    },
+    {
+      "path": "outer/outer_04/validation_truth.parquet",
+      "sha256": "330d569bc1e117d630ccfe6f36295662b057436ebbffa81b15db58825372bcae"
+    },
+    {
+      "path": "outer_predictions/e2_xlmr_para_outer.parquet",
+      "sha256": "376bc808de6a34b2524255ba62ebe7836195fab3c5ae110f1bc7de4b9c8d0ee8"
+    },
+    {
+      "path": "outer_predictions/e3_xlmr_title_outer.parquet",
+      "sha256": "504bfb3b58d76fbc83ced2ef3f396acd025f0188e3c136c45b98bb5e8c88cfd2"
+    },
+    {
+      "path": "outer_predictions/e6_roberta_ctx_outer.parquet",
+      "sha256": "95084b2ce97c827f05792c5a3c4f1a16fe849bb6149faa0a480d4c10fb54f5da"
+    },
+    {
+      "path": "outer_predictions/e8_roberta_large_outer.parquet",
+      "sha256": "ed874d7bec7563417ba46ca9cfe5f722416ca65c2ca27317e2f37b857ed1e1a2"
+    },
+    {
+      "path": "outer_predictions/e9_electra_base_outer.parquet",
+      "sha256": "481cb04ab410ee95b0b5cfbdb8b0f942317ccea20456bbe31abaf1a01e13fcc4"
+    },
+    {
+      "path": "packaging.json",
+      "sha256": "ca1c524aa999776fabe7c8580bbf93b1db57ff76cc7c22579376cb227c20aea2"
+    },
+    {
+      "path": "per_label_metrics.csv",
+      "sha256": "c07807076c78a73a910a5c114d84f3c04f3341ef58e0ccd7fb39713aa5b92a73"
+    },
+    {
+      "path": "report.md",
+      "sha256": "3cbecec761cb83f251e5ab390a6a364fcd3dfc43d114bc93db0bfd77d5feefcb"
+    },
+    {
+      "path": "run_summary.json",
+      "sha256": "96c092d89ba7f40ee8ae5a178a4774edaaa54d2200da7b9dd4c1630bdd58fffa"
+    },
+    {
+      "path": "split_manifest.parquet",
+      "sha256": "921806543af8625984dd041ef4fedcaff9a167b09d22eaf8ff81070bec9264c0"
+    },
+    {
+      "path": "state.json",
+      "sha256": "58f58d27302010f8f4e358d814f0534153c889624aa99d2e050a6c1f3d1683c4"
+    }
+  ],
+  "status": "complete_with_candidate_failures",
+  "official_leaderboard_objective": "UNVERIFIED",
+  "headline_metrics": {
+    "ensemble_micro_f1": 0.37594862813776997,
+    "ensemble_macro_f1": 0.3471453158958281,
+    "ensemble_macro_f1_defined": 0.3471453158958281,
+    "n_examples": 1036,
+    "n_folds": 5,
+    "n_candidates_configured": 6,
+    "n_candidates_trained_all_folds": 5,
+    "trained_all_folds": [
+      "e2_xlmr_para",
+      "e3_xlmr_title",
+      "e6_roberta_ctx",
+      "e8_roberta_large",
+      "e9_electra_base"
+    ],
+    "trained_partial": [],
+    "failed_candidates": [
+      "e7_deberta_v3_base"
+    ],
+    "failed_any_fold": [
+      "e7_deberta_v3_base"
+    ],
+    "best_single_model_outer": {
+      "candidate": "e8_roberta_large",
+      "micro_f1": 0.37916666666666665,
+      "macro_f1": 0.3375312851307087,
+      "macro_f1_defined": 0.3375312851307088,
+      "n_examples": 1036,
+      "outer_folds_evaluated": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_folds_evaluated": true
+    },
+    "evaluation_context": "outer_nested_ensemble",
+    "official_leaderboard_objective": "UNVERIFIED"
+  },
+  "candidate_failures": [
+    {
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 0,
+      "stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients."
+    },
+    {
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 1,
+      "stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients."
+    },
+    {
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 2,
+      "stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients."
+    },
+    {
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 3,
+      "stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients."
+    },
+    {
+      "candidate": "e7_deberta_v3_base",
+      "outer_fold": 4,
+      "stage": "inner_training",
+      "error_type": "ValueError",
+      "error": "Attempting to unscale FP16 gradients."
+    }
+  ],
+  "summary_path": "run_summary.json",
+  "report_path": "report.md",
+  "environment_path": "environment.json",
+  "split_hash": "4b3a2fd862146398bf5056032532b1f80f50f4d931402c2fb734ec382408672d",
+  "candidates_hash": "98198bf73fc3133bc6647235a83c5cc9a9c6857428a116d7820c2fbc22e0b468",
+  "run_identity": "f3118aaa08dc80a7a832247a94879249e2acf92153af46adb7fb2f02b9abc053",
+  "revision_policy": "immutable_hf_commit",
+  "packaging_status": "PACKAGED",
+  "packaging": {
+    "status": "PACKAGED",
+    "zip_name": "artifacts.zip",
+    "zip_sha256": "67db9d5231d17fd78e20d1bdc449660474f793c8439701fe3d3b46071ccb94d1",
+    "n_files": 558,
+    "note": "artifacts.zip contains manifest.json, checksums.sha256 and run_summary.json from the pre-packaging snapshot; the final run_summary.json on disk and packaging.json record the archive SHA-256, which is external to the archive itself."
+  }
+}

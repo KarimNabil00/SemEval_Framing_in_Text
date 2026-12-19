@@ -1,0 +1,21 @@
+{
+  "outer_fold": 4,
+  "models": [
+    "e2_xlmr_para",
+    "e6_roberta_ctx",
+    "e8_roberta_large"
+  ],
+  "weights": {
+    "e2_xlmr_para": 0.333333333333,
+    "e6_roberta_ctx": 0.333333333333,
+    "e8_roberta_large": 0.333333333333
+  },
+  "normalize_weights": true,
+  "weight_constraints": {
+    "min_weight": 0.0,
+    "max_weight": 1.0,
+    "sum_tolerance": 1e-06
+  },
+  "decision_hash": "90108d97b6f191b77c0aba62afe3866ff836e4b613a35dcc406371cbc45a733d",
+  "frozen_before_outer_predictions": true
+}

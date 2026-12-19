@@ -1,0 +1,161 @@
+{
+  "schema_version": "st1.zoo.environment.v1",
+  "run_id": "zoo-20261219-173109-5ca60f87",
+  "created_at_utc": "2026-12-19T17:31:12Z",
+  "python_version": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "git_sha": "206bee1ecfa4685a3dbb6fd54694087aa950c92c",
+  "source_fingerprint": "fb516cfc393373e7b9821703f2c3f607a6cbc22208128b67cb78b6fc338ee3a6",
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633",
+  "seed": 42,
+  "seeds": [
+    42
+  ],
+  "label_order": [
+    "Capacity_and_resources",
+    "Crime_and_punishment",
+    "Cultural_identity",
+    "Economic",
+    "External_regulation_and_reputation",
+    "Fairness_and_equality",
+    "Health_and_safety",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Morality",
+    "Policy_prescription_and_evaluation",
+    "Political",
+    "Public_opinion",
+    "Quality_of_life",
+    "Security_and_defense"
+  ],
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "pyarrow": "23.0.1",
+    "PyYAML": "6.0.3",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "sentencepiece": "0.2.2",
+    "protobuf": "7.36.2",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "1.33.0"
+  },
+  "runtime": {
+    "cuda": true,
+    "gpu_count": 2,
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "gpu_memory_gb": 14.562,
+    "gpu_memory_gb_per_device": [
+      14.562,
+      14.562
+    ],
+    "python_version": "3.13.16",
+    "transformers_version": "5.20.2",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0"
+  },
+  "resource_profile": {
+    "name": "t4_16gb",
+    "runtime": {
+      "cuda": true,
+      "gpu_count": 2,
+      "gpu_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "gpu_memory_gb": 14.562,
+      "gpu_memory_gb_per_device": [
+        14.562,
+        14.562
+      ],
+      "python_version": "3.13.16",
+      "transformers_version": "5.20.2",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0"
+    }
+  },
+  "models": [
+    {
+      "candidate": "e2_xlmr_para",
+      "model_id": "FacebookAI/xlm-roberta-base",
+      "tokenizer_id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "input_format": "paragraph",
+      "max_length": 256,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": false,
+      "dataloader_num_workers": 0
+    },
+    {
+      "candidate": "e3_xlmr_title",
+      "model_id": "FacebookAI/xlm-roberta-base",
+      "tokenizer_id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "input_format": "title",
+      "max_length": 320,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": false,
+      "dataloader_num_workers": 0
+    },
+    {
+      "candidate": "e6_roberta_ctx",
+      "model_id": "roberta-base",
+      "tokenizer_id": "roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "input_format": "title_neighbours",
+      "max_length": 384,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": false,
+      "dataloader_num_workers": 0
+    },
+    {
+      "candidate": "e7_deberta_v3_base",
+      "model_id": "microsoft/deberta-v3-base",
+      "tokenizer_id": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "input_format": "title_neighbours",
+      "max_length": 384,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": true,
+      "dataloader_num_workers": 2
+    },
+    {
+      "candidate": "e8_roberta_large",
+      "model_id": "FacebookAI/roberta-large",
+      "tokenizer_id": "FacebookAI/roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "tokenizer_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "input_format": "paragraph",
+      "max_length": 256,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": true,
+      "dataloader_num_workers": 2
+    },
+    {
+      "candidate": "e9_electra_base",
+      "model_id": "google/electra-base-discriminator",
+      "tokenizer_id": "google/electra-base-discriminator",
+      "revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+      "tokenizer_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+      "input_format": "title",
+      "max_length": 320,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": false,
+      "dataloader_num_workers": 2
+    }
+  ],
+  "trainer_kind": "ZooTrainer",
+  "environment_notes": [
+    "No credentials or tokens are recorded here.",
+    "Bit-identical transformer weights are not guaranteed across hardware or libraries."
+  ]
+}

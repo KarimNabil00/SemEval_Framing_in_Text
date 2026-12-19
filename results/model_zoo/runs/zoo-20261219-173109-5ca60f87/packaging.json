@@ -1,0 +1,7 @@
+{
+  "status": "PACKAGED",
+  "zip_name": "artifacts.zip",
+  "zip_sha256": "67db9d5231d17fd78e20d1bdc449660474f793c8439701fe3d3b46071ccb94d1",
+  "n_files": 558,
+  "note": "artifacts.zip contains manifest.json, checksums.sha256 and run_summary.json from the pre-packaging snapshot; the final run_summary.json on disk and packaging.json record the archive SHA-256, which is external to the archive itself."
+}
