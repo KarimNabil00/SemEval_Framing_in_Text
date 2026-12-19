@@ -1,0 +1,32 @@
+{
+  "schema_version": "st1.zoo.candidate_outer_metrics.v1",
+  "stage": "outer_nested_model",
+  "outer_fold": 0,
+  "candidate": "e8_roberta_large",
+  "evaluation_context": "outer_validation_inner_calibrated",
+  "threshold_calibrated_on": "inner_oof",
+  "fixed_epochs": 6,
+  "model_artifact_id": "c34f077c8b26b92bf7839259530974ccc27939654ee2d3d00f130024df97e928",
+  "micro_f1": 0.38,
+  "macro_f1": 0.34756746676914585,
+  "macro_f1_defined": 0.34756746676914585,
+  "n_examples": 209,
+  "n_labels_defined": 15,
+  "support": {
+    "Capacity_and_resources": 16,
+    "Crime_and_punishment": 16,
+    "Cultural_identity": 7,
+    "Economic": 23,
+    "External_regulation_and_reputation": 11,
+    "Fairness_and_equality": 12,
+    "Health_and_safety": 28,
+    "Legality_Constitutionality_and_jurisprudence": 15,
+    "Morality": 10,
+    "Policy_prescription_and_evaluation": 15,
+    "Political": 44,
+    "Public_opinion": 7,
+    "Quality_of_life": 19,
+    "Security_and_defense": 35,
+    "None": 47
+  }
+}

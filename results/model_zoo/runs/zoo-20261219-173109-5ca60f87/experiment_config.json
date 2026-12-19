@@ -1,0 +1,1248 @@
+{
+  "schema_version": "st1.zoo.experiment_config.v1",
+  "experiment": "model_zoo_ensemble",
+  "seed": 42,
+  "label_order": [
+    "Capacity_and_resources",
+    "Crime_and_punishment",
+    "Cultural_identity",
+    "Economic",
+    "External_regulation_and_reputation",
+    "Fairness_and_equality",
+    "Health_and_safety",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Morality",
+    "Policy_prescription_and_evaluation",
+    "Political",
+    "Public_opinion",
+    "Quality_of_life",
+    "Security_and_defense"
+  ],
+  "source_fingerprint": "fb516cfc393373e7b9821703f2c3f607a6cbc22208128b67cb78b6fc338ee3a6",
+  "protocol": {
+    "nested": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "seeds": [
+        42
+      ],
+      "cluster_documents": true,
+      "cluster_jaccard": 0.4,
+      "cluster_min_shared": 2,
+      "audit_max_hash_document_frequency": 2,
+      "audit_max_cluster_size": 10,
+      "audit_strict": false,
+      "require_audit_pass": true,
+      "allow_audit_violations": false,
+      "split_stratify": true,
+      "outer_n_restarts": 20,
+      "inner_n_restarts": 20,
+      "require_all_labels_in_every_outer_fold": false,
+      "candidate_selection_metric": "micro_f1",
+      "candidate_selection_tiebreak": [
+        "macro_f1",
+        "name"
+      ],
+      "calibration_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "calibration_min_positives": 10,
+      "calibration_fallback_threshold": 0.5,
+      "calibration_objective": "micro_f1",
+      "calibration_max_passes": 2,
+      "fixed_epoch_aggregation": "median",
+      "fixed_epoch_minimum": 1,
+      "bootstrap_n_resamples": 2000,
+      "bootstrap_confidence": 0.95,
+      "bootstrap_unit": "cluster",
+      "bootstrap_seed": 42,
+      "final_fit_enabled": false,
+      "final_fit_calibration": "median_outer"
+    },
+    "raw_nested": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "seeds": [
+        42
+      ],
+      "cluster_documents": true,
+      "cluster_jaccard": 0.4,
+      "cluster_min_shared": 2,
+      "audit_max_hash_document_frequency": 2,
+      "audit_max_cluster_size": 10,
+      "audit_strict": false,
+      "require_audit_pass": true,
+      "allow_audit_violations": false,
+      "split_stratify": true,
+      "outer_n_restarts": 20,
+      "inner_n_restarts": 20,
+      "require_all_labels_in_every_outer_fold": false,
+      "candidate_selection_metric": "micro_f1",
+      "candidate_selection_tiebreak": [
+        "macro_f1",
+        "name"
+      ],
+      "calibration": {
+        "grid": null,
+        "min_positives": 10,
+        "fallback_threshold": 0.5,
+        "objective": "micro_f1",
+        "max_passes": 2
+      },
+      "fixed_epoch": {
+        "aggregation": "median",
+        "minimum": 1
+      },
+      "bootstrap": {
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "unit": "cluster",
+        "seed": 42
+      },
+      "final_fit": {
+        "enabled": false,
+        "calibration": "median_outer"
+      }
+    }
+  },
+  "ensemble": {
+    "settings": {
+      "selection_metric": "micro_f1",
+      "tiebreak": [
+        "macro_f1",
+        "fewer_models",
+        "id"
+      ],
+      "min_models": 2,
+      "max_models": 3,
+      "include_all_pairs": true,
+      "include_all_triples": true,
+      "allow_larger_subsets": false,
+      "max_subset_size": 3,
+      "max_combinations": 128,
+      "weight_search_enabled": true,
+      "weight_step": 0.25,
+      "max_weight_candidates": 64,
+      "normalize_weights": true,
+      "min_weight": 0.0,
+      "max_weight": 1.0,
+      "sum_tolerance": 1e-06,
+      "threshold_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "threshold_min_positives": 10,
+      "threshold_fallback": 0.5,
+      "threshold_objective": "micro_f1",
+      "threshold_passes": 2
+    },
+    "raw": {
+      "selection_metric": "micro_f1",
+      "tiebreak": [
+        "macro_f1",
+        "fewer_models",
+        "id"
+      ],
+      "min_models": 2,
+      "max_models": 3,
+      "include_all_pairs": true,
+      "include_all_triples": true,
+      "allow_larger_subsets": false,
+      "max_subset_size": 3,
+      "max_combinations": 128,
+      "weight_search": {
+        "enabled": true,
+        "step": 0.25,
+        "max_candidates_per_subset": 64,
+        "normalize": true,
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "thresholds": {
+        "grid": null,
+        "min_positives": 10,
+        "fallback_threshold": 0.5,
+        "objective": "micro_f1",
+        "passes": 2
+      },
+      "diagnostics": {
+        "include_diversity": true,
+        "include_error_overlap": true
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "e2_xlmr_para",
+      "config_name": "e2_xlmr_para",
+      "overrides": {},
+      "profile_overrides": {},
+      "model_id": "FacebookAI/xlm-roberta-base",
+      "tokenizer_id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "context_mode": "paragraph",
+      "max_length": 256,
+      "training_config": {
+        "model_id": "FacebookAI/xlm-roberta-base",
+        "tokenizer_id": "FacebookAI/xlm-roberta-base",
+        "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "trust_remote_code": false,
+        "input_format": "paragraph",
+        "context_mode": "paragraph",
+        "context_window": 1,
+        "max_length": 256,
+        "batch_size": 8,
+        "grad_accum": 2,
+        "effective_batch_size": 16,
+        "eval_batch_size": 16,
+        "lr": 2e-05,
+        "head_lr": 0.001,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": false,
+        "dataloader_num_workers": 0,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "requested_tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 256
+        },
+        "model": {
+          "type": "encoder",
+          "name": "FacebookAI/xlm-roberta-base",
+          "dropout": 0.1,
+          "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+          "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+        },
+        "context": {
+          "mode": "paragraph",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 2e-05,
+          "batch_size": 8,
+          "eval_batch_size": 16,
+          "grad_accum": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e2_xlmr_para",
+        "candidate_id": "e2_xlmr_para"
+      }
+    },
+    {
+      "id": "e3_xlmr_title",
+      "config_name": "e3_xlmr_title",
+      "overrides": {},
+      "profile_overrides": {},
+      "model_id": "FacebookAI/xlm-roberta-base",
+      "tokenizer_id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "context_mode": "title",
+      "max_length": 320,
+      "training_config": {
+        "model_id": "FacebookAI/xlm-roberta-base",
+        "tokenizer_id": "FacebookAI/xlm-roberta-base",
+        "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "trust_remote_code": false,
+        "input_format": "title",
+        "context_mode": "title",
+        "context_window": 1,
+        "max_length": 320,
+        "batch_size": 8,
+        "grad_accum": 2,
+        "effective_batch_size": 16,
+        "eval_batch_size": 16,
+        "lr": 2e-05,
+        "head_lr": 0.001,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": false,
+        "dataloader_num_workers": 0,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "requested_tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 320
+        },
+        "model": {
+          "type": "encoder",
+          "name": "FacebookAI/xlm-roberta-base",
+          "dropout": 0.1,
+          "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+          "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+        },
+        "context": {
+          "mode": "title",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 2e-05,
+          "batch_size": 8,
+          "eval_batch_size": 16,
+          "grad_accum": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e3_xlmr_title",
+        "candidate_id": "e3_xlmr_title"
+      }
+    },
+    {
+      "id": "e6_roberta_ctx",
+      "config_name": "e6_roberta_ctx",
+      "overrides": {},
+      "profile_overrides": {},
+      "model_id": "roberta-base",
+      "tokenizer_id": "roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "context_mode": "title_neighbours",
+      "max_length": 384,
+      "training_config": {
+        "model_id": "roberta-base",
+        "tokenizer_id": "roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "trust_remote_code": false,
+        "input_format": "title_neighbours",
+        "context_mode": "title_neighbours",
+        "context_window": 1,
+        "max_length": 384,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "effective_batch_size": 16,
+        "eval_batch_size": 16,
+        "lr": 2e-05,
+        "head_lr": 0.001,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": false,
+        "dataloader_num_workers": 0,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "requested_tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 384
+        },
+        "model": {
+          "type": "encoder",
+          "name": "roberta-base",
+          "dropout": 0.1,
+          "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+        },
+        "context": {
+          "mode": "title_neighbours",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 2e-05,
+          "batch_size": 4,
+          "eval_batch_size": 16,
+          "grad_accum": 4,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e6_roberta_ctx",
+        "candidate_id": "e6_roberta_ctx"
+      }
+    },
+    {
+      "id": "e7_deberta_v3_base",
+      "config_name": "e7_deberta_v3_base",
+      "overrides": {},
+      "profile_overrides": {
+        "train": {
+          "batch_size": 4,
+          "grad_accum": 4,
+          "gradient_checkpointing": true,
+          "dataloader_num_workers": 2
+        }
+      },
+      "model_id": "microsoft/deberta-v3-base",
+      "tokenizer_id": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "context_mode": "title_neighbours",
+      "max_length": 384,
+      "training_config": {
+        "model_id": "microsoft/deberta-v3-base",
+        "tokenizer_id": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "trust_remote_code": false,
+        "input_format": "title_neighbours",
+        "context_mode": "title_neighbours",
+        "context_window": 1,
+        "max_length": 384,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "effective_batch_size": 16,
+        "eval_batch_size": 16,
+        "lr": 2e-05,
+        "head_lr": 0.001,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "dataloader_num_workers": 2,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "requested_tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 384
+        },
+        "model": {
+          "type": "encoder",
+          "name": "microsoft/deberta-v3-base",
+          "dropout": 0.1,
+          "tokenizer_name": null,
+          "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+          "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+        },
+        "context": {
+          "mode": "title_neighbours",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 2e-05,
+          "batch_size": 4,
+          "eval_batch_size": 16,
+          "grad_accum": 4,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true,
+          "scheduler": "linear",
+          "min_epochs": 4,
+          "mixed_precision": "fp16",
+          "gradient_checkpointing": true,
+          "dataloader_num_workers": 2,
+          "seed": 42
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e7_deberta_v3_base",
+        "candidate_id": "e7_deberta_v3_base"
+      }
+    },
+    {
+      "id": "e8_roberta_large",
+      "config_name": "e8_roberta_large",
+      "overrides": {},
+      "profile_overrides": {
+        "train": {
+          "batch_size": 4,
+          "grad_accum": 4,
+          "lr": 1e-05,
+          "gradient_checkpointing": true,
+          "dataloader_num_workers": 2
+        }
+      },
+      "model_id": "FacebookAI/roberta-large",
+      "tokenizer_id": "FacebookAI/roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "tokenizer_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "context_mode": "paragraph",
+      "max_length": 256,
+      "training_config": {
+        "model_id": "FacebookAI/roberta-large",
+        "tokenizer_id": "FacebookAI/roberta-large",
+        "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "tokenizer_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "trust_remote_code": false,
+        "input_format": "paragraph",
+        "context_mode": "paragraph",
+        "context_window": 1,
+        "max_length": 256,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "effective_batch_size": 16,
+        "eval_batch_size": 16,
+        "lr": 1e-05,
+        "head_lr": 0.0005,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "dataloader_num_workers": 2,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "requested_tokenizer_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 256
+        },
+        "model": {
+          "type": "encoder",
+          "name": "FacebookAI/roberta-large",
+          "dropout": 0.1,
+          "tokenizer_name": null,
+          "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+          "tokenizer_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59"
+        },
+        "context": {
+          "mode": "paragraph",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 1e-05,
+          "batch_size": 4,
+          "eval_batch_size": 16,
+          "grad_accum": 4,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true,
+          "head_lr": 0.0005,
+          "scheduler": "linear",
+          "min_epochs": 4,
+          "mixed_precision": "fp16",
+          "gradient_checkpointing": true,
+          "dataloader_num_workers": 2,
+          "seed": 42
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e8_roberta_large",
+        "candidate_id": "e8_roberta_large"
+      }
+    },
+    {
+      "id": "e9_electra_base",
+      "config_name": "e9_electra_base",
+      "overrides": {},
+      "profile_overrides": {
+        "train": {
+          "batch_size": 16,
+          "grad_accum": 2,
+          "dataloader_num_workers": 2
+        }
+      },
+      "model_id": "google/electra-base-discriminator",
+      "tokenizer_id": "google/electra-base-discriminator",
+      "revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+      "tokenizer_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+      "context_mode": "title",
+      "max_length": 320,
+      "training_config": {
+        "model_id": "google/electra-base-discriminator",
+        "tokenizer_id": "google/electra-base-discriminator",
+        "revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+        "tokenizer_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+        "trust_remote_code": false,
+        "input_format": "title",
+        "context_mode": "title",
+        "context_window": 1,
+        "max_length": 320,
+        "batch_size": 16,
+        "grad_accum": 2,
+        "effective_batch_size": 32,
+        "eval_batch_size": 16,
+        "lr": 3e-05,
+        "head_lr": 0.001,
+        "weight_decay": 0.01,
+        "epochs": 8,
+        "min_epochs": 4,
+        "warmup_ratio": 0.1,
+        "scheduler": "linear",
+        "early_stopping_patience": 2,
+        "checkpoint_threshold": 0.25,
+        "seed": 42,
+        "mixed_precision": "fp16",
+        "fp16": true,
+        "gradient_checkpointing": false,
+        "dataloader_num_workers": 2,
+        "pos_weight": true,
+        "pos_weight_power": 0.5,
+        "pos_weight_max": 4.0,
+        "doc_aux": false,
+        "doc_aux_weight": 0.3,
+        "max_grad_norm": 1.0,
+        "requested_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+        "requested_tokenizer_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667"
+      },
+      "resolved_config": {
+        "seed": 42,
+        "paths": {
+          "data_root": null,
+          "processed": "data/processed",
+          "runs": "runs"
+        },
+        "data": {
+          "lang": "EN",
+          "text_source": "with_paragraphs",
+          "max_length": 320
+        },
+        "model": {
+          "type": "encoder",
+          "name": "google/electra-base-discriminator",
+          "dropout": 0.1,
+          "tokenizer_name": null,
+          "revision": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+          "tokenizer_revision": "1ae76a97c7e84a4e640876a07453fccd636f0667"
+        },
+        "context": {
+          "mode": "title",
+          "window": 1
+        },
+        "train": {
+          "epochs": 8,
+          "lr": 3e-05,
+          "batch_size": 16,
+          "eval_batch_size": 16,
+          "grad_accum": 2,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_grad_norm": 1.0,
+          "pos_weight_power": 0.5,
+          "pos_weight_max": 4.0,
+          "early_stopping_patience": 2,
+          "checkpoint_threshold": 0.25,
+          "num_folds": 5,
+          "fp16": true,
+          "scheduler": "linear",
+          "min_epochs": 4,
+          "mixed_precision": "fp16",
+          "gradient_checkpointing": false,
+          "dataloader_num_workers": 2,
+          "seed": 42
+        },
+        "thresholds": {
+          "grid": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "per_label_min_positives": 50,
+          "tune_on": "oof"
+        },
+        "nested": {
+          "outer_folds": 5,
+          "inner_folds": 3,
+          "seeds": [
+            42
+          ],
+          "cluster_documents": true,
+          "cluster_jaccard": 0.4,
+          "cluster_min_shared": 2,
+          "audit_max_hash_document_frequency": 2,
+          "audit_max_cluster_size": 10,
+          "audit_strict": false,
+          "require_audit_pass": true,
+          "allow_audit_violations": false,
+          "split_stratify": true,
+          "outer_n_restarts": 20,
+          "inner_n_restarts": 20,
+          "require_all_labels_in_every_outer_fold": false,
+          "candidate_selection_metric": "micro_f1",
+          "candidate_selection_tiebreak": [
+            "macro_f1",
+            "name"
+          ],
+          "calibration": {
+            "grid": null,
+            "min_positives": 10,
+            "fallback_threshold": 0.5,
+            "objective": "micro_f1",
+            "max_passes": 2
+          },
+          "fixed_epoch": {
+            "aggregation": "median",
+            "minimum": 1
+          },
+          "bootstrap": {
+            "n_resamples": 2000,
+            "confidence": 0.95,
+            "unit": "cluster",
+            "seed": 42
+          },
+          "final_fit": {
+            "enabled": false,
+            "calibration": "median_outer"
+          }
+        },
+        "experiment": "e9_electra_base",
+        "candidate_id": "e9_electra_base"
+      }
+    }
+  ],
+  "resource_profile": {
+    "name": "t4_16gb",
+    "raw_profile": {
+      "when": {
+        "cuda": true,
+        "min_gpu_memory_gb": 12,
+        "max_gpu_memory_gb": 18
+      },
+      "candidate_overrides": {
+        "e2_xlmr_para": {},
+        "e3_xlmr_title": {},
+        "e6_roberta_ctx": {},
+        "e7_deberta_v3_base": {
+          "train": {
+            "batch_size": 4,
+            "grad_accum": 4,
+            "gradient_checkpointing": true,
+            "dataloader_num_workers": 2
+          }
+        },
+        "e8_roberta_large": {
+          "train": {
+            "batch_size": 4,
+            "grad_accum": 4,
+            "lr": 1e-05,
+            "gradient_checkpointing": true,
+            "dataloader_num_workers": 2
+          }
+        },
+        "e9_electra_base": {
+          "train": {
+            "batch_size": 16,
+            "grad_accum": 2,
+            "dataloader_num_workers": 2
+          }
+        }
+      }
+    }
+  },
+  "revision_policy": "immutable_hf_commit",
+  "artifacts": {
+    "save_checkpoints": false,
+    "checkpoint_policy": "references_only",
+    "write_markdown_report": true,
+    "package_zip": true
+  },
+  "official_leaderboard_objective": "UNVERIFIED",
+  "evaluation_stage": "outer_nested_ensemble",
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633",
+  "run_id": "zoo-20261219-173109-5ca60f87",
+  "config_path": "/kaggle/working/SemEval_Framing_in_Text/configs/experiment/model_zoo_ensemble.yaml"
+}

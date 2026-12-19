@@ -1,0 +1,11 @@
+{
+  "schema_version": "st1.zoo.candidate_failure.v1",
+  "candidate": "e7_deberta_v3_base",
+  "outer_fold": 4,
+  "stage": "inner_training",
+  "inner_fold": 0,
+  "error_type": "ValueError",
+  "error": "Attempting to unscale FP16 gradients.",
+  "message": "ValueError: Attempting to unscale FP16 gradients.",
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633"
+}

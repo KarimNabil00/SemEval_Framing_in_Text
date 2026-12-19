@@ -1,0 +1,176 @@
+{
+  "schema_version": "st1.zoo.candidate_config.v1",
+  "candidate": "e7_deberta_v3_base",
+  "outer_fold": 0,
+  "seed": 42,
+  "config_fingerprint": "94ea24ea9e42d4c74ac834467504acd0a730ebdf02bb4f7e5621cb5f98394633",
+  "label_order": [
+    "Capacity_and_resources",
+    "Crime_and_punishment",
+    "Cultural_identity",
+    "Economic",
+    "External_regulation_and_reputation",
+    "Fairness_and_equality",
+    "Health_and_safety",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Morality",
+    "Policy_prescription_and_evaluation",
+    "Political",
+    "Public_opinion",
+    "Quality_of_life",
+    "Security_and_defense"
+  ],
+  "training_config": {
+    "model_id": "microsoft/deberta-v3-base",
+    "tokenizer_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "trust_remote_code": false,
+    "input_format": "title_neighbours",
+    "context_mode": "title_neighbours",
+    "context_window": 1,
+    "max_length": 384,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "effective_batch_size": 16,
+    "eval_batch_size": 16,
+    "lr": 2e-05,
+    "head_lr": 0.001,
+    "weight_decay": 0.01,
+    "epochs": 8,
+    "min_epochs": 4,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "early_stopping_patience": 2,
+    "checkpoint_threshold": 0.25,
+    "seed": 42,
+    "mixed_precision": "fp16",
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "dataloader_num_workers": 2,
+    "pos_weight": true,
+    "pos_weight_power": 0.5,
+    "pos_weight_max": 4.0,
+    "doc_aux": false,
+    "doc_aux_weight": 0.3,
+    "max_grad_norm": 1.0,
+    "requested_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "requested_tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  },
+  "resolved_config": {
+    "seed": 42,
+    "paths": {
+      "data_root": null,
+      "processed": "data/processed",
+      "runs": "runs"
+    },
+    "data": {
+      "lang": "EN",
+      "text_source": "with_paragraphs",
+      "max_length": 384
+    },
+    "model": {
+      "type": "encoder",
+      "name": "microsoft/deberta-v3-base",
+      "dropout": 0.1,
+      "tokenizer_name": null,
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "tokenizer_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+    },
+    "context": {
+      "mode": "title_neighbours",
+      "window": 1
+    },
+    "train": {
+      "epochs": 8,
+      "lr": 2e-05,
+      "batch_size": 4,
+      "eval_batch_size": 16,
+      "grad_accum": 4,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "pos_weight_power": 0.5,
+      "pos_weight_max": 4.0,
+      "early_stopping_patience": 2,
+      "checkpoint_threshold": 0.25,
+      "num_folds": 5,
+      "fp16": true,
+      "scheduler": "linear",
+      "min_epochs": 4,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": true,
+      "dataloader_num_workers": 2,
+      "seed": 42
+    },
+    "thresholds": {
+      "grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "per_label_min_positives": 50,
+      "tune_on": "oof"
+    },
+    "nested": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "seeds": [
+        42
+      ],
+      "cluster_documents": true,
+      "cluster_jaccard": 0.4,
+      "cluster_min_shared": 2,
+      "audit_max_hash_document_frequency": 2,
+      "audit_max_cluster_size": 10,
+      "audit_strict": false,
+      "require_audit_pass": true,
+      "allow_audit_violations": false,
+      "split_stratify": true,
+      "outer_n_restarts": 20,
+      "inner_n_restarts": 20,
+      "require_all_labels_in_every_outer_fold": false,
+      "candidate_selection_metric": "micro_f1",
+      "candidate_selection_tiebreak": [
+        "macro_f1",
+        "name"
+      ],
+      "calibration": {
+        "grid": null,
+        "min_positives": 10,
+        "fallback_threshold": 0.5,
+        "objective": "micro_f1",
+        "max_passes": 2
+      },
+      "fixed_epoch": {
+        "aggregation": "median",
+        "minimum": 1
+      },
+      "bootstrap": {
+        "n_resamples": 2000,
+        "confidence": 0.95,
+        "unit": "cluster",
+        "seed": 42
+      },
+      "final_fit": {
+        "enabled": false,
+        "calibration": "median_outer"
+      }
+    },
+    "experiment": "e7_deberta_v3_base",
+    "candidate_id": "e7_deberta_v3_base"
+  }
+}

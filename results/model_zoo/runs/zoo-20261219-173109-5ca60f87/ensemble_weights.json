@@ -1,0 +1,121 @@
+{
+  "schema_version": "st1.zoo.ensemble_weights.v1",
+  "run_id": "zoo-20261219-173109-5ca60f87",
+  "label_order": [
+    "Capacity_and_resources",
+    "Crime_and_punishment",
+    "Cultural_identity",
+    "Economic",
+    "External_regulation_and_reputation",
+    "Fairness_and_equality",
+    "Health_and_safety",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Morality",
+    "Policy_prescription_and_evaluation",
+    "Political",
+    "Public_opinion",
+    "Quality_of_life",
+    "Security_and_defense"
+  ],
+  "per_fold": {
+    "0": {
+      "models": [
+        "e2_xlmr_para",
+        "e6_roberta_ctx",
+        "e8_roberta_large"
+      ],
+      "weights": {
+        "e2_xlmr_para": 0.25,
+        "e6_roberta_ctx": 0.25,
+        "e8_roberta_large": 0.5
+      },
+      "normalize_weights": true,
+      "weight_constraints": {
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "decision_hash": "7cacff11bb2463ecabead7f63e154079c4d7327f37409f6b1d5d52df6544fa94",
+      "frozen_before_outer_predictions": true
+    },
+    "1": {
+      "models": [
+        "e3_xlmr_title",
+        "e6_roberta_ctx",
+        "e8_roberta_large"
+      ],
+      "weights": {
+        "e3_xlmr_title": 0.5,
+        "e6_roberta_ctx": 0.25,
+        "e8_roberta_large": 0.25
+      },
+      "normalize_weights": true,
+      "weight_constraints": {
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "decision_hash": "e7871508bcd288f926bdba04c9b761302694490ed4aad12ac0943e559337315b",
+      "frozen_before_outer_predictions": true
+    },
+    "2": {
+      "models": [
+        "e2_xlmr_para",
+        "e8_roberta_large"
+      ],
+      "weights": {
+        "e2_xlmr_para": 0.5,
+        "e8_roberta_large": 0.5
+      },
+      "normalize_weights": true,
+      "weight_constraints": {
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "decision_hash": "acc7a0e2fdcc294718779bc787c95219a49e54f5557a0f0cc0848e0a8271efac",
+      "frozen_before_outer_predictions": true
+    },
+    "3": {
+      "models": [
+        "e2_xlmr_para",
+        "e3_xlmr_title",
+        "e6_roberta_ctx"
+      ],
+      "weights": {
+        "e2_xlmr_para": 0.5,
+        "e3_xlmr_title": 0.25,
+        "e6_roberta_ctx": 0.25
+      },
+      "normalize_weights": true,
+      "weight_constraints": {
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "decision_hash": "4b8bb435adeea2ea1e348cfc4b119473f33da45e78070b9b980f3c6b6509b067",
+      "frozen_before_outer_predictions": true
+    },
+    "4": {
+      "models": [
+        "e2_xlmr_para",
+        "e6_roberta_ctx",
+        "e8_roberta_large"
+      ],
+      "weights": {
+        "e2_xlmr_para": 0.333333333333,
+        "e6_roberta_ctx": 0.333333333333,
+        "e8_roberta_large": 0.333333333333
+      },
+      "normalize_weights": true,
+      "weight_constraints": {
+        "min_weight": 0.0,
+        "max_weight": 1.0,
+        "sum_tolerance": 1e-06
+      },
+      "decision_hash": "90108d97b6f191b77c0aba62afe3866ff836e4b613a35dcc406371cbc45a733d",
+      "frozen_before_outer_predictions": true
+    }
+  },
+  "note": "weights were selected on inner OOF only and frozen before outer predictions"
+}

@@ -24,6 +24,8 @@ train = [
     "torch>=2.2",
     "transformers>=4.40",
     "tqdm>=4.66",
+    "sentencepiece>=0.1.99",
+    "protobuf>=4.25",
 ]
 dev = [
     "pytest>=8",

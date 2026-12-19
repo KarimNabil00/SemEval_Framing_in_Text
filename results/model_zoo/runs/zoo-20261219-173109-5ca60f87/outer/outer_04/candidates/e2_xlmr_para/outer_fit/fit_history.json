@@ -1,0 +1,153 @@
+{
+  "epochs": 7,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.671393558382988,
+      "is_best": false
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5886324658416785,
+      "is_best": false
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4678838073920745,
+      "is_best": false
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4045998648955272,
+      "is_best": false
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3471708228954902,
+      "is_best": false
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.30246271637196726,
+      "is_best": false
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.27603798560225046,
+      "is_best": false
+    }
+  ],
+  "training_config": {
+    "model_id": "FacebookAI/xlm-roberta-base",
+    "tokenizer_id": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "trust_remote_code": false,
+    "input_format": "paragraph",
+    "context_mode": "paragraph",
+    "context_window": 1,
+    "max_length": 256,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "effective_batch_size": 16,
+    "eval_batch_size": 16,
+    "lr": 2e-05,
+    "head_lr": 0.001,
+    "weight_decay": 0.01,
+    "epochs": 8,
+    "min_epochs": 4,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "early_stopping_patience": 2,
+    "checkpoint_threshold": 0.25,
+    "seed": 42,
+    "mixed_precision": "fp16",
+    "fp16": true,
+    "gradient_checkpointing": false,
+    "dataloader_num_workers": 0,
+    "pos_weight": true,
+    "pos_weight_power": 0.5,
+    "pos_weight_max": 4.0,
+    "doc_aux": false,
+    "doc_aux_weight": 0.3,
+    "max_grad_norm": 1.0
+  },
+  "model": {
+    "model_id": "FacebookAI/xlm-roberta-base",
+    "tokenizer_id": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "tokenizer_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "model_commit_hash": null,
+    "tokenizer_class": "XLMRobertaTokenizer",
+    "model_class": "XLMRobertaForSequenceClassification",
+    "model_config": {
+      "transformers_version": "5.20.2",
+      "architectures": [
+        "XLMRobertaForMaskedLM"
+      ],
+      "output_hidden_states": false,
+      "return_dict": true,
+      "dtype": "float32",
+      "chunk_size_feed_forward": 0,
+      "is_encoder_decoder": false,
+      "id2label": {
+        "0": "LABEL_0",
+        "1": "LABEL_1",
+        "2": "LABEL_2",
+        "3": "LABEL_3",
+        "4": "LABEL_4",
+        "5": "LABEL_5",
+        "6": "LABEL_6",
+        "7": "LABEL_7",
+        "8": "LABEL_8",
+        "9": "LABEL_9",
+        "10": "LABEL_10",
+        "11": "LABEL_11",
+        "12": "LABEL_12",
+        "13": "LABEL_13"
+      },
+      "label2id": {
+        "LABEL_0": 0,
+        "LABEL_1": 1,
+        "LABEL_2": 2,
+        "LABEL_3": 3,
+        "LABEL_4": 4,
+        "LABEL_5": 5,
+        "LABEL_6": 6,
+        "LABEL_7": 7,
+        "LABEL_8": 8,
+        "LABEL_9": 9,
+        "LABEL_10": 10,
+        "LABEL_11": 11,
+        "LABEL_12": 12,
+        "LABEL_13": 13
+      },
+      "problem_type": "multi_label_classification",
+      "vocab_size": 250002,
+      "hidden_size": 768,
+      "num_hidden_layers": 12,
+      "num_attention_heads": 12,
+      "intermediate_size": 3072,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "attention_probs_dropout_prob": 0.1,
+      "max_position_embeddings": 514,
+      "type_vocab_size": 1,
+      "initializer_range": 0.02,
+      "layer_norm_eps": 1e-05,
+      "pad_token_id": 1,
+      "bos_token_id": 0,
+      "eos_token_id": 2,
+      "use_cache": true,
+      "classifier_dropout": null,
+      "is_decoder": false,
+      "add_cross_attention": false,
+      "tie_word_embeddings": true,
+      "_name_or_path": "FacebookAI/xlm-roberta-base",
+      "model_type": "xlm-roberta",
+      "output_past": true,
+      "position_embedding_type": "absolute",
+      "output_attentions": false
+    }
+  }
+}

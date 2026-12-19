@@ -1,0 +1,1859 @@
+{
+  "n_documents": 96,
+  "n_clusters": 93,
+  "passed": true,
+  "violations": [],
+  "hash_document_frequency": {
+    "0022e3cd886a5c34": 1,
+    "00699fca49bf623a": 1,
+    "007cdee9af80797d": 1,
+    "00fb7aa4d123fc05": 1,
+    "01087c27ca63e435": 1,
+    "017f57272dd4a4c4": 1,
+    "01cb1ec0fd4d9caa": 1,
+    "01e11462812211dd": 1,
+    "01e2c80ca96381ac": 1,
+    "028e4dfc9b5346d4": 1,
+    "02e21cdad2684753": 1,
+    "02e2acca8c5635c2": 1,
+    "02e8a515078e579b": 1,
+    "032c3269d6b9972d": 1,
+    "034798576dc6c96f": 1,
+    "035794069f491c0d": 1,
+    "037250280fcd42d0": 1,
+    "03a6521c2bc2d968": 1,
+    "03d13b88e9a80c63": 1,
+    "04113f4c831f1d83": 1,
+    "04199a0364df25cb": 1,
+    "050af1b9f7ececc1": 1,
+    "055ad2ad7f55e0e6": 1,
+    "05702d6098d41bfc": 1,
+    "05f42a9ddf6f5a63": 1,
+    "0614b179b7968a7e": 1,
+    "0634f71f1364ca81": 1,
+    "0677e365b4db0b88": 1,
+    "06b46c183c0ae361": 1,
+    "06ebde4a97749ea1": 1,
+    "070ecf1e1b94df8f": 1,
+    "075e132ade8ff979": 1,
+    "07942c70ac61eedd": 1,
+    "07fc064f620475b1": 1,
+    "085e6c317eaa7864": 1,
+    "091e070672361c81": 1,
+    "092cae6ea39bcfbf": 1,
+    "093caa84842cb040": 1,
+    "09d8de0c571e7624": 1,
+    "0a38743103b968b9": 1,
+    "0a4bfe4567265921": 1,
+    "0a535c913db2ef36": 1,
+    "0a5ae5640f24836f": 1,
+    "0aba606c9fd42149": 1,
+    "0b2639d5181a10d7": 1,
+    "0b292fc844a93932": 1,
+    "0b607a5213e65a1b": 1,
+    "0b9bf6ada592e41a": 1,
+    "0bbe315a94e28a75": 2,
+    "0bd902d09404141f": 1,
+    "0c7bc241b1f18fc6": 1,
+    "0c883c38e173f580": 1,
+    "0ca82988cce11ac9": 1,
+    "0cb7e894764794b0": 1,
+    "0cc12deb38f215f5": 1,
+    "0cc2bca13d9dd7ed": 1,
+    "0cf55c1331caf8c7": 1,
+    "0d5f2174bec6782a": 1,
+    "0d80007a55cd1f35": 1,
+    "0d92d398f98c90c9": 1,
+    "0df04597c22d4f86": 1,
+    "0e142bf378469202": 1,
+    "0e6159674e3ee753": 1,
+    "0e81fb293b04c2f3": 1,
+    "0ec43bbf03461696": 1,
+    "0ed26a5f52140754": 1,
+    "0ed8e2200d9e0686": 1,
+    "0f2b8b10fd8342be": 1,
+    "0f3cbdf8a440dcf9": 1,
+    "0facec2d9a107266": 1,
+    "0fcddc932737fda9": 1,
+    "100eb97552984a63": 1,
+    "104dd3ef1541bbbe": 1,
+    "109cd7ca0b9b2b49": 1,
+    "10ee8dc8bfb19bd9": 1,
+    "1135a5d5242ee3f1": 1,
+    "119dd4d42e196d48": 1,
+    "129581b6f65f7f69": 1,
+    "132ce397df708553": 1,
+    "13bb5b1beca40072": 1,
+    "13f3242ea8a06e73": 1,
+    "1416171626db2776": 1,
+    "1427c2b77666838c": 1,
+    "1444e8808beecd97": 1,
+    "14579282c1cf6ccc": 1,
+    "145efca16f3559e2": 1,
+    "149b9b1a5b8d9175": 1,
+    "14da1b4ce8028e5b": 1,
+    "15085723ad508cfd": 1,
+    "152adc6f589e23e3": 1,
+    "1584260a582d14bd": 1,
+    "15b54973006d470d": 1,
+    "15f901b0161bc8e2": 2,
+    "163be4fac96b413a": 1,
+    "166ecf5642d9b741": 1,
+    "1695234d7a113680": 1,
+    "16d6e58c40a65ca6": 1,
+    "16d730fc0e1f93d0": 1,
+    "1731ff4a5eb3d3bb": 1,
+    "173ee2cd842f87b5": 1,
+    "179598559ceb085f": 1,
+    "179daee930055a40": 1,
+    "179fc3d1b2ed972e": 1,
+    "17e13b17aeb2fe62": 1,
+    "17e3729c68a99960": 1,
+    "17fa94660a4eb91d": 1,
+    "18223432947f0883": 1,
+    "1861c2d0d717b89e": 1,
+    "186a8023ac576db7": 1,
+    "18fdbed5cd0039f7": 1,
+    "1908d48f20d33ab4": 1,
+    "1963eadde417282a": 1,
+    "196e317ada5c9e17": 1,
+    "19d38138bec814a5": 1,
+    "19e583a5a466cf1b": 1,
+    "1a41bd5ce3b4c64f": 1,
+    "1a4ac078b9cf71c2": 1,
+    "1a53615355fc66eb": 1,
+    "1a54e91898acce24": 1,
+    "1a88887adb60d2cb": 1,
+    "1ae8a23a0c9bd799": 1,
+    "1b0c48169dcd4986": 1,
+    "1b8bdc3d7386eece": 1,
+    "1bc210af9ecce368": 1,
+    "1bdf3738e1e3d039": 1,
+    "1c3b28e0b0d36e9b": 1,
+    "1c87fcc64f144989": 1,
+    "1d076f4fa4a4fe5d": 1,
+    "1d09f20c28857085": 1,
+    "1d917548c5a1cf1a": 1,
+    "1dec690179b922ca": 1,
+    "1e33555492b8687f": 1,
+    "1e45013d0046a469": 1,
+    "1e747edb932d8e2c": 1,
+    "1eb243fe0c035f31": 1,
+    "1edb3554781151ef": 1,
+    "1f5148f8f0b8cb17": 1,
+    "1f7559063b7b23dc": 1,
+    "1f8cf029b4569892": 1,
+    "1f9afc72d64d0253": 1,
+    "2055933c966e113a": 1,
+    "2096163d032241be": 1,
+    "21586f76966bfbad": 1,
+    "21b2a4517b2711d7": 1,
+    "21bf50c38b15f7ab": 1,
+    "21c06e09d6f6ff04": 1,
+    "221c43ed98c2dc89": 1,
+    "2243d06cbe614c6e": 1,
+    "225fd2c55a5010ef": 1,
+    "2331b0e39b403062": 1,
+    "23855a1181bb9158": 1,
+    "23cf80249f122a3a": 1,
+    "23fc9cd27f31f57d": 1,
+    "2415a28491c95500": 1,
+    "24e1e8055d38751e": 1,
+    "24e6bd1d876313da": 1,
+    "25169abfbd995337": 1,
+    "25442aef7ac2eaa4": 1,
+    "254cf74dfb67aba3": 1,
+    "254fce9e0c1a598b": 1,
+    "2583bb78693a4363": 1,
+    "266003394ea6c585": 1,
+    "267c26f02c471bb4": 1,
+    "2798beea815cb285": 1,
+    "279b191e4f1f34ae": 1,
+    "27ddfd2055de6580": 1,
+    "28083724d139f10b": 1,
+    "282245e759787a37": 1,
+    "288218deac543157": 1,
+    "2892679b27602201": 1,
+    "28b0cbcde6d2c7d0": 1,
+    "298e9334ff9e7117": 1,
+    "2a5132434dda06a7": 1,
+    "2a582b85dbab4519": 1,
+    "2ad0e59b7430836e": 1,
+    "2b0821daeb9228db": 1,
+    "2b5cf540f19a0fe8": 1,
+    "2b7e9f6a199e41c0": 1,
+    "2baf7261d25aac60": 1,
+    "2bca9e1f56d4a262": 1,
+    "2c203dbda2da933e": 1,
+    "2c2d16feb2bd5f90": 1,
+    "2c4f4e81272195d7": 1,
+    "2caf07d109dbd3aa": 1,
+    "2d07377d64f3e193": 1,
+    "2d31bc7f87cfe695": 1,
+    "2d922e138c32df85": 1,
+    "2dc1492ab1f26299": 1,
+    "2dc2887491c38d76": 1,
+    "2df9084a98ab34ab": 1,
+    "2dfcf7d271fb847f": 1,
+    "2e6e030917f430e3": 1,
+    "2e99c63245953057": 1,
+    "2efd8da5c2e312d7": 1,
+    "2f27050b9824f798": 1,
+    "2f5eab352e794746": 1,
+    "2fa9a6f0a2d1a71a": 1,
+    "2fab3d782d07beb5": 1,
+    "2fad239fd0a7451f": 1,
+    "2fae6cfa26e606e8": 1,
+    "2ff072549e42229e": 1,
+    "3008d0cb151d40ec": 1,
+    "30174f794ded1f02": 1,
+    "302b1fca3b7069f0": 1,
+    "307ae00c15aabf8f": 1,
+    "309273746605eeb5": 1,
+    "30f613c84e668b2a": 1,
+    "3122a7969b1ea8ac": 1,
+    "3128ce49809b9d43": 1,
+    "315a9c837d9e7926": 1,
+    "31754c628e9e1891": 1,
+    "319d07f8095a4b02": 1,
+    "322ddf728e53c306": 1,
+    "3258458d4ce7c40a": 1,
+    "3292d6f1e927dfbd": 1,
+    "32ae6eafb7bbf9ee": 1,
+    "32f1ac7929962705": 1,
+    "334911745dd4fe68": 1,
+    "336c3285ce766ea4": 1,
+    "33d0ab90d8877e89": 1,
+    "33d959177d7f71fa": 1,
+    "3475b217f79a53ff": 1,
+    "357ddbdec131f012": 1,
+    "359c9cc87ac23eba": 1,
+    "35a3dd7691ff6795": 1,
+    "35d0d13c6b12c4da": 1,
+    "35dacd6566c9bc99": 1,
+    "35f802164a2327e5": 1,
+    "36485c42daa5830e": 1,
+    "36736d26261c51e9": 1,
+    "3689d0f350f9da97": 1,
+    "36ba53e9de1d5938": 1,
+    "370a49a61d0a051f": 1,
+    "378aecba84fbc240": 1,
+    "37dec44c37df3b8d": 1,
+    "38494b72c871f249": 1,
+    "3876c98069843e33": 1,
+    "3887978caf6415fa": 1,
+    "388a153ab3b59299": 1,
+    "388d6f162b4c977f": 1,
+    "38af75addc90a1ff": 1,
+    "390550d33f806927": 1,
+    "390de92971efeac7": 1,
+    "3a62a194f29945f1": 1,
+    "3a6edebf745a06c6": 1,
+    "3aa132245c73b7b3": 1,
+    "3ac2c58afbf9e364": 1,
+    "3b035cdaa4c77bef": 1,
+    "3b0c69da5c37f278": 1,
+    "3b0d3bbe06239146": 1,
+    "3b27c23d46f282ab": 1,
+    "3b35be7862aae39e": 1,
+    "3b6cbf678f1cc0d4": 1,
+    "3bb2db5358a60d66": 1,
+    "3bc657988a8597eb": 1,
+    "3c5170f1f45df2d3": 1,
+    "3c64f91222651c38": 1,
+    "3d3fd14897a4e498": 1,
+    "3d507ff3d523f054": 1,
+    "3ecf7468e8804955": 1,
+    "3f5c5c15fb6d4ec3": 1,
+    "3fe5bd7c943c462b": 1,
+    "4007ecde72da883d": 1,
+    "405dcafae87cb5b1": 1,
+    "40842a5fe9d78390": 1,
+    "40d02f8c0f372ee5": 1,
+    "40fe31be57c6a0ef": 1,
+    "413168ee534cb1d7": 1,
+    "4149634251811423": 1,
+    "4185299569b70a36": 1,
+    "419f1136180bf42e": 1,
+    "4209ec0cdb861e61": 1,
+    "421de758776681db": 1,
+    "422e4924fcc5339b": 1,
+    "424662bbf1e8976b": 1,
+    "42abd170cda445c6": 1,
+    "42ee999d9eea0e4e": 1,
+    "435fe4279e5d6656": 1,
+    "43b69f659501c11a": 1,
+    "43bcfec6dd18753f": 1,
+    "4409fcb31b0ee722": 1,
+    "4422922f45817d00": 1,
+    "44247bcbd6160c15": 1,
+    "443a4e00e59e27ef": 1,
+    "44f40d58e68852eb": 1,
+    "4527514c59ed5536": 1,
+    "458d2fda52e67431": 1,
+    "4605a0bb5eaf2df6": 1,
+    "47d5b476628fe087": 1,
+    "480732524c0402ec": 1,
+    "48847fd357dd23c2": 1,
+    "48bab39f1749a051": 1,
+    "48f7ef4206810a2a": 1,
+    "49291ab4ea3b482a": 1,
+    "498572618c6f4d42": 1,
+    "49ee26a412653bda": 1,
+    "4a19179c91f827a9": 1,
+    "4a5723e6134278a9": 1,
+    "4a7467f771cb62e5": 1,
+    "4b295b39bfa85fe0": 1,
+    "4b33320118e60df5": 1,
+    "4b66bdf13ded9b6a": 1,
+    "4b6811ac7f0c9b3f": 1,
+    "4b7f0d1a1cbd829b": 1,
+    "4ba4a5457c5ccd92": 1,
+    "4ba9621e0ef3e5ec": 1,
+    "4befbcc9bfe6f0d7": 1,
+    "4c07e13696d4bd50": 1,
+    "4c76b12343167955": 1,
+    "4c9c2e6e686ec314": 1,
+    "4cc03203c501119b": 1,
+    "4cc12b8bd96391a4": 1,
+    "4ce2aafc5ba2c1ed": 1,
+    "4d76d7620fa497e3": 1,
+    "4dc2bc0ddec5fe49": 1,
+    "4e90e5e80ad163f7": 1,
+    "4ef28f16b6c76b18": 1,
+    "4f2cd2fa881d2a84": 1,
+    "4f56a1be41d0f74f": 1,
+    "4f934ce2691969e3": 1,
+    "4fc480b15174c0a8": 1,
+    "50716e8566cdd3dc": 1,
+    "509f0e89770567a3": 1,
+    "518d3ef69f7072df": 1,
+    "51955929844d9aa2": 1,
+    "51dd07d7b6474151": 1,
+    "520730d86338c908": 1,
+    "52382a5ccb011f80": 1,
+    "524822e66da6c811": 1,
+    "526da24fe9f7c522": 1,
+    "52cc06a6fa7c6b1c": 1,
+    "530e73e0a3461ea5": 1,
+    "53265b7fc6ee4ef6": 1,
+    "5422f512a46cffc6": 1,
+    "544de208e0062149": 1,
+    "547f060b6001e4f7": 1,
+    "5480131a2356399f": 1,
+    "5499d985fdc1e754": 1,
+    "54bd8eb414f2a640": 1,
+    "550d7557512df558": 1,
+    "55a31cd3d6c05cb2": 1,
+    "55f3aec76f9d372c": 1,
+    "55f4c7da614c19f5": 1,
+    "5638cda91efd298a": 1,
+    "56d2520b2cd7490b": 1,
+    "575b2b55b852ead8": 1,
+    "57868271602892f1": 1,
+    "57e9338089811679": 1,
+    "57eab9611ffce38f": 1,
+    "58a46e187fb112db": 1,
+    "58c5ee4f5bcb2ea5": 1,
+    "5918cabd5069017c": 1,
+    "596af8d648ce8a43": 1,
+    "599c01e0e4a06b3e": 1,
+    "59d10f4dc03ba93f": 1,
+    "5a8497396ef2fd77": 1,
+    "5ab195a442c1393d": 1,
+    "5afd0171eabd0d11": 1,
+    "5b37eb9d7494868b": 1,
+    "5b556e2d6ff60176": 1,
+    "5b82165a1196415c": 1,
+    "5bd2e3a18ee5296c": 1,
+    "5be844358ce00861": 1,
+    "5bf682b55e6ad0e0": 1,
+    "5c19b1dfe89b9724": 1,
+    "5c1bf351b2485bc4": 1,
+    "5c812b860ab86240": 1,
+    "5c8e84e4a12c84cd": 1,
+    "5d1cd334f054f1bb": 1,
+    "5d5941f8f6b8108e": 1,
+    "5da0f07ad5f26107": 1,
+    "5da53fc49bb71998": 1,
+    "5db4848db8d12c4e": 1,
+    "5e2c39b4bf775d96": 1,
+    "5e357c8c284318fd": 1,
+    "5e5f8e50c484df09": 1,
+    "5e6dcc9441ac268b": 1,
+    "5e7cdcaf2116b5f7": 1,
+    "5e9653f3c4157055": 1,
+    "5ed17bcd48f54bfd": 1,
+    "5fee72bbc82933a5": 1,
+    "5ffb538435003d34": 1,
+    "600c01ec28de4b4f": 1,
+    "603fc25187a11e8f": 1,
+    "606bcfb6da1f4a5b": 1,
+    "60baedd065b702a7": 1,
+    "6103eba1d4b9cf64": 1,
+    "61186a70e9c5f65e": 1,
+    "613b04515589e6af": 1,
+    "617aabac3f41d3e3": 1,
+    "6199482157aa138c": 1,
+    "62449bc58a3093b7": 1,
+    "6250023171b5ae35": 1,
+    "62bd7a65dc36527e": 1,
+    "62fbe99b4fbf7df9": 1,
+    "634b0d11b3f00aaf": 1,
+    "63ff4b7107a8bb9f": 1,
+    "6423f06f5dc2831d": 1,
+    "642c481f6035d823": 1,
+    "642d552f835f4ef7": 1,
+    "6440312f09f540ef": 1,
+    "644f8ad999b44d44": 1,
+    "6481690d79370285": 1,
+    "6483b3477dde0525": 1,
+    "648f002f6d5b8aa1": 1,
+    "64c93ae9188b9807": 1,
+    "64fd21b913d109da": 1,
+    "6550bc00d7ae27a9": 1,
+    "655559917305d15f": 1,
+    "65d9561d944667b6": 1,
+    "660314760011ff03": 1,
+    "660a6b95c1bf4035": 1,
+    "660da464190c61d2": 1,
+    "67138009d86834be": 1,
+    "6734286b4f4cce9c": 1,
+    "673f7e52a828dac5": 1,
+    "6748321aab05607f": 1,
+    "67e6c0c76f4331ca": 1,
+    "6825bdccc69ee278": 1,
+    "68710877cfc528cf": 1,
+    "6888b88b5cf81fe6": 1,
+    "68ae5deb491fdadb": 1,
+    "68eb4132613faf20": 1,
+    "691b13593c51640c": 1,
+    "69419f53627dde5e": 1,
+    "69542f50b5592df8": 1,
+    "6a2213870bded96d": 1,
+    "6a5e04cff73f56c2": 1,
+    "6acfab44fedd1d93": 1,
+    "6b31e42fa8b35d74": 1,
+    "6b6e8b136752e7c8": 1,
+    "6be1752b73b87ea3": 1,
+    "6bf59a3df7db19a1": 1,
+    "6d226e16a0d26e89": 1,
+    "6dba06890f88b1a2": 1,
+    "6e0a119275797282": 1,
+    "6e0dcdb91375dcfe": 1,
+    "6e4f855ccc304c91": 1,
+    "6e7f8549e58ae96f": 1,
+    "6e8409b52538f089": 1,
+    "6eac6ad578df8939": 1,
+    "6ece90ba31c2e03a": 1,
+    "6ee455f38ab8392a": 1,
+    "6f16a653f3d53c6a": 1,
+    "6f8861639c65df68": 1,
+    "70484638c178d0a9": 1,
+    "7048f755a136aee2": 1,
+    "707e97a8162dcaea": 1,
+    "7088f1f7cf0f42a8": 1,
+    "715cee7132272113": 1,
+    "71927a5a049db528": 1,
+    "71e562815bf791f1": 1,
+    "7304dd34f51a6efe": 1,
+    "7323aa2420d94908": 1,
+    "737879f57136df08": 1,
+    "73a76b9205d99a83": 1,
+    "73d8727b9b058b46": 1,
+    "73e82b9f93709636": 1,
+    "742481e62e0c7bda": 1,
+    "7453882b30deda8a": 1,
+    "75fec21df44e2a17": 1,
+    "7625533ec57bb3a0": 1,
+    "76274a2c665d5c00": 1,
+    "764af82cb0186e1a": 1,
+    "76dd2e01b6e420c8": 1,
+    "76e68a439c456b6c": 1,
+    "76fc4f523967edc6": 1,
+    "775e0f87838b5335": 1,
+    "77c819ff5e0f1edd": 1,
+    "77db7c37816183f7": 1,
+    "7867e64bb06de623": 1,
+    "7882fba351dd77de": 1,
+    "78af62aba02fb497": 1,
+    "79545ec6553b7397": 1,
+    "798a48494a085d67": 1,
+    "79fb43afcdcb18eb": 1,
+    "7ae04bb45e60f812": 1,
+    "7b9f18a4c6a87b6b": 1,
+    "7bba81df9475efe3": 1,
+    "7bc9470681db56e4": 1,
+    "7c5a3466acffd4f7": 1,
+    "7c8acf7044a91646": 1,
+    "7ca089db6af7d130": 1,
+    "7cae4521fe6b1872": 1,
+    "7cb80d4a26941c50": 1,
+    "7d35616b364e7ecd": 1,
+    "7db267724891dc05": 1,
+    "7df0f8043e28c1d4": 1,
+    "7e223ed0e4e3844d": 1,
+    "7e8491c1f1bdccee": 1,
+    "7e8b6e61ff72a13a": 1,
+    "7e90144041f671e6": 1,
+    "7ea676fe77250a43": 1,
+    "7ec57234460bb87d": 1,
+    "7ee36ad089159728": 1,
+    "7ee52c3b3d4dc4ee": 1,
+    "7eedd937afe8f369": 1,
+    "7f1ef620d52c15ab": 1,
+    "7f1fab31ecedf404": 1,
+    "7f56acfa8955d0ba": 1,
+    "7f9478c94e22327c": 1,
+    "7fe129e69bf2c7f1": 1,
+    "801dbbc28a739bc4": 1,
+    "80204e0fd0e96b2b": 1,
+    "8024a568583440d3": 1,
+    "80adbfc7ad39c5a3": 1,
+    "80ec0b187a077d08": 1,
+    "80ed2d4fee6631f0": 1,
+    "8127607bf6323862": 1,
+    "812dc19b3a85162d": 1,
+    "8181ad7f2cf2819d": 1,
+    "822cd0b88b286fc7": 1,
+    "83114c1f2e3c7a3e": 1,
+    "835dc76e62083667": 1,
+    "8369b22e31836111": 1,
+    "83a3534a19b6ea25": 1,
+    "83c2df61d03d0f0e": 1,
+    "83ef28d851aeed8d": 1,
+    "84144d72b9410397": 1,
+    "843b3103d79f04fd": 1,
+    "84b002b4bbcd04a6": 1,
+    "8531d2eb71817fb0": 1,
+    "85d1db4aced7514e": 1,
+    "85e0bbb35718e7ba": 1,
+    "85e1c93e9de477d5": 1,
+    "85f606339bda9c39": 1,
+    "862eca60dc924eb5": 1,
+    "871e427042889048": 1,
+    "8796f43d79f8fd11": 1,
+    "87dc3418554e761b": 1,
+    "87e3408ca1d1ee0d": 1,
+    "882946c37056121c": 1,
+    "8832442aae9a7bfd": 1,
+    "888b9e4de1c6c559": 1,
+    "88fdd117b1a5873c": 1,
+    "8907067e6581938b": 1,
+    "8920d4814cb40f09": 1,
+    "892113004884be18": 1,
+    "89430303a435f140": 1,
+    "894dbfb6b0686f90": 1,
+    "89ebdc679062bbfd": 1,
+    "89fe39eba846ac30": 1,
+    "8a004e2064f9a1d0": 1,
+    "8ac4a66c98919b2e": 1,
+    "8b17ee07ba678fb1": 1,
+    "8b68344cd4a8b55e": 1,
+    "8b9dc621cdb5e10c": 1,
+    "8bc5dd2d18eb6bcc": 1,
+    "8bf9defca872ca8e": 1,
+    "8c15ed168ec166e7": 1,
+    "8d4764350a926997": 1,
+    "8da4fc2329afa9d3": 1,
+    "8eb14afb720c0327": 1,
+    "8ec0ed77d194a7c6": 1,
+    "8f16bf2ef6cce8e2": 1,
+    "8f5995db29548935": 1,
+    "90102e872b51cd9b": 1,
+    "90b44afab9ec6dc1": 2,
+    "919186bc7ad9a717": 1,
+    "92e4cc7f59ede77a": 1,
+    "930df989ba5133ba": 1,
+    "93102a4488f47ae8": 1,
+    "931c97a3bca7e72e": 1,
+    "93206c98a4bb80d8": 1,
+    "938096867e17841e": 1,
+    "938ad1aa912b2a3b": 1,
+    "93ecbf4c9395b76e": 1,
+    "942f764ee63fbbe6": 1,
+    "946c5a564168d9a0": 1,
+    "952046c3018c24d2": 1,
+    "952cb49b9798396b": 1,
+    "9558cb683fa35a90": 1,
+    "956811f4a003d258": 1,
+    "95683292357e9afd": 1,
+    "956da8f02d52bc18": 1,
+    "9571e77de2b29732": 1,
+    "95d4a4cf42847add": 1,
+    "95e83d7eec75f9e6": 1,
+    "9680a6316e093495": 1,
+    "9680dda22ca560a4": 1,
+    "96d4ddb87fe243f9": 1,
+    "972737ea07ccf6c3": 1,
+    "9730f63b5d66b631": 1,
+    "97635b1e7a81398a": 1,
+    "978126743a2c55cb": 1,
+    "97bc48b6e6765a91": 1,
+    "97c45692603f4df5": 1,
+    "984360570012537d": 1,
+    "985d71b14b585c6a": 1,
+    "987dc3d116eb6389": 1,
+    "98bf7a65bcf46dfc": 1,
+    "98cec80e26142e89": 1,
+    "991979cc96c0df6c": 1,
+    "994532fb5a00db55": 1,
+    "99aa2b05cff8c973": 1,
+    "9a1d53d44bc9180e": 1,
+    "9a62a23f92bd27de": 1,
+    "9a92eae8ed609642": 1,
+    "9ace7083089b7d91": 1,
+    "9b58e70adf452d52": 1,
+    "9b816c59ada63bb9": 1,
+    "9bfb172f93384574": 1,
+    "9c2b8d8a8856c6c3": 1,
+    "9cbbc0c0c52dcc09": 1,
+    "9d336d9900d23b4b": 2,
+    "9db6516a916b8945": 1,
+    "9dfc43f5c5d0f631": 1,
+    "9e3d2deb84ca9257": 1,
+    "9e6dc6384311205f": 2,
+    "9e96cac7a70d24ff": 1,
+    "9e9ca7d67a47bf4d": 1,
+    "9ebfd96ab12b4b21": 1,
+    "9ec5e4200460ff9b": 1,
+    "9fb2db059d3d9111": 1,
+    "a0138a6609605357": 1,
+    "a02a205a6f073f68": 1,
+    "a06eff98569aebf6": 1,
+    "a07b9c9c69830339": 1,
+    "a081cafdd1994f23": 1,
+    "a089a755aa5220ee": 1,
+    "a09100225f73a106": 1,
+    "a10d298df1e41d5d": 1,
+    "a11f2fc1c61a227d": 1,
+    "a1205c8fc9d8c3d6": 1,
+    "a15931871f24f69a": 1,
+    "a1791212272450ba": 1,
+    "a1adbe572021e409": 1,
+    "a22336be34b3444d": 1,
+    "a25f531590800a21": 1,
+    "a2d871f5d1063d25": 1,
+    "a36e374509d2130a": 1,
+    "a3903a0655cdb50b": 1,
+    "a49162ce6b73a332": 1,
+    "a55d62434cf9654c": 1,
+    "a5d923cba35bf43f": 1,
+    "a625ebfc5eebcf15": 1,
+    "a643dcb6a157d438": 1,
+    "a65d2551cc265cb6": 1,
+    "a6868146436dd0e9": 1,
+    "a6d3109c6619a844": 1,
+    "a71205e4cfe7f9f4": 1,
+    "a74d782f5ee441af": 1,
+    "a7db62f448fd006f": 1,
+    "a822ce4f761bca2d": 1,
+    "a8526a7d47214163": 1,
+    "a860854a02f44e0c": 1,
+    "a861a64c63d3ac3d": 1,
+    "a8b811df68c4ae62": 1,
+    "a8e580c48ad1898c": 1,
+    "a91d398da6573613": 1,
+    "a94017d7b62e6e31": 1,
+    "a94efa8bf58768a7": 1,
+    "a9681233db77e8d8": 1,
+    "a9698b237c6233f7": 1,
+    "a9ead3f7dc8f4a12": 1,
+    "a9f4a528de84bdd7": 1,
+    "aa22d34faee69f53": 1,
+    "aaa7c602dcc7d4c2": 1,
+    "aad94ac51caa2e6d": 1,
+    "aaf744cb880aa837": 1,
+    "ab8f665f3d32f916": 1,
+    "aba5b7b8a83f0650": 1,
+    "ac06e4f8416a461f": 1,
+    "ac23b3737ac1cb64": 1,
+    "ac436e52f7d6b228": 1,
+    "ac74c19b75b2556f": 1,
+    "acb2f253469c50e5": 1,
+    "ad113e3ed19a33a3": 1,
+    "ad26666221c4e09b": 1,
+    "ad287e57b7c03b2d": 1,
+    "add2822f494931d1": 1,
+    "adea96bbe226f2e2": 1,
+    "ae04d825f2effcdb": 1,
+    "ae566ef3393c251b": 1,
+    "af3f77948d397b6d": 1,
+    "af4f0d9b07618382": 1,
+    "af676f540b7d9213": 1,
+    "af72fb5ef71f332e": 1,
+    "af7ced9b8431d8de": 1,
+    "afea595aa7e8bbcf": 1,
+    "aff6147f65cd8f2a": 1,
+    "b02770bd4edaaa0b": 1,
+    "b0511099b8165086": 1,
+    "b072d385aa1d3420": 1,
+    "b07e76ac16de374a": 1,
+    "b07f6b8733b862e5": 1,
+    "b0ac2617fbf3b10b": 1,
+    "b0d2c28475ef19e8": 1,
+    "b0db095c8fd40c72": 1,
+    "b0f6517d40542db1": 1,
+    "b0fd2c30820330ae": 1,
+    "b141f12c08afbd6d": 1,
+    "b1798db3cdb523e2": 1,
+    "b17e54b113b27a84": 1,
+    "b20020895ba2b715": 1,
+    "b272221cfe0a12ae": 1,
+    "b290b7635c778a45": 1,
+    "b2a09718be510370": 1,
+    "b2d4772b7c984115": 1,
+    "b30516e58c924a92": 1,
+    "b33566416d43a089": 1,
+    "b3400910e880794b": 1,
+    "b35360ef81702fa3": 1,
+    "b3a3b791e73f143e": 1,
+    "b4dfa0f49280c9cb": 1,
+    "b4ff764049ab7952": 1,
+    "b50b2b1eb5ce0357": 1,
+    "b545eaaa2acdd348": 1,
+    "b58de193bd5cd969": 1,
+    "b5f2240e90473a7b": 1,
+    "b66c27ba0d82c5df": 1,
+    "b770c5f37a19241b": 1,
+    "b784c2cdcf666a3d": 1,
+    "b7c7861be4c3bcc9": 1,
+    "b802eb7ddd2185b0": 1,
+    "b8391f0acd3e466d": 1,
+    "b8a9b929ec75fd7f": 1,
+    "b8cb145ce555a71f": 1,
+    "b8e5328e1ed94e23": 1,
+    "b9091d75c300efee": 1,
+    "b9095c731e1a606e": 1,
+    "b95f227ded62f666": 1,
+    "b97bed82f0919dcc": 1,
+    "ba7419165e113694": 1,
+    "badf561b6f6ddcf2": 1,
+    "bb1d1044e3cca838": 1,
+    "bb6353f40af9b4b8": 1,
+    "bbad485cb0fa6f76": 1,
+    "bbae0d62200361ba": 1,
+    "bc0203733e2afad6": 1,
+    "bc1929f8ca9354e6": 1,
+    "bc32a62658e0a11d": 1,
+    "bd3b00b95be2a03d": 1,
+    "bd76bdcd07b7ce82": 1,
+    "bd979183efca5732": 1,
+    "bdb563a1c416419e": 1,
+    "bdc1119171faa74c": 1,
+    "be211927f195a452": 1,
+    "be2439aae8086549": 1,
+    "be4f397434ea9adc": 1,
+    "be50acef08a434be": 1,
+    "be8f2b805ac42567": 1,
+    "bf2110415c7c29b0": 1,
+    "bf3ccd31921c62cd": 1,
+    "bf66f2c7090d48ac": 1,
+    "bfc3351631adecc0": 1,
+    "bfd27dfbfd3915f2": 1,
+    "bff564e9d78ee776": 1,
+    "bffab9f11b47e4da": 1,
+    "c001bf6b43297ccf": 1,
+    "c0275241ade9cb82": 1,
+    "c0801c65168fdb1c": 1,
+    "c0a3aa1e4581d2a5": 1,
+    "c0aae9bfdb4397a4": 1,
+    "c0e1ef4d9efafdda": 1,
+    "c0f0c59032cfc2f6": 1,
+    "c131bf566edd456f": 1,
+    "c15d30e15e4f31b4": 1,
+    "c15dcede011ef7c6": 1,
+    "c1b8ff140ccbb329": 1,
+    "c20393d5c754ce93": 1,
+    "c20991a10fd66504": 1,
+    "c23ee2255d2a5249": 1,
+    "c245d7a336f9ee1f": 1,
+    "c27da82bd69c1934": 1,
+    "c284a7f48b36c593": 1,
+    "c29005199dbbc5ce": 1,
+    "c2ec71cddfa2c4e2": 1,
+    "c2f7f1995fbdcc7f": 1,
+    "c305a62418a43bc6": 1,
+    "c33bea9995b37392": 1,
+    "c37a87a7c7f51da6": 1,
+    "c3c5448506bb6618": 1,
+    "c3c6bad89213e31f": 1,
+    "c3cad77082933f8b": 1,
+    "c4563927f4b89e77": 1,
+    "c45f8f10f7fcfcf0": 1,
+    "c489a76ecae4e388": 1,
+    "c4ba00e594e84f24": 1,
+    "c4c5c79880602353": 1,
+    "c4fd8c62ebab16fd": 1,
+    "c56a03eb8fa0f8fe": 1,
+    "c586a859a190afe5": 1,
+    "c5a14bebed217e2d": 1,
+    "c5c9b412ebd3b3d9": 1,
+    "c6564885bf47b12f": 1,
+    "c70638edcd0f3d98": 1,
+    "c7b0edc8edab777d": 1,
+    "c84863b26310e181": 1,
+    "c85c6e57d55b7cb7": 1,
+    "c867f1047daddd7b": 1,
+    "c87dbb96be028f1a": 1,
+    "c8b7b8e7046f7376": 1,
+    "c8e67e60fc130d44": 1,
+    "c8f8b190e3c5047a": 1,
+    "c95e3e5d4e8b3d0b": 1,
+    "ca8986eefbc12588": 1,
+    "caed693e9e4c7815": 1,
+    "cb11821a2a1cc07f": 1,
+    "cb79eb9f3e3630aa": 1,
+    "cb7a5d9d9b879540": 1,
+    "cb97ec38d70da0af": 1,
+    "cbbe56397b7e8181": 1,
+    "cc02e7dd7ed55b62": 1,
+    "cc18b651430e9a3c": 1,
+    "cc5262260c402922": 1,
+    "cc75a246c52b1193": 1,
+    "cd4f38ad99baf48a": 1,
+    "cd6b376df996647b": 1,
+    "cdd2b9de1a3363d3": 1,
+    "ce1d624ae9fc8b42": 1,
+    "ce3238a5c5cb973f": 1,
+    "ce531d0870c9d911": 1,
+    "cef031145606cfd1": 1,
+    "cf2283e217f2f848": 1,
+    "d01016a0d02b43be": 1,
+    "d01249858e7bbf14": 1,
+    "d088b30000aeeaf1": 1,
+    "d0dd6499bf87ccf6": 1,
+    "d118943ea29a37a3": 1,
+    "d126607569ae3513": 1,
+    "d128979f0eeebdd7": 1,
+    "d1df63b74a854ee8": 1,
+    "d21d41ebf5875465": 1,
+    "d22844ae82e34122": 1,
+    "d2ab2da83455dfd4": 1,
+    "d32008b2be74f3d4": 1,
+    "d468b2c6cc879219": 1,
+    "d494a823c2b8b0d8": 1,
+    "d49d4ebc5ddf0202": 1,
+    "d4a0ffb0b37c23fa": 1,
+    "d4c9e65acdf4a79d": 1,
+    "d4ca3b4e88463505": 1,
+    "d50abf21f4db591d": 1,
+    "d586c65a73644528": 1,
+    "d5a434443550409b": 1,
+    "d5a6c072085da8ff": 1,
+    "d60e2776a3694df1": 1,
+    "d6283aa6a82afb3d": 1,
+    "d6735b0a3708a37d": 1,
+    "d683b564e2e16379": 1,
+    "d690a014bf6b54ba": 1,
+    "d6d221f19d461840": 1,
+    "d71464a76c76e34f": 1,
+    "d72444a7889f2cc4": 1,
+    "d830b2b536b179dc": 1,
+    "d8c28cc12d8f7d2d": 1,
+    "d91797f90e013845": 1,
+    "d93aec75253d69a4": 1,
+    "d9921c1a654ccdf0": 1,
+    "d9d3f865acdb92c3": 1,
+    "d9e4695d68bb558d": 1,
+    "d9ece52d93f7eb39": 1,
+    "da14770498b5a939": 1,
+    "da4c48cfafd0e6c4": 1,
+    "da80ad885862099f": 1,
+    "dad47f700dd01923": 1,
+    "dae6cf801d9e197b": 1,
+    "db15ec12cdde07f0": 1,
+    "db16544a5766fdac": 1,
+    "db60d2e38a0a3b5f": 1,
+    "db85791fbf1d2e3a": 1,
+    "db8e775dadf293aa": 1,
+    "db93e7050027d70d": 1,
+    "dc0dd44da0ad3e2e": 1,
+    "dcb1806af9ce2fe9": 1,
+    "dcd6a1e6f9758f32": 1,
+    "dd01c2a246b7c207": 1,
+    "dd1d063e636024ec": 1,
+    "dd2418b6690fc0fc": 1,
+    "dd2afecf4cbf646c": 1,
+    "dd2d1aac258273e2": 1,
+    "dd3d023a194163f8": 1,
+    "dd589567f640bd05": 1,
+    "dd7896d9b7ab246e": 1,
+    "dd797353d6a24a86": 1,
+    "ddbf77b53bc41621": 1,
+    "de1b36f0f63e075d": 1,
+    "de514f78dc485d5a": 1,
+    "de8f4f0f2869bf79": 1,
+    "dea48a13c0384bed": 1,
+    "ded05403ae8e1510": 1,
+    "df2c3ba64e795ae9": 1,
+    "df61e5f76722da37": 1,
+    "df8949a793157261": 1,
+    "dff9d2295beea582": 1,
+    "e0123abdc6bb39b2": 1,
+    "e014555a119c4eb6": 1,
+    "e07e3cbd13843d0b": 1,
+    "e084cc967d4a47ae": 1,
+    "e09f156a210d0042": 1,
+    "e1145ef1c4ba6807": 1,
+    "e17439ebc5cf5288": 1,
+    "e1879fa7096f2968": 1,
+    "e28ce43ec9ac0425": 1,
+    "e33e45652e984b99": 1,
+    "e3cec49ac3a63261": 1,
+    "e401a01ea8f1fd37": 1,
+    "e46c841180ac5875": 1,
+    "e4a946249b6ea3f5": 2,
+    "e4dc981c499a57ea": 1,
+    "e50061be9ff5525e": 1,
+    "e58db3e34ab6ecb6": 1,
+    "e58f0230196e40a7": 1,
+    "e5e75182bbd82cde": 1,
+    "e5eadd7c85799b42": 1,
+    "e5ef50f51adcbfe6": 1,
+    "e5fc3fc02f1efa65": 1,
+    "e60527bf6328df24": 1,
+    "e6b23a2f7fe87865": 1,
+    "e70208040790f056": 1,
+    "e7068e3eeec7d81b": 1,
+    "e77f1fe8b7706913": 1,
+    "e7ce1ee391cc2592": 1,
+    "e82b55874a5f79a1": 1,
+    "e87c05a6f36abd02": 1,
+    "e8a2aa54abc4b6df": 1,
+    "e9252cbce3e3f703": 1,
+    "e97ea40787cbc186": 1,
+    "e98329409a11990c": 1,
+    "e9b8675766c7612d": 1,
+    "e9e406638994af59": 1,
+    "ea1d77798dcdb89c": 1,
+    "eae2d275ac006d48": 1,
+    "eaecfde44f766213": 1,
+    "eb5d445e276c6463": 1,
+    "eb7dad62f786cb84": 1,
+    "eb84c10f097508e7": 1,
+    "eb92ff015776e946": 1,
+    "ec194827d3222fa6": 1,
+    "ec2f0ff166ea9c8e": 1,
+    "ec65065758fbdbb1": 1,
+    "ec8443bb8382e29e": 1,
+    "ec856353f2607a22": 1,
+    "eca24fcff80eac33": 1,
+    "ecdede8ada7755bb": 1,
+    "ed621e401076efa3": 1,
+    "ed6309e4724bb02e": 1,
+    "edf9b76cfb55883f": 1,
+    "ee16e92c80c4668a": 1,
+    "ee1e6632f5022359": 1,
+    "ee99ec3ef8d57144": 1,
+    "eef4c677d884ba3e": 1,
+    "eef9b3e98f27d0c1": 1,
+    "ef2211e146829fc0": 1,
+    "ef7ffa442b8d3cbd": 1,
+    "f0186a4a56763d9c": 1,
+    "f040b934c1dae716": 1,
+    "f073b089915a6b24": 1,
+    "f0bd0da02e06402d": 1,
+    "f0ea266e5e82ce6b": 1,
+    "f0ff8e9003e70300": 1,
+    "f1077b613a201148": 1,
+    "f14fbc5964890002": 1,
+    "f173daa5d3d1aaba": 1,
+    "f17fb1b6f0e6fcf5": 1,
+    "f18742553361d7ba": 1,
+    "f1c0a82500c4a9bb": 1,
+    "f1f7e891a1571295": 1,
+    "f23b66fb9b46a51b": 1,
+    "f23be9ebfc12b855": 1,
+    "f24d56fa121a2a4f": 1,
+    "f2d657a184b0ceb4": 1,
+    "f3a24b2754665417": 1,
+    "f3b5f1b26c03376b": 1,
+    "f3d84ccef11db403": 1,
+    "f3ec7c970dc12657": 1,
+    "f4045c22e5595a92": 1,
+    "f42ebf8e8441989c": 1,
+    "f43985aff0ad81b3": 1,
+    "f4b857300cb85c06": 1,
+    "f4c28c86faabd2ba": 1,
+    "f4f4dc22754dec26": 1,
+    "f502bf5f5565b938": 1,
+    "f510ce22825b7a08": 1,
+    "f517df18ef3cc017": 1,
+    "f517e9ae431783d7": 2,
+    "f5759b1f81f02322": 1,
+    "f5e9729d7db76e41": 1,
+    "f6051026eac87da4": 1,
+    "f61bab198cdc2156": 1,
+    "f680099eabd8cd56": 1,
+    "f6834e19f5ad5e64": 1,
+    "f68a22cd2758bfc9": 1,
+    "f6a43cc2ee716bc8": 1,
+    "f6d5332dd681907b": 1,
+    "f6efeb22b96f916b": 1,
+    "f709677fcd0ccf20": 1,
+    "f748009c8c095f26": 1,
+    "f75312aaa376a962": 1,
+    "f7868eb779ef9053": 1,
+    "f7906561282a4844": 1,
+    "f79a8297c1e84706": 1,
+    "f7b5110ca8c1a22c": 1,
+    "f7e0e9ef6d5fbc6b": 1,
+    "f7e4533abc726b18": 1,
+    "f84e7acf492b8959": 1,
+    "f886a08d1b8a0375": 1,
+    "f94ae9692fc3eaf6": 1,
+    "f958e84492cbaba8": 1,
+    "f9a796a735af9d44": 1,
+    "f9ce9b4aca64deac": 1,
+    "f9e01894af0a7f41": 1,
+    "f9e61536bf3fede3": 1,
+    "fa25af16020c7461": 1,
+    "fa4623acebec6924": 1,
+    "fa65f70d31659709": 1,
+    "faa3f13fb27994f5": 1,
+    "faab69c35ae88e65": 1,
+    "fb5947920bea13eb": 1,
+    "fb69cc6a4391d959": 1,
+    "fc32b30ede40f2fe": 1,
+    "fc3972cd623d397d": 1,
+    "fc6d7a95b6c3c389": 1,
+    "fd6f9296609b9b35": 1,
+    "fd7fd8f2f15cb3a0": 1,
+    "fd95c187d8c33b6b": 1,
+    "fdc4a19a70025372": 1,
+    "fdfe5ffcb543ab44": 1,
+    "fe00b48cdd8d39f2": 1,
+    "fea78cc4c0ba68db": 1,
+    "fed6c82557c53280": 1,
+    "fed6d39fcdc50dd0": 1,
+    "fee0f11c18799dc5": 1,
+    "fee50c261e599421": 1,
+    "ff474687e058ffa4": 1,
+    "ff84c09bbac0fb75": 1,
+    "ffa0caf15ed171c4": 1,
+    "ffd3449d551fd95d": 1
+  },
+  "hash_frequency_distribution": {
+    "1": 1022,
+    "2": 7
+  },
+  "cluster_size_distribution": {
+    "1": 90,
+    "2": 3
+  },
+  "shared_hashes": [
+    {
+      "text_sha1": "0bbe315a94e28a75",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_13.txt",
+        "EN_M_TRAIN_21.txt"
+      ]
+    },
+    {
+      "text_sha1": "15f901b0161bc8e2",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_25.txt",
+        "EN_M_TRAIN_64.txt"
+      ]
+    },
+    {
+      "text_sha1": "90b44afab9ec6dc1",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    },
+    {
+      "text_sha1": "9d336d9900d23b4b",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    },
+    {
+      "text_sha1": "9e6dc6384311205f",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    },
+    {
+      "text_sha1": "e4a946249b6ea3f5",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    },
+    {
+      "text_sha1": "f517e9ae431783d7",
+      "frequency": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    }
+  ],
+  "high_frequency_hashes": [],
+  "oversized_clusters": [],
+  "largest_clusters": [
+    {
+      "cluster_id": "cluster_004",
+      "size": 2,
+      "document_ids": [
+        "EN_M_TRAIN_13.txt",
+        "EN_M_TRAIN_21.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_016",
+      "size": 2,
+      "document_ids": [
+        "EN_M_TRAIN_25.txt",
+        "EN_M_TRAIN_64.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_029",
+      "size": 2,
+      "document_ids": [
+        "EN_M_TRAIN_37.txt",
+        "EN_M_TRAIN_72.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_000",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_1.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_001",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_10.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_002",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_11.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_003",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_12.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_005",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_14.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_006",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_15.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_007",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_16.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_008",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_17.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_009",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_18.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_010",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_19.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_011",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_2.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_012",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_20.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_013",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_22.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_014",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_23.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_015",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_24.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_017",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_26.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_018",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_27.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_019",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_28.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_020",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_29.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_021",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_3.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_022",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_30.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_023",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_31.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_024",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_32.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_025",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_33.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_026",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_34.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_027",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_35.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_028",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_36.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_030",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_38.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_031",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_39.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_032",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_40.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_033",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_41.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_034",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_42.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_035",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_43.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_036",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_44.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_037",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_45.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_038",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_46.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_039",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_47.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_040",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_48.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_041",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_49.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_042",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_5.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_043",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_50.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_044",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_51.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_045",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_52.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_046",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_53.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_047",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_54.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_048",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_55.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_049",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_56.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_050",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_57.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_051",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_58.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_052",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_59.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_053",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_6.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_054",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_60.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_055",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_61.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_056",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_62.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_057",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_63.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_058",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_65.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_059",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_66.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_060",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_67.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_061",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_68.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_062",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_69.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_063",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_7.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_064",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_70.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_065",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_71.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_066",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_73.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_067",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_74.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_068",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_75.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_069",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_76.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_070",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_77.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_071",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_78.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_072",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_79.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_073",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_8.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_074",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_80.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_075",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_81.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_076",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_82.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_077",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_83.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_078",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_84.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_079",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_85.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_080",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_86.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_081",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_87.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_082",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_88.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_083",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_89.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_084",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_9.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_085",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_90.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_086",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_91.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_087",
+      "size": 1,
+      "document_ids": [
+        "EN_M_TRAIN_92.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_088",
+      "size": 1,
+      "document_ids": [
+        "EN_TRAIL_1.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_089",
+      "size": 1,
+      "document_ids": [
+        "EN_TRAIL_2.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_090",
+      "size": 1,
+      "document_ids": [
+        "EN_TRAIL_3.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_091",
+      "size": 1,
+      "document_ids": [
+        "EN_TRIAL_4.txt"
+      ]
+    },
+    {
+      "cluster_id": "cluster_092",
+      "size": 1,
+      "document_ids": [
+        "EN_TRIAL_5.txt"
+      ]
+    }
+  ],
+  "clusters": {
+    "EN_M_TRAIN_1.txt": "cluster_000",
+    "EN_M_TRAIN_10.txt": "cluster_001",
+    "EN_M_TRAIN_11.txt": "cluster_002",
+    "EN_M_TRAIN_12.txt": "cluster_003",
+    "EN_M_TRAIN_13.txt": "cluster_004",
+    "EN_M_TRAIN_14.txt": "cluster_005",
+    "EN_M_TRAIN_15.txt": "cluster_006",
+    "EN_M_TRAIN_16.txt": "cluster_007",
+    "EN_M_TRAIN_17.txt": "cluster_008",
+    "EN_M_TRAIN_18.txt": "cluster_009",
+    "EN_M_TRAIN_19.txt": "cluster_010",
+    "EN_M_TRAIN_2.txt": "cluster_011",
+    "EN_M_TRAIN_20.txt": "cluster_012",
+    "EN_M_TRAIN_21.txt": "cluster_004",
+    "EN_M_TRAIN_22.txt": "cluster_013",
+    "EN_M_TRAIN_23.txt": "cluster_014",
+    "EN_M_TRAIN_24.txt": "cluster_015",
+    "EN_M_TRAIN_25.txt": "cluster_016",
+    "EN_M_TRAIN_26.txt": "cluster_017",
+    "EN_M_TRAIN_27.txt": "cluster_018",
+    "EN_M_TRAIN_28.txt": "cluster_019",
+    "EN_M_TRAIN_29.txt": "cluster_020",
+    "EN_M_TRAIN_3.txt": "cluster_021",
+    "EN_M_TRAIN_30.txt": "cluster_022",
+    "EN_M_TRAIN_31.txt": "cluster_023",
+    "EN_M_TRAIN_32.txt": "cluster_024",
+    "EN_M_TRAIN_33.txt": "cluster_025",
+    "EN_M_TRAIN_34.txt": "cluster_026",
+    "EN_M_TRAIN_35.txt": "cluster_027",
+    "EN_M_TRAIN_36.txt": "cluster_028",
+    "EN_M_TRAIN_37.txt": "cluster_029",
+    "EN_M_TRAIN_38.txt": "cluster_030",
+    "EN_M_TRAIN_39.txt": "cluster_031",
+    "EN_M_TRAIN_40.txt": "cluster_032",
+    "EN_M_TRAIN_41.txt": "cluster_033",
+    "EN_M_TRAIN_42.txt": "cluster_034",
+    "EN_M_TRAIN_43.txt": "cluster_035",
+    "EN_M_TRAIN_44.txt": "cluster_036",
+    "EN_M_TRAIN_45.txt": "cluster_037",
+    "EN_M_TRAIN_46.txt": "cluster_038",
+    "EN_M_TRAIN_47.txt": "cluster_039",
+    "EN_M_TRAIN_48.txt": "cluster_040",
+    "EN_M_TRAIN_49.txt": "cluster_041",
+    "EN_M_TRAIN_5.txt": "cluster_042",
+    "EN_M_TRAIN_50.txt": "cluster_043",
+    "EN_M_TRAIN_51.txt": "cluster_044",
+    "EN_M_TRAIN_52.txt": "cluster_045",
+    "EN_M_TRAIN_53.txt": "cluster_046",
+    "EN_M_TRAIN_54.txt": "cluster_047",
+    "EN_M_TRAIN_55.txt": "cluster_048",
+    "EN_M_TRAIN_56.txt": "cluster_049",
+    "EN_M_TRAIN_57.txt": "cluster_050",
+    "EN_M_TRAIN_58.txt": "cluster_051",
+    "EN_M_TRAIN_59.txt": "cluster_052",
+    "EN_M_TRAIN_6.txt": "cluster_053",
+    "EN_M_TRAIN_60.txt": "cluster_054",
+    "EN_M_TRAIN_61.txt": "cluster_055",
+    "EN_M_TRAIN_62.txt": "cluster_056",
+    "EN_M_TRAIN_63.txt": "cluster_057",
+    "EN_M_TRAIN_64.txt": "cluster_016",
+    "EN_M_TRAIN_65.txt": "cluster_058",
+    "EN_M_TRAIN_66.txt": "cluster_059",
+    "EN_M_TRAIN_67.txt": "cluster_060",
+    "EN_M_TRAIN_68.txt": "cluster_061",
+    "EN_M_TRAIN_69.txt": "cluster_062",
+    "EN_M_TRAIN_7.txt": "cluster_063",
+    "EN_M_TRAIN_70.txt": "cluster_064",
+    "EN_M_TRAIN_71.txt": "cluster_065",
+    "EN_M_TRAIN_72.txt": "cluster_029",
+    "EN_M_TRAIN_73.txt": "cluster_066",
+    "EN_M_TRAIN_74.txt": "cluster_067",
+    "EN_M_TRAIN_75.txt": "cluster_068",
+    "EN_M_TRAIN_76.txt": "cluster_069",
+    "EN_M_TRAIN_77.txt": "cluster_070",
+    "EN_M_TRAIN_78.txt": "cluster_071",
+    "EN_M_TRAIN_79.txt": "cluster_072",
+    "EN_M_TRAIN_8.txt": "cluster_073",
+    "EN_M_TRAIN_80.txt": "cluster_074",
+    "EN_M_TRAIN_81.txt": "cluster_075",
+    "EN_M_TRAIN_82.txt": "cluster_076",
+    "EN_M_TRAIN_83.txt": "cluster_077",
+    "EN_M_TRAIN_84.txt": "cluster_078",
+    "EN_M_TRAIN_85.txt": "cluster_079",
+    "EN_M_TRAIN_86.txt": "cluster_080",
+    "EN_M_TRAIN_87.txt": "cluster_081",
+    "EN_M_TRAIN_88.txt": "cluster_082",
+    "EN_M_TRAIN_89.txt": "cluster_083",
+    "EN_M_TRAIN_9.txt": "cluster_084",
+    "EN_M_TRAIN_90.txt": "cluster_085",
+    "EN_M_TRAIN_91.txt": "cluster_086",
+    "EN_M_TRAIN_92.txt": "cluster_087",
+    "EN_TRAIL_1.txt": "cluster_088",
+    "EN_TRAIL_2.txt": "cluster_089",
+    "EN_TRAIL_3.txt": "cluster_090",
+    "EN_TRIAL_4.txt": "cluster_091",
+    "EN_TRIAL_5.txt": "cluster_092"
+  }
+}
