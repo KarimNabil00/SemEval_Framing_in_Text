@@ -11,29 +11,43 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
 
 from st1.constants import LABELS
 from st1.train.artifacts import ArtifactMismatchError, load_json
-from st1.train.nested import CandidateSpec
+from st1.train.nested import CandidateSpec, dataset_fingerprint
+from st1.zoo import config as config_module
 from st1.zoo import trainer as trainer_module
 from st1.zoo.artifacts import (
+    RUNTIME_COMPATIBILITY_FIELDS,
+    RuntimeCompatibilityError,
     build_manifest,
+    check_runtime_compatibility,
     collect_environment,
     create_unique_run_dir,
     package_artifacts,
     package_versions,
+    verify_final_packaging,
     verify_run_manifest,
     write_checksums,
 )
 from st1.zoo.config import (
     CANONICAL_CANDIDATE_IDS,
     CANONICAL_MODEL_IDS,
+    CANONICAL_MODEL_REVISIONS,
+    REVISION_POLICY,
     ZOO_SOURCE_FILES,
+    ModelRevisionError,
     detect_runtime,
+    is_immutable_revision,
     load_experiment_config,
+    missing_packages_for_training,
+    preflight_candidate_packages,
+    required_packages_for_model,
+    resolve_model_revision,
     resolve_runtime_profile,
     resolved_training_config,
     zoo_source_fingerprint,
@@ -142,6 +156,15 @@ def test_resource_profiles_are_selected_automatically_and_override_candidates():
             runtime=T4_RUNTIME,
             profile_override="does_not_exist",
         )
+
+
+def test_config_fingerprint_covers_result_affecting_source(monkeypatch):
+    first = default_experiment(T4_RUNTIME)
+    assert first.config_payload["source_fingerprint"] == zoo_source_fingerprint()
+    monkeypatch.setattr(config_module, "zoo_source_fingerprint", lambda: "a" * 64)
+    changed = default_experiment(T4_RUNTIME)
+    assert changed.config_payload["source_fingerprint"] == "a" * 64
+    assert changed.config_fingerprint != first.config_fingerprint
 
 
 def test_config_fingerprint_is_stable_and_sensitive_to_runtime_subset_and_changes(tmp_path):
@@ -406,33 +429,59 @@ def test_environment_capture_contains_provenance_and_no_secret_material(tmp_path
     assert versions["numpy"] is not None
 
 
-def test_manifest_checksums_and_zip_packaging_detects_tampering(tmp_path):
-    experiment = default_experiment(CPU_RUNTIME)
+def _finalize_packaged_run_dir(tmp_path: Path, experiment, files: dict[str, str] | None = None):
     run_dir = tmp_path / "run"
     run_dir.mkdir()
-    (run_dir / "nested").mkdir()
-    (run_dir / "a.txt").write_text("alpha\n", encoding="utf-8")
-    (run_dir / "nested" / "b.txt").write_text("beta\n", encoding="utf-8")
+    payloads = files or {"a.txt": "alpha\n", "nested/b.txt": "beta\n"}
+    for relative, content in payloads.items():
+        path = run_dir / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
 
-    manifest = build_manifest(
+    pending = build_manifest(
         run_dir,
         run_id="zoo-package",
         experiment=experiment,
         source_fingerprint="source",
         dataset={"sha256": "dataset", "n_rows": 3},
         status="complete",
-        extra={"headline_metrics": {"micro_f1": 0.5}},
+        extra={"headline_metrics": {"micro_f1": 0.5}, "packaging_status": "pending"},
     )
     manifest_path = run_dir / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest_path.write_text(json.dumps(pending, indent=2), encoding="utf-8")
     write_checksums(run_dir)
     packaged = package_artifacts(run_dir)
-    assert packaged["n_files"] >= 4
-    packaging_path = run_dir / "packaging.json"
-    packaging_path.write_text(
-        json.dumps({"zip_name": packaged["zip_name"], "zip_sha256": packaged["sha256"]}),
-        encoding="utf-8",
+    packaging = {
+        "status": "PACKAGED",
+        "zip_name": packaged["zip_name"],
+        "zip_sha256": packaged["sha256"],
+        "n_files": packaged["n_files"],
+    }
+    (run_dir / "packaging.json").write_text(
+        json.dumps(packaging, indent=2), encoding="utf-8"
     )
+    final = build_manifest(
+        run_dir,
+        run_id="zoo-package",
+        experiment=experiment,
+        source_fingerprint="source",
+        dataset={"sha256": "dataset", "n_rows": 3},
+        status="complete",
+        extra={
+            "headline_metrics": {"micro_f1": 0.5},
+            "packaging_status": packaging["status"],
+            "packaging": packaging,
+        },
+    )
+    manifest_path.write_text(json.dumps(final, indent=2), encoding="utf-8")
+    write_checksums(run_dir)
+    return run_dir, final, packaging, packaged
+
+
+def test_manifest_checksums_and_zip_packaging_detects_tampering(tmp_path):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, packaging, packaged = _finalize_packaged_run_dir(tmp_path, experiment)
+    assert packaged["n_files"] >= 4
     with zipfile.ZipFile(run_dir / "artifacts.zip") as archive:
         names = set(archive.namelist())
     assert {"manifest.json", "checksums.sha256", "a.txt", "nested/b.txt"} <= names
@@ -443,10 +492,263 @@ def test_manifest_checksums_and_zip_packaging_detects_tampering(tmp_path):
     assert loaded["run_id"] == "zoo-package"
     assert loaded["status"] == "complete"
     assert loaded["official_leaderboard_objective"] == "UNVERIFIED"
+    assert loaded["packaging_status"] == "PACKAGED"
+    assert loaded["packaging"]["zip_sha256"] == packaging["zip_sha256"]
+    listed = {entry["path"] for entry in loaded["artifacts"]}
+    assert {"a.txt", "nested/b.txt", "artifacts.zip", "packaging.json"} <= listed
 
     (run_dir / "a.txt").write_text("tampered\n", encoding="utf-8")
     with pytest.raises(ArtifactMismatchError):
         verify_run_manifest(run_dir)
+
+
+@pytest.mark.parametrize(
+    "damage, match",
+    [
+        (lambda run_dir: (run_dir / "a.txt").unlink(), "missing"),
+        (
+            lambda run_dir: (run_dir / "a.txt").write_text("tampered\n", encoding="utf-8"),
+            "hash mismatch",
+        ),
+        (
+            lambda run_dir: (run_dir / "unexpected.txt").write_text(
+                "extra\n", encoding="utf-8"
+            ),
+            "unexpected file is not listed in manifest.json",
+        ),
+        (
+            lambda run_dir: (run_dir / "orphan.tmp").write_text(
+                "stale temp\n", encoding="utf-8"
+            ),
+            "unexpected file is not listed in manifest.json",
+        ),
+        (
+            lambda run_dir: (
+                (run_dir / "__pycache__").mkdir(exist_ok=True),
+                (run_dir / "__pycache__" / "stale.pyc").write_bytes(b"cache"),
+            ),
+            "unexpected file is not listed in manifest.json",
+        ),
+        (
+            lambda run_dir: (run_dir / "nested" / "extra.txt").write_text(
+                "extra\n", encoding="utf-8"
+            ),
+            "unexpected file is not listed in manifest.json",
+        ),
+        (
+            lambda run_dir: (run_dir / "checksums.sha256").unlink(),
+            "checksums.sha256 is missing",
+        ),
+        (
+            lambda run_dir: (run_dir / "artifacts.zip").write_bytes(b"not a zip"),
+            "hash mismatch",
+        ),
+    ],
+)
+def test_verify_run_manifest_rejects_missing_changed_and_unexpected_artifacts(
+    tmp_path, damage, match
+):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, _, _ = _finalize_packaged_run_dir(tmp_path, experiment)
+    verify_run_manifest(run_dir)
+    damage(run_dir)
+    with pytest.raises(ArtifactMismatchError, match=match):
+        verify_run_manifest(run_dir)
+
+
+def test_verify_run_manifest_rejects_checksum_mismatch_with_manifest_list(tmp_path):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, _, _ = _finalize_packaged_run_dir(tmp_path, experiment)
+    checksum_path = run_dir / "checksums.sha256"
+    lines = checksum_path.read_text(encoding="utf-8").splitlines()
+    checksum_path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    with pytest.raises(ArtifactMismatchError, match="checksums.sha256 does not match"):
+        verify_run_manifest(run_dir)
+
+
+def _finalize_complete_packaged_run_dir(tmp_path: Path, experiment):
+    run_dir = tmp_path / "complete_package"
+    run_dir.mkdir()
+    files = {
+        "experiment_config.json": "{}\n",
+        "environment.json": "{}\n",
+        "model_results.csv": "candidate\n",
+        "per_label_metrics.csv": "label\n",
+        "ensemble_results.csv": "scope\n",
+        "fold_metrics.json": "[]\n",
+        "run_summary.json": "{}\n",
+        "ensemble_oof.parquet": "placeholder\n",
+        "report.md": "# report\n",
+        "state.json": "{}\n",
+        "outer/outer_00/decision.json": "{}\n",
+    }
+    for relative, content in files.items():
+        path = run_dir / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    base_extra = {
+        "headline_metrics": {"micro_f1": 0.5},
+        "packaging_status": "pending",
+    }
+    pending = build_manifest(
+        run_dir,
+        run_id="zoo-package",
+        experiment=experiment,
+        source_fingerprint="source",
+        dataset={"sha256": "dataset", "n_rows": 3},
+        status="complete",
+        extra=base_extra,
+    )
+    manifest_path = run_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(pending, indent=2), encoding="utf-8")
+    write_checksums(run_dir)
+    packaged = package_artifacts(run_dir)
+    packaging = {
+        "status": "PACKAGED",
+        "zip_name": packaged["zip_name"],
+        "zip_sha256": packaged["sha256"],
+        "n_files": packaged["n_files"],
+    }
+    (run_dir / "packaging.json").write_text(
+        json.dumps(packaging, indent=2), encoding="utf-8"
+    )
+    summary = {
+        "status": "complete",
+        "packaging_status": packaging["status"],
+        "packaging": packaging,
+    }
+    state = {
+        "status": "complete",
+        "packaging_status": packaging["status"],
+        "artifacts_zip_sha256": packaging["zip_sha256"],
+    }
+    (run_dir / "run_summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    (run_dir / "state.json").write_text(
+        json.dumps(state, indent=2), encoding="utf-8"
+    )
+    final = build_manifest(
+        run_dir,
+        run_id="zoo-package",
+        experiment=experiment,
+        source_fingerprint="source",
+        dataset={"sha256": "dataset", "n_rows": 3},
+        status="complete",
+        extra={
+            **base_extra,
+            "packaging_status": packaging["status"],
+            "packaging": packaging,
+        },
+    )
+    manifest_path.write_text(json.dumps(final, indent=2), encoding="utf-8")
+    write_checksums(run_dir)
+    return run_dir, final, packaging
+
+
+def test_verify_final_packaging_accepts_complete_package(tmp_path):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, packaging = _finalize_complete_packaged_run_dir(tmp_path, experiment)
+
+    manifest = verify_run_manifest(run_dir)
+    verify_final_packaging(run_dir, manifest)
+
+    assert manifest["packaging_status"] == "PACKAGED"
+    assert manifest["packaging"] == packaging
+
+
+@pytest.mark.parametrize(
+    "damage, match",
+    [
+        (
+            lambda run_dir: (run_dir / "report.md").unlink(),
+            "artifact is missing: report.md",
+        ),
+        (
+            lambda run_dir: (run_dir / "model_results.csv").write_text(
+                "tampered\n", encoding="utf-8"
+            ),
+            "artifact hash mismatch for model_results.csv",
+        ),
+    ],
+)
+def test_verify_final_packaging_rejects_missing_or_modified_artifacts(
+    tmp_path, damage, match
+):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, _ = _finalize_complete_packaged_run_dir(tmp_path, experiment)
+    verify_final_packaging(run_dir, verify_run_manifest(run_dir))
+
+    damage(run_dir)
+    with pytest.raises(ArtifactMismatchError, match=match):
+        verify_final_packaging(run_dir, verify_run_manifest(run_dir))
+
+
+def test_verify_final_packaging_rejects_zip_digest_mismatch(tmp_path):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, packaging = _finalize_complete_packaged_run_dir(tmp_path, experiment)
+
+    # Replace the archive and refresh the manifest/checksum record so only the
+    # external ZIP digest relation in the final packaging chain is broken.
+    (run_dir / "artifacts.zip").write_bytes(b"replacement archive bytes")
+    rebuilt = build_manifest(
+        run_dir,
+        run_id="zoo-package",
+        experiment=experiment,
+        source_fingerprint="source",
+        dataset={"sha256": "dataset", "n_rows": 3},
+        status="complete",
+        extra={
+            "headline_metrics": {"micro_f1": 0.5},
+            "packaging_status": packaging["status"],
+            "packaging": packaging,
+        },
+    )
+    manifest_path = run_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(rebuilt, indent=2), encoding="utf-8")
+    write_checksums(run_dir)
+
+    manifest = verify_run_manifest(run_dir)
+    with pytest.raises(ArtifactMismatchError, match="artifacts.zip SHA-256 mismatch"):
+        verify_final_packaging(run_dir, manifest)
+
+
+@pytest.mark.parametrize(
+    "mutate, match",
+    [
+        (
+            lambda run_dir, packaging: (
+                (run_dir / "packaging.json").write_text(
+                    json.dumps({**packaging, "status": "pending"}), encoding="utf-8"
+                )
+            ),
+            "artifact hash mismatch for packaging.json",
+        ),
+        (
+            lambda run_dir, packaging: (
+                (run_dir / "run_summary.json").unlink()
+            ),
+            "artifact is missing: run_summary.json",
+        ),
+        (
+            lambda run_dir, packaging: (
+                (run_dir / "__pycache__").mkdir(exist_ok=True),
+                (run_dir / "__pycache__" / "extra.pyc").write_bytes(b"cache"),
+            ),
+            "unexpected file is not listed in manifest.json",
+        ),
+    ],
+)
+def test_verify_final_packaging_rejects_broken_package_records(
+    tmp_path, mutate, match
+):
+    experiment = default_experiment(CPU_RUNTIME)
+    run_dir, _, packaging = _finalize_complete_packaged_run_dir(tmp_path, experiment)
+
+    mutate(run_dir, packaging)
+    with pytest.raises(ArtifactMismatchError, match=match):
+        verify_final_packaging(run_dir, verify_run_manifest(run_dir))
 
 
 # ---------------------------------------------------------------------------
@@ -676,3 +978,384 @@ def test_cli_list_config_and_invalid_profile_exit_codes():
     combined = (bad_profile.stdout + bad_profile.stderr).lower()
     assert "configuration error" in combined
     assert "no_such_profile" in combined
+
+
+# ---------------------------------------------------------------------------
+# Revision pinning, package preflight, runtime metadata and data fingerprint
+# ---------------------------------------------------------------------------
+
+
+def test_default_model_revisions_are_pinned_immutable_and_persisted():
+    assert set(CANONICAL_MODEL_REVISIONS) == set(CANONICAL_CANDIDATE_IDS)
+    for candidate_id, revisions in CANONICAL_MODEL_REVISIONS.items():
+        assert set(revisions) == {"model", "tokenizer"}
+        assert is_immutable_revision(revisions["model"]), candidate_id
+        assert is_immutable_revision(revisions["tokenizer"]), candidate_id
+
+    experiment = load_experiment_config(
+        ROOT / "configs" / "experiment" / "model_zoo_ensemble.yaml",
+        runtime=T4_RUNTIME,
+        allow_network_revisions=False,
+    )
+    assert experiment.config_payload["revision_policy"] == REVISION_POLICY
+    assert REVISION_POLICY == "immutable_hf_commit"
+    payload_by_id = {
+        entry["id"]: entry for entry in experiment.config_payload["candidates"]
+    }
+    for candidate_id, revisions in CANONICAL_MODEL_REVISIONS.items():
+        training = experiment.training_config(candidate_id)
+        assert training["revision"] == revisions["model"]
+        assert training["tokenizer_revision"] == revisions["tokenizer"]
+        assert payload_by_id[candidate_id]["revision"] == revisions["model"]
+        assert (
+            payload_by_id[candidate_id]["training_config"]["revision"]
+            == revisions["model"]
+        )
+        candidate_cfg = experiment.candidate_config(candidate_id)
+        assert candidate_cfg["model"]["revision"] == revisions["model"]
+        assert (
+            candidate_cfg["model"]["tokenizer_revision"] == revisions["tokenizer"]
+        )
+        assert candidate_cfg["model"]["name"] == CANONICAL_MODEL_IDS[candidate_id]
+
+    environment = collect_environment(
+        run_id="zoo-revision-test",
+        experiment=experiment,
+        trainer_kind="FakeTrainer",
+        source_fingerprint="source-hash",
+    )
+    for model in environment["models"]:
+        revisions = CANONICAL_MODEL_REVISIONS[model["candidate"]]
+        assert model["revision"] == revisions["model"]
+        assert model["tokenizer_revision"] == revisions["tokenizer"]
+        assert is_immutable_revision(model["revision"])
+
+
+def test_resolve_model_revision_accepts_pinned_and_fails_clearly(monkeypatch):
+    sha = "a" * 40
+    assert is_immutable_revision(sha)
+    for invalid in ("", "main", "A" * 40, "a" * 39, "g" * 40, sha + "\n"):
+        assert not is_immutable_revision(invalid)
+    assert (
+        resolve_model_revision("org/model", sha, candidate_id="c", allow_network=False)
+        == sha
+    )
+    for unresolved in (None, "", "main", "v1.0"):
+        with pytest.raises(ModelRevisionError) as excinfo:
+            resolve_model_revision(
+                "org/model", unresolved, candidate_id="c", allow_network=False
+            )
+        message = str(excinfo.value)
+        assert "candidate 'c'" in message
+        assert "org/model" in message
+        assert "huggingface.co" in message
+        assert "preflight requires network access" in message
+    with pytest.raises(ModelRevisionError, match="surrounding whitespace"):
+        resolve_model_revision(
+            "org/model", f" {sha}", candidate_id="c", allow_network=True
+        )
+
+    calls: list[tuple[str, str | None, str | None]] = []
+
+    class FakeApi:
+        response: object = SimpleNamespace(sha="b" * 40)
+        error: Exception | None = None
+
+        def model_info(self, *, repo_id, revision, token):
+            calls.append((repo_id, revision, token))
+            if self.error is not None:
+                raise self.error
+            return self.response
+
+    import huggingface_hub
+
+    monkeypatch.setattr(huggingface_hub, "HfApi", FakeApi)
+    resolved = resolve_model_revision(
+        "org/model", "main", candidate_id="c", allow_network=True
+    )
+    assert resolved == "b" * 40
+    assert calls == [("org/model", "main", None)]
+
+    FakeApi.response = SimpleNamespace(sha="not-a-commit")
+    with pytest.raises(ModelRevisionError, match="no immutable commit hash"):
+        resolve_model_revision("org/model", "main", candidate_id="c")
+
+    FakeApi.response = SimpleNamespace(sha="b" * 40)
+    FakeApi.error = RuntimeError("network down")
+    with pytest.raises(ModelRevisionError) as excinfo:
+        resolve_model_revision("org/model", "main", candidate_id="c")
+    message = str(excinfo.value)
+    assert "candidate 'c'" in message
+    assert "preflight requires network access" in message
+    assert "network down" in message
+
+
+def test_source_fingerprint_covers_data_validation_and_runtime_files(tmp_path):
+    required = {
+        "configs/base.yaml",
+        "configs/experiment/model_zoo_ensemble.yaml",
+        "scripts/01_audit_data.py",
+        "scripts/02_build_dataset.py",
+        "scripts/09_zoo_ensemble.py",
+        "src/st1/data/articles.py",
+        "src/st1/data/build.py",
+        "src/st1/data/identity.py",
+        "src/st1/data/readers.py",
+        "src/st1/data/splits.py",
+        "src/st1/data/validate.py",
+        "src/st1/eval/calibration.py",
+        "src/st1/eval/metrics.py",
+        "src/st1/eval/reporting.py",
+        "src/st1/ensemble/selection.py",
+        "src/st1/ensemble/voting.py",
+        "src/st1/models/context.py",
+        "src/st1/models/encoder.py",
+        "src/st1/train/nested.py",
+        "src/st1/zoo/artifacts.py",
+        "src/st1/zoo/config.py",
+        "src/st1/zoo/data_audit.py",
+        "src/st1/zoo/paths.py",
+        "src/st1/zoo/protocol.py",
+        "src/st1/zoo/records.py",
+        "src/st1/zoo/report.py",
+        "src/st1/zoo/stages.py",
+        "src/st1/zoo/trainer.py",
+        "src/st1/utils/config.py",
+        "src/st1/kaggle_io.py",
+    }
+    assert required <= set(ZOO_SOURCE_FILES)
+    assert len(ZOO_SOURCE_FILES) == len(set(ZOO_SOURCE_FILES))
+    for relative in ZOO_SOURCE_FILES:
+        assert (ROOT / relative).is_file(), relative
+
+    tree = tmp_path / "tree"
+    for relative in ZOO_SOURCE_FILES:
+        path = tree / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"content for {relative}\n", encoding="utf-8")
+    baseline = zoo_source_fingerprint(tree)
+    target = tree / "src" / "st1" / "data" / "validate.py"
+    target.write_text(target.read_text(encoding="utf-8") + "# changed\n", encoding="utf-8")
+    assert zoo_source_fingerprint(tree) != baseline
+
+
+@pytest.mark.parametrize(
+    "missing_import, expected_package",
+    [("sentencepiece", "sentencepiece"), ("google.protobuf", "protobuf")],
+)
+def test_missing_package_preflight_names_candidate_and_package(
+    monkeypatch, missing_import, expected_package
+):
+    experiment = default_experiment(T4_RUNTIME)
+    training = experiment.training_config("e7_deberta_v3_base")
+    assert {"sentencepiece", "protobuf"} <= set(
+        required_packages_for_model("microsoft/deberta-v3-base")
+    )
+    assert {"sentencepiece", "protobuf"} <= set(
+        required_packages_for_model("FacebookAI/xlm-roberta-base")
+    )
+    assert required_packages_for_model("roberta-base") == ()
+
+    real_find_spec = config_module.importlib.util.find_spec
+
+    def fake_find_spec(name, *args, **kwargs):
+        if name == missing_import:
+            return None
+        return real_find_spec(name, *args, **kwargs)
+
+    monkeypatch.setattr(config_module.importlib.util, "find_spec", fake_find_spec)
+    assert missing_packages_for_training(training) == [expected_package]
+    with pytest.raises(ValueError) as excinfo:
+        preflight_candidate_packages("e7_deberta_v3_base", training)
+    message = str(excinfo.value)
+    assert "e7_deberta_v3_base" in message
+    assert "microsoft/deberta-v3-base" in message
+    assert expected_package in message
+    assert "never silently skipped" in message
+
+
+def test_default_config_preflight_fails_for_missing_sentencepiece(monkeypatch):
+    real_find_spec = config_module.importlib.util.find_spec
+
+    def fake_find_spec(name, *args, **kwargs):
+        if name == "sentencepiece":
+            return None
+        return real_find_spec(name, *args, **kwargs)
+
+    monkeypatch.setattr(config_module.importlib.util, "find_spec", fake_find_spec)
+    with pytest.raises(ValueError) as excinfo:
+        load_experiment_config(
+            ROOT / "configs" / "experiment" / "model_zoo_ensemble.yaml",
+            runtime=T4_RUNTIME,
+            candidate_subset=["e2_xlmr_para"],
+            allow_network_revisions=False,
+        )
+    message = str(excinfo.value)
+    assert "e2_xlmr_para" in message
+    assert "sentencepiece" in message
+    assert "never silently skipped" in message
+
+
+def test_training_extras_declare_sentencepiece_and_protobuf():
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    requirements = (ROOT / "requirements-train.txt").read_text(encoding="utf-8")
+    for text in (pyproject, requirements):
+        assert "sentencepiece>=0.1.99" in text
+        assert "protobuf>=4.25" in text
+    train_section = pyproject.split("train = [", 1)[1].split("]", 1)[0]
+    assert "sentencepiece>=0.1.99" in train_section
+    assert "protobuf>=4.25" in train_section
+
+
+def test_runtime_metadata_is_recorded_but_excluded_from_deterministic_fingerprint():
+    first = load_experiment_config(
+        ROOT / "configs" / "experiment" / "model_zoo_ensemble.yaml",
+        runtime=T4_RUNTIME,
+        allow_network_revisions=False,
+    )
+    altered_runtime = {
+        **T4_RUNTIME,
+        "python_version": "9.9.9-test",
+        "torch_version": "9.9.9-test",
+        "cuda_version": "9.9-test",
+        "transformers_version": "9.9.9-test",
+    }
+    second = load_experiment_config(
+        ROOT / "configs" / "experiment" / "model_zoo_ensemble.yaml",
+        runtime=altered_runtime,
+        allow_network_revisions=False,
+    )
+    assert second.config_fingerprint == first.config_fingerprint
+    assert second.resource_profile.name == first.resource_profile.name == "t4_16gb"
+    assert second.runtime_metadata != first.runtime_metadata
+    assert second.runtime_metadata["torch_version"] == "9.9.9-test"
+    assert "9.9.9-test" not in json.dumps(second.config_payload, sort_keys=True)
+
+    environment = collect_environment(
+        run_id="zoo-runtime-test",
+        experiment=second,
+        trainer_kind="FakeTrainer",
+        source_fingerprint="source-hash",
+    )
+    runtime = environment["runtime"]
+    for field in RUNTIME_COMPATIBILITY_FIELDS:
+        assert field in runtime, field
+    for field in (
+        "python_version",
+        "torch_version",
+        "cuda_version",
+        "transformers_version",
+        "gpu_names",
+        "gpu_memory_gb_per_device",
+    ):
+        assert field in runtime, field
+
+
+def test_runtime_compatibility_check_names_failed_condition_and_preserves_policy():
+    recorded = {
+        "python_version": "3.11.9",
+        "torch_version": "2.5.1+cu121",
+        "cuda_version": "12.1",
+        "cuda": True,
+        "gpu_names": ["Tesla T4"],
+        "gpu_memory_gb_per_device": [15.0],
+        "transformers_version": "4.46.0",
+    }
+    check_runtime_compatibility(recorded, dict(recorded))
+    check_runtime_compatibility(
+        recorded, {**recorded, "gpu_memory_gb_per_device": [15.0004]}
+    )
+
+    changed_cases = [
+        ("python_version", "3.12.0"),
+        ("torch_version", "2.6.0"),
+        ("cuda_version", "12.4"),
+        ("cuda", False),
+        ("gpu_names", ["Tesla P100-PCIE-16GB"]),
+        ("gpu_memory_gb_per_device", [16.0]),
+        ("transformers_version", "5.0.0"),
+    ]
+    for field, value in changed_cases:
+        with pytest.raises(RuntimeCompatibilityError) as excinfo:
+            check_runtime_compatibility(recorded, {**recorded, field: value})
+        message = str(excinfo.value)
+        assert f"{field} changed" in message
+        assert "preserved" in message
+        assert "start a new run directory" in message
+
+    missing = dict(recorded)
+    missing.pop("torch_version")
+    with pytest.raises(RuntimeCompatibilityError, match="missing field 'torch_version'"):
+        check_runtime_compatibility(missing, recorded)
+    with pytest.raises(RuntimeCompatibilityError, match="missing or malformed"):
+        check_runtime_compatibility(None, recorded)
+    with pytest.raises(RuntimeCompatibilityError, match="missing or malformed"):
+        check_runtime_compatibility(recorded, "not-a-dict")
+
+
+def _labeled_frame():
+    return pd.DataFrame(
+        [
+            {
+                "row_id": "doc_00:p0",
+                "doc_id": "doc_00",
+                "para_idx": 0,
+                "start": 0,
+                "end": 20,
+                "text": "First paragraph text about health.",
+                "title": "Title zero",
+                "labels": ["Health"],
+                "n_labels": 1,
+                "source": "train",
+                "split": "train",
+                "is_labeled": True,
+                "offset_ok": True,
+                "text_sha1": "abc123",
+            },
+            {
+                "row_id": "doc_01:p0",
+                "doc_id": "doc_01",
+                "para_idx": 0,
+                "start": 0,
+                "end": 20,
+                "text": "Second paragraph text about economy.",
+                "title": "Title one",
+                "labels": ["Economy"],
+                "n_labels": 1,
+                "source": "train",
+                "split": "train",
+                "is_labeled": True,
+                "offset_ok": True,
+                "text_sha1": "def456",
+            },
+        ]
+    )
+
+
+def test_dataset_fingerprint_covers_title_text_labels_ids_and_is_deterministic():
+    baseline_frame = _labeled_frame()
+    baseline = dataset_fingerprint(baseline_frame)
+    assert len(baseline) == 64
+    assert dataset_fingerprint(_labeled_frame()) == baseline
+
+    for column, value in (
+        ("title", "Changed title"),
+        ("text", "Changed paragraph text entirely."),
+        ("labels", ["Economy", "Health"]),
+        ("n_labels", 2),
+        ("doc_id", "doc_99"),
+        ("row_id", "doc_99:p0"),
+        ("para_idx", 3),
+        ("start", 5),
+        ("end", 25),
+        ("split", "dev"),
+        ("source", "other"),
+    ):
+        changed = _labeled_frame()
+        changed = changed.astype({column: object})
+        changed.at[0, column] = value
+        assert dataset_fingerprint(changed) != baseline, column
+
+    # Row order is part of the id-level dataset fingerprint.
+    reordered = baseline_frame.iloc[::-1].reset_index(drop=True)
+    assert dataset_fingerprint(reordered) != baseline

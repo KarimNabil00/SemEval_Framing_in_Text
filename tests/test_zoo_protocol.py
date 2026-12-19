@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import st1.zoo.protocol as protocol_module
 from st1.constants import LABELS
 from st1.data.build import label_matrix
 from st1.ensemble.alignment import validate_prediction_frame_for_ensemble
@@ -28,7 +29,11 @@ from st1.train.artifacts import (
     verify_artifact_hashes,
 )
 from st1.train.nested import InnerTrainingOutput, ModelHandle
-from st1.zoo.artifacts import create_unique_run_dir, verify_run_manifest
+from st1.zoo.artifacts import (
+    RuntimeCompatibilityError,
+    create_unique_run_dir,
+    verify_run_manifest,
+)
 from st1.zoo.config import load_experiment_config
 from st1.zoo.protocol import ZooProtocolError, run_zoo_ensemble
 
@@ -193,7 +198,11 @@ artifacts:
 
 def _experiment(tmp_path: Path, *, split_stratify: bool = True, name: str = "zoo_synth"):
     path = _write_experiment_config(tmp_path, name=name, split_stratify=split_stratify)
-    return load_experiment_config(path, runtime={"cuda": False})
+    # Synthetic models are not canonical HF repositories and have no pinned
+    # commit hashes; opt out of model/revision/package preflight for fixtures.
+    return load_experiment_config(
+        path, runtime={"cuda": False}, validate_models=False
+    )
 
 
 def _noise(row_id: str, candidate: str, label_index: int) -> float:
@@ -314,15 +323,21 @@ class FailingInnerTrainer(FakeTrainer):
 
 
 class FailingSelectedOuterTrainer(FakeTrainer):
-    """Fails on the first selected model's outer fit inside fold 0."""
+    """Fails on the first selected model's outer fit inside the target outer fold."""
+
+    def __init__(self, failing_fold_name: str = "outer_00") -> None:
+        super().__init__()
+        self.failing_fold_name = failing_fold_name
 
     def fit_fixed(self, candidate, train_df, epochs, output_dir):
         fold_dir = self._fold_dir(output_dir)
-        if fold_dir.name == "outer_00":
+        if fold_dir.name == self.failing_fold_name:
             decision = load_json(fold_dir / "decision.json")
             if candidate.name == decision["models"][0]:
                 self.fit_fixed_calls += 1
-                raise RuntimeError("simulated outer fit failure for selected model")
+                raise RuntimeError(
+                    f"simulated outer fit failure for selected model in {self.failing_fold_name}"
+                )
         return super().fit_fixed(candidate, train_df, epochs, output_dir)
 
     @staticmethod
@@ -529,6 +544,61 @@ def test_synthetic_end_to_end_produces_all_required_artifacts(tmp_path):
         assert "outer/outer_00/decision.json" in names
     digest = hashlib.sha256((run_dir / "artifacts.zip").read_bytes()).hexdigest()
     assert packaging["zip_sha256"] == digest
+    assert packaging["status"] == "PACKAGED"
+    assert summary["packaging_status"] == "PACKAGED"
+    assert summary["packaging"]["zip_sha256"] == digest
+    assert state["packaging_status"] == "PACKAGED"
+    assert state["artifacts_zip_sha256"] == digest
+    assert manifest["packaging_status"] == "PACKAGED"
+    assert manifest["packaging"]["zip_sha256"] == digest
+    manifest_paths = {entry["path"] for entry in manifest["artifacts"]}
+    assert {"artifacts.zip", "packaging.json", "run_summary.json", "state.json"} <= manifest_paths
+    checksum_paths = {line.split(None, 1)[1] for line in (run_dir / "checksums.sha256").read_text(encoding="utf-8").splitlines() if line.strip()}
+    assert {"manifest.json", "artifacts.zip", "packaging.json", "run_summary.json", "state.json"} <= checksum_paths
+
+    # The archive contains a coherent pre-packaging snapshot whose manifest
+    # and checksums agree with the archived bytes (the archive hash itself is
+    # deliberately external).
+    with zipfile.ZipFile(run_dir / "artifacts.zip") as archive:
+        archived_manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
+        archived_checksums = {}
+        for line in archive.read("checksums.sha256").decode("utf-8").splitlines():
+            if line.strip():
+                checksum, relative = line.split(None, 1)
+                archived_checksums[relative] = checksum
+        assert archived_manifest["packaging_status"] == "pending"
+        assert "artifacts.zip" not in archived_manifest["artifacts"][0]["path"]
+        archived_listed = {entry["path"] for entry in archived_manifest["artifacts"]}
+        assert set(archived_checksums) == archived_listed | {"manifest.json"}
+        for relative, checksum in archived_checksums.items():
+            assert hashlib.sha256(archive.read(relative)).hexdigest() == checksum
+
+    unexpected = run_dir / "unlisted_extra.txt"
+    unexpected.write_text("not in manifest\n", encoding="utf-8")
+    with pytest.raises(ArtifactMismatchError, match="unexpected file is not listed"):
+        verify_run_manifest(run_dir)
+    unexpected.unlink()
+    verify_run_manifest(run_dir)
+
+
+def test_protocol_cannot_succeed_when_final_packaging_verification_fails(
+    tmp_path, monkeypatch
+):
+    def fail_final_packaging(run_dir, manifest):
+        raise ArtifactMismatchError("injected final packaging defect")
+
+    monkeypatch.setattr(protocol_module, "verify_final_packaging", fail_final_packaging)
+    with pytest.raises(
+        ArtifactMismatchError,
+        match="final packaging verification failed.*injected final packaging defect",
+    ):
+        _run(tmp_path, name="final_verify_failure")
+
+    run_dir = tmp_path / "final_verify_failure"
+    assert (run_dir / "manifest.json").is_file()
+    assert (run_dir / "checksums.sha256").is_file()
+    assert (run_dir / "packaging.json").is_file()
+    assert (run_dir / "artifacts.zip").is_file()
 
 
 def test_resume_reuses_validated_folds_and_rejects_config_changes(tmp_path):
@@ -609,7 +679,7 @@ def test_resume_reuses_validated_folds_and_rejects_config_changes(tmp_path):
     text = changed_path.read_text(encoding="utf-8").replace("max_combinations: 32", "max_combinations: 64")
     changed_path.write_text(text, encoding="utf-8")
     changed_experiment = load_experiment_config(
-        changed_path, runtime={"cuda": False}
+        changed_path, runtime={"cuda": False}, validate_models=False
     )
     assert changed_experiment.config_fingerprint != experiment.config_fingerprint
     with pytest.raises(ArtifactMismatchError):
@@ -758,3 +828,133 @@ def test_create_unique_run_dir_never_overwrites(tmp_path):
         create_unique_run_dir(tmp_path / "runs", run_id="zoo-explicit")
     with pytest.raises(ValueError):
         create_unique_run_dir(tmp_path / "runs", run_id="../escape")
+
+
+def test_runtime_change_blocks_resume_and_preserves_artifacts(tmp_path, monkeypatch):
+    result, _, experiment = _run(tmp_path, name="runtime_resume")
+    run_dir = result.run_dir
+    verify_run_manifest(run_dir)
+    original_environment = (run_dir / "environment.json").read_bytes()
+    snapshot = {
+        path.relative_to(run_dir).as_posix(): path.read_bytes()
+        for path in sorted(run_dir.rglob("*"))
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+    recorded_runtime = load_json(run_dir / "environment.json")["runtime"]
+
+    from st1.zoo.artifacts import RUNTIME_COMPATIBILITY_FIELDS
+
+    changed_values = {
+        "python_version": "0.0.0-changed",
+        "torch_version": "0.0.0-changed",
+        "cuda_version": "0.0-changed",
+        "cuda": not bool(recorded_runtime.get("cuda")),
+        "gpu_names": ["Changed GPU"],
+        "gpu_memory_gb_per_device": [999.0],
+        "transformers_version": "0.0.0-changed",
+    }
+    assert set(changed_values) == set(RUNTIME_COMPATIBILITY_FIELDS)
+
+    for field, changed in changed_values.items():
+        changed_runtime = {**recorded_runtime, field: changed}
+        monkeypatch.setattr(
+            protocol_module, "detect_runtime", lambda value=changed_runtime: dict(value)
+        )
+        trainer = FakeTrainer()
+        with pytest.raises(RuntimeCompatibilityError) as excinfo:
+            run_zoo_ensemble(
+                synthetic_frame(),
+                experiment,
+                run_dir=run_dir,
+                trainer=trainer,
+                resume=True,
+                data_path="synthetic-test",
+            )
+        message = str(excinfo.value)
+        assert f"{field} changed" in message, field
+        assert "preserved" in message
+        assert trainer.train_inner_calls == 0
+        assert trainer.fit_fixed_calls == 0
+        assert (run_dir / "environment.json").read_bytes() == original_environment
+        current_snapshot = {
+            path.relative_to(run_dir).as_posix(): path.read_bytes()
+            for path in sorted(run_dir.rglob("*"))
+            if path.is_file() and "__pycache__" not in path.parts
+        }
+        assert current_snapshot == snapshot, field
+
+    # A runtime change must never silently start a fresh run at the same path.
+    changed_runtime = {**recorded_runtime, "torch_version": "0.0.0-changed"}
+    monkeypatch.setattr(
+        protocol_module, "detect_runtime", lambda: dict(changed_runtime)
+    )
+    with pytest.raises(ArtifactMismatchError):
+        run_zoo_ensemble(
+            synthetic_frame(),
+            experiment,
+            run_dir=run_dir,
+            trainer=FakeTrainer(),
+            resume=False,
+            data_path="synthetic-test",
+        )
+
+    # Restoring the original runtime allows a validated resume without retraining.
+    monkeypatch.setattr(protocol_module, "detect_runtime", lambda: dict(recorded_runtime))
+    resume_trainer = FakeTrainer()
+    resumed = run_zoo_ensemble(
+        synthetic_frame(),
+        experiment,
+        run_dir=run_dir,
+        trainer=resume_trainer,
+        resume=True,
+        data_path="synthetic-test",
+    )
+    assert resume_trainer.train_inner_calls == 0
+    assert resume_trainer.fit_fixed_calls == 0
+    assert resumed.summary["status"] == "complete"
+    verify_run_manifest(run_dir)
+
+
+def test_interrupted_run_resumes_completed_folds_and_regenerates_incomplete_fold(tmp_path):
+    failing_trainer = FailingSelectedOuterTrainer(failing_fold_name="outer_01")
+    with pytest.raises(ZooProtocolError, match="outer fold 1"):
+        _run(tmp_path, name="interrupted", trainer=failing_trainer)
+    run_dir = tmp_path / "interrupted"
+
+    state = load_json(run_dir / "state.json")
+    assert state["status"] == "failed"
+    assert state["completed_outer"] == ["outer_00"]
+    assert state["last_error"]["type"] == "ZooProtocolError"
+    assert "outer_01" in state["last_error"]["message"]
+    decision_zero = load_json(run_dir / "outer" / "outer_00" / "decision.json")[
+        "decision_hash"
+    ]
+    # The interrupted fold froze a decision but saved no resumable checkpoint:
+    # references-only mode means an interrupted fit restarts from scratch.
+    assert (run_dir / "outer" / "outer_01" / "decision.json").is_file()
+    assert failing_trainer.train_inner_calls == 3 * 2 * 2
+    assert failing_trainer.fit_fixed_calls == 3 + 1
+
+    resume_trainer = FakeTrainer()
+    resumed = run_zoo_ensemble(
+        synthetic_frame(),
+        _experiment(tmp_path),
+        run_dir=run_dir,
+        trainer=resume_trainer,
+        resume=True,
+        data_path="synthetic-test",
+    )
+    assert resumed.summary["status"] == "complete"
+    # Fold 0 was validated and reused; only folds 1 and 2 were retrained.
+    assert resume_trainer.train_inner_calls == 2 * 3 * 2
+    assert resume_trainer.fit_fixed_calls == 2 * 3
+    state_after = load_json(run_dir / "state.json")
+    assert state_after["status"] == "complete"
+    assert state_after["completed_outer"] == ["outer_00", "outer_01", "outer_02"]
+    assert state_after["last_error"] is None
+    assert (
+        load_json(run_dir / "outer" / "outer_00" / "decision.json")["decision_hash"]
+        == decision_zero
+    )
+    assert not (run_dir / "outer" / "outer_01" / "candidates" / "fake_a" / "failure.json").exists()
+    verify_run_manifest(run_dir)

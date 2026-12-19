@@ -3,8 +3,8 @@ model:
   type: encoder
   name: microsoft/deberta-v3-base
   tokenizer_name: null
-  revision: null
-  tokenizer_revision: null
+  revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+  tokenizer_revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3
 context:
   mode: title_neighbours
   window: 1

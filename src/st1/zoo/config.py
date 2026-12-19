@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+import importlib.util
+import os
+import platform
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -40,6 +44,54 @@ CANONICAL_MODEL_IDS: dict[str, str] = {
     "e9_electra_base": "google/electra-base-discriminator",
 }
 
+# Immutable Hugging Face commit hashes resolved for the six canonical models.
+# These are real public repository commits, not invented identifiers.  Pinning
+# them keeps ``--list-config`` offline-safe and makes resumed runs reuse exactly
+# the weights and tokenizer files that the original run used.
+CANONICAL_MODEL_REVISIONS: dict[str, dict[str, str]] = {
+    "e2_xlmr_para": {
+        "model": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "tokenizer": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    },
+    "e3_xlmr_title": {
+        "model": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "tokenizer": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    },
+    "e6_roberta_ctx": {
+        "model": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "tokenizer": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    },
+    "e7_deberta_v3_base": {
+        "model": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "tokenizer": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    },
+    "e8_roberta_large": {
+        "model": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "tokenizer": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+    },
+    "e9_electra_base": {
+        "model": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+        "tokenizer": "1ae76a97c7e84a4e640876a07453fccd636f0667",
+    },
+}
+
+IMMUTABLE_REVISION_RE = re.compile(r"^[0-9a-f]{40}\Z")
+REVISION_POLICY = "immutable_hf_commit"
+
+# SentencePiece-based tokenizers (XLM-R and DeBERTa-v3) need both packages to
+# load; RoBERTa/ELECTRA byte-level BPE tokenizers do not.  Preflight names the
+# exact candidate and package instead of silently skipping it later.
+_MODEL_PACKAGE_REQUIREMENTS: dict[str, tuple[str, ...]] = {
+    "xlm-roberta": ("sentencepiece", "protobuf"),
+    "deberta": ("sentencepiece", "protobuf"),
+}
+
+# Distribution names do not always match the importable module name.  Protobuf
+# is imported as ``google.protobuf``; sentencepiece as ``sentencepiece``.
+_PACKAGE_IMPORT_NAMES: dict[str, tuple[str, ...]] = {
+    "protobuf": ("google.protobuf",),
+}
+
 DEFAULT_EXPERIMENT_CONFIG = "configs/experiment/model_zoo_ensemble.yaml"
 
 # Files whose contents can change experiment results. Kept independent of Git so
@@ -53,32 +105,51 @@ ZOO_SOURCE_FILES: tuple[str, ...] = (
     "configs/exp/e8_roberta_large.yaml",
     "configs/exp/e9_electra_base.yaml",
     "configs/experiment/model_zoo_ensemble.yaml",
+    "scripts/01_audit_data.py",
+    "scripts/02_build_dataset.py",
     "scripts/09_zoo_ensemble.py",
     "scripts/_bootstrap.py",
+    "src/st1/__init__.py",
     "src/st1/constants.py",
+    "src/st1/data/__init__.py",
+    "src/st1/data/articles.py",
     "src/st1/data/build.py",
     "src/st1/data/identity.py",
+    "src/st1/data/readers.py",
     "src/st1/data/splits.py",
+    "src/st1/data/validate.py",
+    "src/st1/ensemble/__init__.py",
     "src/st1/ensemble/alignment.py",
     "src/st1/ensemble/diagnostics.py",
     "src/st1/ensemble/selection.py",
     "src/st1/ensemble/voting.py",
+    "src/st1/eval/__init__.py",
     "src/st1/eval/calibration.py",
     "src/st1/eval/metrics.py",
     "src/st1/eval/reporting.py",
+    "src/st1/infer/__init__.py",
     "src/st1/infer/predict.py",
+    "src/st1/kaggle_io.py",
+    "src/st1/models/__init__.py",
     "src/st1/models/context.py",
     "src/st1/models/encoder.py",
+    "src/st1/models/linear.py",
     "src/st1/redact.py",
+    "src/st1/train/__init__.py",
     "src/st1/train/artifacts.py",
     "src/st1/train/loop.py",
     "src/st1/train/nested.py",
+    "src/st1/train/thresholds.py",
+    "src/st1/utils/__init__.py",
     "src/st1/utils/config.py",
     "src/st1/utils/logging.py",
+    "src/st1/utils/seed.py",
     "src/st1/zoo/__init__.py",
     "src/st1/zoo/aggregate.py",
     "src/st1/zoo/artifacts.py",
     "src/st1/zoo/config.py",
+    "src/st1/zoo/data_audit.py",
+    "src/st1/zoo/paths.py",
     "src/st1/zoo/protocol.py",
     "src/st1/zoo/records.py",
     "src/st1/zoo/report.py",
@@ -98,6 +169,128 @@ def zoo_source_fingerprint(root: str | Path | None = None) -> str:
     """Content fingerprint of the experiment implementation and configs."""
     base = Path(root).resolve() if root is not None else project_root()
     return sha256_files([base / relative for relative in ZOO_SOURCE_FILES], root=base)
+
+
+class ModelRevisionError(ValueError):
+    """Raised when a model/tokenizer revision cannot be pinned immutably."""
+
+
+def is_immutable_revision(value: Any) -> bool:
+    """Return True only for a full 40-character lowercase Git commit SHA."""
+    return isinstance(value, str) and bool(IMMUTABLE_REVISION_RE.match(value))
+
+
+def _lookup_commit_hash(repo_id: str, requested: str | None, *, candidate_id: str) -> str:
+    try:
+        from huggingface_hub import HfApi
+    except Exception as exc:  # noqa: BLE001 - dependency/network preflight
+        raise ModelRevisionError(
+            f"candidate {candidate_id!r}: cannot resolve revision for {repo_id!r} "
+            f"(requested={requested!r}) because huggingface_hub is unavailable; "
+            "preflight requires network access to huggingface.co or immutable "
+            "40-character commit hashes in the configuration"
+        ) from exc
+    try:
+        info = HfApi().model_info(
+            repo_id=repo_id,
+            revision=requested if requested else None,
+            token=os.environ.get("HF_TOKEN") or None,
+        )
+    except Exception as exc:  # noqa: BLE001 - network/preflight failure
+        raise ModelRevisionError(
+            f"candidate {candidate_id!r}: could not resolve {repo_id!r} revision "
+            f"{requested!r} to an immutable Hugging Face commit hash; preflight "
+            "requires network access to huggingface.co or pinned 40-character "
+            f"commit hashes. Underlying error: {type(exc).__name__}: {exc}"
+        ) from exc
+    sha = getattr(info, "sha", None)
+    if not is_immutable_revision(sha):
+        raise ModelRevisionError(
+            f"candidate {candidate_id!r}: Hugging Face returned no immutable commit "
+            f"hash for {repo_id!r} revision {requested!r} (got {sha!r}); refusing to "
+            "train with a mutable or unresolved revision"
+        )
+    return str(sha)
+
+
+def resolve_model_revision(
+    repo_id: str,
+    requested: str | None,
+    *,
+    candidate_id: str,
+    allow_network: bool = True,
+) -> str:
+    """Resolve a model/tokenizer revision to an immutable commit hash.
+
+    A full 40-character commit SHA is already immutable and accepted offline.
+    Null, branch names and tags are resolved through the Hugging Face Hub API;
+    no hash is ever invented.  When resolution fails or network access is
+    disabled, ``ModelRevisionError`` names the candidate, repository and
+    revision and states the preflight requirement.
+    """
+    if requested not in (None, ""):
+        text = str(requested)
+        if is_immutable_revision(text):
+            return text
+        if text != text.strip():
+            raise ModelRevisionError(
+                f"candidate {candidate_id!r}: revision for {repo_id!r} has "
+                f"surrounding whitespace: {requested!r}"
+            )
+    if not allow_network:
+        raise ModelRevisionError(
+            f"candidate {candidate_id!r}: {repo_id!r} revision {requested!r} is not "
+            "an immutable 40-character commit hash and network revision resolution "
+            "is disabled; preflight requires network access to huggingface.co"
+        )
+    return _lookup_commit_hash(repo_id, requested or None, candidate_id=candidate_id)
+
+
+def required_packages_for_model(model_id: str) -> tuple[str, ...]:
+    """Return the tokenizer Python packages required by a model family."""
+    lowered = str(model_id).lower()
+    required: list[str] = []
+    for marker, packages in _MODEL_PACKAGE_REQUIREMENTS.items():
+        if marker in lowered:
+            for package in packages:
+                if package not in required:
+                    required.append(package)
+    return tuple(required)
+
+
+def missing_packages_for_training(training: Mapping[str, Any]) -> list[str]:
+    """Return required-but-missing tokenizer packages for a training config."""
+    missing: list[str] = []
+    for package in required_packages_for_model(str(training["model_id"])):
+        import_names = _PACKAGE_IMPORT_NAMES.get(package, (package.replace("-", "_"),))
+        try:
+            present = all(importlib.util.find_spec(name) is not None for name in import_names)
+        except (ImportError, ModuleNotFoundError, ValueError):
+            present = False
+        if not present:
+            missing.append(package)
+    return missing
+
+
+def preflight_candidate_packages(candidate_id: str, training: Mapping[str, Any]) -> None:
+    """Fail loudly, naming the candidate and package, if a dependency is absent."""
+    missing = missing_packages_for_training(training)
+    if missing:
+        raise ValueError(
+            f"candidate {candidate_id!r} ({training['model_id']}) requires missing "
+            f"Python package(s): {', '.join(missing)}. Install the training extras "
+            "(editable install with -e '.[train]') before running; candidates are "
+            "never silently skipped."
+        )
+
+
+def _runtime_package_version(distribution: str) -> str | None:
+    try:
+        import importlib.metadata as metadata
+
+        return metadata.version(distribution)
+    except Exception:  # noqa: BLE001 - best-effort metadata
+        return None
 
 
 def _require_bool(value: Any, path: str, default: bool) -> bool:
@@ -356,6 +549,7 @@ class ZooExperiment:
     artifacts_cfg: dict
     config_payload: dict
     config_fingerprint: str
+    runtime_metadata: dict[str, Any]
 
     def candidate_config(self, candidate_id: str) -> dict:
         for candidate in self.candidates:
@@ -377,11 +571,15 @@ def detect_runtime() -> dict[str, Any]:
         "gpu_names": [],
         "gpu_memory_gb": None,
         "gpu_memory_gb_per_device": [],
+        "python_version": platform.python_version(),
+        "transformers_version": _runtime_package_version("transformers"),
+        "torch_version": _runtime_package_version("torch"),
+        "cuda_version": None,
     }
     try:
         import torch
 
-        runtime["torch_version"] = getattr(torch, "__version__", None)
+        runtime["torch_version"] = getattr(torch, "__version__", runtime["torch_version"])
         runtime["cuda_version"] = getattr(torch.version, "cuda", None)
         available = bool(torch.cuda.is_available())
         runtime["cuda"] = available
@@ -487,6 +685,7 @@ def load_experiment_config(
     profile_override: str | None = None,
     candidate_subset: Sequence[str] | None = None,
     validate_models: bool = True,
+    allow_network_revisions: bool = True,
 ) -> ZooExperiment:
     """Load and validate the resolved zoo experiment configuration."""
     path = Path(config_path)
@@ -576,14 +775,44 @@ def load_experiment_config(
                 merged_cfg, profile.overrides[candidate_id]
             )
         training = resolved_training_config(merged_cfg)
-        if validate_models and candidate_id in CANONICAL_MODEL_IDS:
-            expected = CANONICAL_MODEL_IDS[candidate_id]
-            if training["model_id"] != expected:
-                raise ValueError(
-                    f"candidate {candidate_id!r} must use model {expected!r}, "
-                    f"got {training['model_id']!r}"
+        if validate_models:
+            if candidate_id in CANONICAL_MODEL_IDS:
+                expected = CANONICAL_MODEL_IDS[candidate_id]
+                if training["model_id"] != expected:
+                    raise ValueError(
+                        f"candidate {candidate_id!r} must use model {expected!r}, "
+                        f"got {training['model_id']!r}"
+                    )
+            requested_revision = training["revision"]
+            requested_tokenizer_revision = training["tokenizer_revision"]
+            resolved_revision = resolve_model_revision(
+                training["model_id"],
+                requested_revision,
+                candidate_id=candidate_id,
+                allow_network=allow_network_revisions,
+            )
+            if (
+                training["tokenizer_id"] == training["model_id"]
+                and requested_tokenizer_revision in (None, requested_revision)
+            ):
+                resolved_tokenizer_revision = resolved_revision
+            else:
+                resolved_tokenizer_revision = resolve_model_revision(
+                    training["tokenizer_id"],
+                    requested_tokenizer_revision,
+                    candidate_id=candidate_id,
+                    allow_network=allow_network_revisions,
                 )
+            training["revision"] = resolved_revision
+            training["tokenizer_revision"] = resolved_tokenizer_revision
+            training["requested_revision"] = requested_revision
+            training["requested_tokenizer_revision"] = requested_tokenizer_revision
+            preflight_candidate_packages(candidate_id, training)
         candidate_full_cfg = copy.deepcopy(merged_cfg)
+        if validate_models:
+            candidate_full_cfg.setdefault("model", {})
+            candidate_full_cfg["model"]["revision"] = training["revision"]
+            candidate_full_cfg["model"]["tokenizer_revision"] = training["tokenizer_revision"]
         candidate_full_cfg["experiment"] = candidate_id
         candidate_full_cfg["candidate_id"] = candidate_id
         candidates.append(CandidateSpec(name=candidate_id, config=candidate_full_cfg))
@@ -651,6 +880,7 @@ def load_experiment_config(
         "experiment": str(cfg.get("experiment", "model_zoo_ensemble")),
         "seed": int(seed),
         "label_order": list(LABELS),
+        "source_fingerprint": zoo_source_fingerprint(),
         "protocol": {
             "nested": dataclasses.asdict(nested_settings),
             "raw_nested": copy.deepcopy(cfg.get("nested") or {}),
@@ -662,14 +892,15 @@ def load_experiment_config(
         "candidates": candidate_payloads,
         "resource_profile": {
             "name": profile.name,
-            "runtime": profile.runtime,
             "raw_profile": profile.raw_profile,
         },
+        "revision_policy": REVISION_POLICY,
         "artifacts": artifacts_cfg,
         "official_leaderboard_objective": "UNVERIFIED",
         "evaluation_stage": "outer_nested_ensemble",
     }
     payload["config_fingerprint"] = sha256_json(payload)
+    runtime_metadata = dict(runtime) if runtime is not None else detect_runtime()
     return ZooExperiment(
         config_path=str(path),
         cfg=cfg,
@@ -682,19 +913,29 @@ def load_experiment_config(
         artifacts_cfg=artifacts_cfg,
         config_payload=payload,
         config_fingerprint=payload["config_fingerprint"],
+        runtime_metadata=runtime_metadata,
     )
 
 
 __all__ = [
     "CANONICAL_CANDIDATE_IDS",
     "CANONICAL_MODEL_IDS",
+    "CANONICAL_MODEL_REVISIONS",
     "DEFAULT_EXPERIMENT_CONFIG",
+    "IMMUTABLE_REVISION_RE",
+    "ModelRevisionError",
+    "REVISION_POLICY",
     "RuntimeProfile",
     "ZOO_SOURCE_FILES",
     "ZooExperiment",
     "detect_runtime",
+    "is_immutable_revision",
     "load_experiment_config",
+    "missing_packages_for_training",
+    "preflight_candidate_packages",
     "project_root",
+    "required_packages_for_model",
+    "resolve_model_revision",
     "resolve_runtime_profile",
     "resolved_training_config",
     "zoo_source_fingerprint",

@@ -3,8 +3,8 @@ model:
   type: encoder
   name: FacebookAI/roberta-large
   tokenizer_name: null
-  revision: null
-  tokenizer_revision: null
+  revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+  tokenizer_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
 context:
   mode: paragraph
   window: 1

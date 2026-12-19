@@ -30,6 +30,7 @@ from st1.zoo.config import (  # noqa: E402
     detect_runtime,
     load_experiment_config,
 )
+from st1.zoo.paths import ensure_writable_output, validate_run_tag  # noqa: E402
 from st1.zoo.protocol import run_zoo_ensemble  # noqa: E402
 
 log = get_logger("st1.zoo.cli")
@@ -148,47 +149,60 @@ def main() -> int:
         log.error("could not load dataset: %s", redact_secrets(exc))
         return EXIT_CONFIG
 
-    runs_base = (
-        Path(args.runs_root)
-        if args.runs_root
-        else resolve_path(run_cfg.get("paths", {}).get("runs"), Path("runs")) / "zoo"
-    )
-    if args.run:
-        run_dir = Path(args.run)
-        if args.resume:
-            if not run_dir.exists():
-                log.error("run directory does not exist: %s", run_dir)
-                return EXIT_CONFIG
-        elif run_dir.exists() and any(run_dir.iterdir()):
-            log.error(
-                "run directory already exists: %s; pass --resume or choose a new --run",
-                run_dir,
-            )
-            return EXIT_CONFIG
-    elif args.resume:
-        run_dir = _latest_resumable_run(
-            runs_base, experiment.config_fingerprint, args.tag
+    try:
+        run_tag = validate_run_tag(args.tag)
+    except ValueError as exc:
+        log.error("configuration error: %s", exc)
+        return EXIT_CONFIG
+
+    try:
+        runs_base_raw = (
+            Path(args.runs_root)
+            if args.runs_root
+            else resolve_path(run_cfg.get("paths", {}).get("runs"), Path("runs")) / "zoo"
         )
-        if run_dir is None:
-            log.error(
-                "no resumable run directory with matching configuration fingerprint under %s",
-                runs_base,
+        runs_base = ensure_writable_output(runs_base_raw, label="runs root")
+        if args.run:
+            run_dir = ensure_writable_output(args.run, label="run directory")
+            if args.resume:
+                if not run_dir.exists():
+                    log.error("run directory does not exist: %s", run_dir)
+                    return EXIT_CONFIG
+            elif run_dir.exists() and any(run_dir.iterdir()):
+                log.error(
+                    "run directory already exists: %s; pass --resume or choose a new --run",
+                    run_dir,
+                )
+                return EXIT_CONFIG
+        elif args.resume:
+            candidate_run = _latest_resumable_run(
+                runs_base, experiment.config_fingerprint, run_tag
             )
-            return EXIT_CONFIG
-        log.info("resuming latest matching run: %s", run_dir)
-    else:
-        try:
-            run_dir = create_unique_run_dir(
-                runs_base,
-                run_id=(
-                    f"zoo-{args.tag}"
-                    if args.tag
-                    else None
-                ),
-            )
-        except (OSError, ValueError) as exc:
-            log.error("could not create run directory: %s", exc)
-            return EXIT_CONFIG
+            if candidate_run is None:
+                log.error(
+                    "no resumable run directory with matching configuration fingerprint "
+                    "under %s",
+                    runs_base,
+                )
+                return EXIT_CONFIG
+            run_dir = ensure_writable_output(candidate_run, label="resume run directory")
+            log.info("resuming latest matching run: %s", run_dir)
+        else:
+            try:
+                run_dir = create_unique_run_dir(
+                    runs_base,
+                    run_id=(
+                        f"zoo-{run_tag}"
+                        if run_tag
+                        else None
+                    ),
+                )
+            except (OSError, ValueError) as exc:
+                log.error("could not create run directory: %s", exc)
+                return EXIT_CONFIG
+    except ValueError as exc:
+        log.error("configuration error: %s", exc)
+        return EXIT_CONFIG
 
     log.info("experiment config: %s", experiment.config_path)
     log.info("config fingerprint: %s", experiment.config_fingerprint)

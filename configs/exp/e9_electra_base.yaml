@@ -3,8 +3,8 @@ model:
   type: encoder
   name: google/electra-base-discriminator
   tokenizer_name: null
-  revision: null
-  tokenizer_revision: null
+  revision: 1ae76a97c7e84a4e640876a07453fccd636f0667
+  tokenizer_revision: 1ae76a97c7e84a4e640876a07453fccd636f0667
 context:
   mode: title
   window: 1

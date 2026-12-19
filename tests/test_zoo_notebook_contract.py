@@ -336,3 +336,148 @@ def test_auth_cell_fails_clearly_when_kaggle_secrets_is_unavailable(monkeypatch,
     exec(compile(prefix, "notebook-auth-cell-prefix", "exec"), namespace)
     with pytest.raises(SystemExit, match="Kaggle Secrets API is unavailable"):
         namespace["_load_github_token"]()
+
+
+def _cell_with(token: str) -> str:
+    matches = [cell.source for cell in _notebook().cells if token in cell.source]
+    assert len(matches) == 1, token
+    return matches[0]
+
+
+def test_notebook_verifies_baseline_ancestry_and_records_provenance():
+    text = _text()
+    checkout = _cell_with('"merge-base", "--is-ancestor", BASELINE_COMMIT, "HEAD"')
+    for token in (
+        'BASELINE_COMMIT = "a593959e351fb19eb0e18e268b1ce2e77a0cf5ae"',
+        "BASELINE_IS_ANCESTOR",
+        "BASELINE_ANCESTRY",
+    ):
+        assert token in checkout or token in text, token
+    assert "git merge-base --is-ancestor" in checkout
+    assert "is unavailable in the checkout" in checkout
+    assert "is not an ancestor of HEAD" in checkout
+    assert "returncode == 0" in checkout
+    assert "returncode == 1" in checkout
+    assert "refusing to run divergent history" in checkout
+    provenance = _cell_with('"schema_version": "st1.zoo.notebook_provenance.v1"')
+    for token in (
+        '"baseline_commit": BASELINE_COMMIT',
+        '"baseline_is_ancestor": BASELINE_IS_ANCESTOR',
+        '"baseline_ancestry": BASELINE_ANCESTRY',
+    ):
+        assert token in provenance, token
+
+
+def test_notebook_preflights_writable_paths_before_any_side_effect():
+    setup = _cell_with("INPUT_ROOT = Path")
+    assert "def _preflight_writable_output" in setup
+    assert "must stay inside /kaggle/working" in setup
+    assert "must not point into /kaggle/input" in setup
+    for token in (
+        'label="CLONE_DIR"',
+        'label="WORKDIR"',
+        'label="EXPORT_ROOT"',
+        'label="RUNS_ROOT"',
+        'label="AUDIT_ROOT"',
+        'label="NOTEBOOK_DIR"',
+        'label="CHECK_DIR"',
+        'label="DATA_PROCESSED"',
+        'label="RUN_DIR_OVERRIDE"',
+    ):
+        assert token in setup, token
+    assert setup.index('_preflight_writable_output(CLONE_DIR') < setup.index(
+        "directory.mkdir"
+    )
+
+
+def test_notebook_validates_and_resolves_writable_output_paths():
+    code = _code_text()
+    assert "from st1.zoo.paths import ensure_writable_output" in code
+    for token in (
+        'ensure_writable_output(CLONE_DIR, label="checkout directory")',
+        'ensure_writable_output(WORKDIR, label="WORKDIR")',
+        'ensure_writable_output(EXPORT_ROOT, label="EXPORT_ROOT")',
+        'ensure_writable_output(RUNS_ROOT, label="RUNS_ROOT")',
+        'ensure_writable_output(AUDIT_ROOT, label="AUDIT_ROOT")',
+        'ensure_writable_output(NOTEBOOK_DIR, label="NOTEBOOK_DIR")',
+        'ensure_writable_output(CHECK_DIR, label="CHECK_DIR")',
+        'ensure_writable_output(DATA_PROCESSED, label="DATA_PROCESSED")',
+        'label="RUN_DIR_OVERRIDE"',
+        'label="audit run directory"',
+        'label="new run directory"',
+        'label="resumable run directory"',
+    ):
+        assert token in code, token
+    # Read-only mounted input overrides are never passed through the writable
+    # output validator.
+    assert "ensure_writable_output(DATA_ROOT_OVERRIDE" not in code
+    assert "ensure_writable_output(INPUT_ROOT" not in code
+
+
+def test_notebook_inspects_data_audit_fail_closed_and_keeps_cluster_audit_separate():
+    code = _code_text()
+    audit_cell = _cell_with("inspect_data_audit(read_json(data_audit_path))")
+    for token in (
+        "STATUS_WITH_DOCUMENTED_OFFSET_DEFECTS",
+        'assert data_audit_result["status"] == STATUS_WITH_DOCUMENTED_OFFSET_DEFECTS',
+        'CHECK_DIR / "data_audit_check.json"',
+        "documented_offset_defects",
+        "document_cluster_audit",
+        "data_audit_result[\"documented_offset_defects\"]",
+    ):
+        assert token in audit_cell, token
+    assert 'STATUS["dataset_build"] = "PASS"' in code
+    assert 'STATUS["data_audit"]' not in code
+    assert 'STATUS["dataset_build"] = "PASS_WITH_DOCUMENTED_OFFSET_DEFECTS"' not in code
+    assert 'audit_payload = read_json(audit_run_dir / "cluster_audit.json")' in code
+
+
+def test_notebook_ruff_cleanup_tokens_are_present():
+    nb = _notebook()
+    code_cells = [cell.source for cell in nb.cells if cell.cell_type == "code"]
+    shutil_cells = [source for source in code_cells if "import shutil" in source]
+    assert len(shutil_cells) == 1
+    assert "import shutil" not in _cell_with("def run(command")
+    run_cell = _cell_with("def run(command")
+    assert "capture_output=True" in run_cell
+    assert "stdout=subprocess.PIPE" not in run_cell
+    assert "stderr=subprocess.PIPE" not in run_cell
+    zip_cell = _cell_with("for row_id, labels in zip(")
+    assert "strict=True" in zip_cell
+
+
+def test_notebook_and_docs_document_calibration_limits_and_pre_run_expectations():
+    text = _text()
+    for token in (
+        "Inner-OOF thresholds and weight search",
+        "fallback_threshold",
+        "fallback_low_support",
+        "fallback_undefined",
+        "References-only checkpoints and reproducibility limits",
+        "120 fits",
+        "Expected run count",
+        "low_memory_gpu",
+        "T4 16 GB",
+        "smoke-test procedure",
+        "Resume expectations",
+        "packaging_status",
+        "zip_sha256",
+    ):
+        assert token in text, token
+    docs = (ROOT / "docs" / "zoo_ensemble_experiment.md").read_text(encoding="utf-8")
+    for token in (
+        "Inner-OOF threshold calibration",
+        "fallback_threshold = 0.5",
+        "fallback_low_support",
+        "fallback_undefined",
+        "120 fits",
+        "references_only",
+        "low_memory_gpu",
+        "Pre-run expectations",
+        "RuntimeCompatibilityError",
+        "PASS_WITH_DOCUMENTED_OFFSET_DEFECTS",
+        "immutable_hf_commit",
+        "google.protobuf",
+        "unlisted extra files",
+    ):
+        assert token in docs, token

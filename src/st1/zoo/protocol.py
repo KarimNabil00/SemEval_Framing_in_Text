@@ -47,12 +47,15 @@ from st1.utils.logging import get_logger
 from st1.zoo.artifacts import (
     STATE_SCHEMA_VERSION,
     build_manifest,
+    check_runtime_compatibility,
     collect_environment,
     package_artifacts,
     utc_now,
+    verify_final_packaging,
+    verify_run_manifest,
     write_checksums,
 )
-from st1.zoo.config import ZooExperiment, zoo_source_fingerprint
+from st1.zoo.config import ZooExperiment, detect_runtime, zoo_source_fingerprint
 from st1.zoo.records import (
     decision_summary,
     hash_tree,
@@ -164,6 +167,7 @@ def _load_or_init_state(
     split_hash_value: str,
     candidates_hash: str,
     seed: int,
+    run_identity: str,
     resume: bool,
 ) -> dict[str, Any]:
     state_path = run_dir / "state.json"
@@ -181,6 +185,7 @@ def _load_or_init_state(
             "split_hash": split_hash_value,
             "candidates_hash": candidates_hash,
             "seed": int(seed),
+            "run_identity": run_identity,
         }
         for key, value in expected.items():
             if state.get(key) != value:
@@ -204,6 +209,7 @@ def _load_or_init_state(
         "split_hash": split_hash_value,
         "candidates_hash": candidates_hash,
         "seed": int(seed),
+        "run_identity": run_identity,
         "created_at_utc": utc_now(),
         "updated_at_utc": utc_now(),
         "status": "running",
@@ -1041,6 +1047,12 @@ def run_zoo_ensemble(
     if config_path.exists():
         existing_config = load_json(config_path)
         if existing_config.get("config_fingerprint") != experiment.config_fingerprint:
+            if existing_config.get("source_fingerprint") not in (None, source_fingerprint):
+                raise ArtifactMismatchError(
+                    "cannot resume: source_fingerprint changed "
+                    f"(expected {existing_config.get('source_fingerprint')!r}, "
+                    f"found {source_fingerprint!r})"
+                )
             raise ArtifactMismatchError(
                 "experiment_config.json fingerprint does not match the current configuration"
             )
@@ -1057,9 +1069,16 @@ def run_zoo_ensemble(
     if environment_path.exists():
         environment = load_json(environment_path)
         if environment.get("config_fingerprint") != experiment.config_fingerprint:
+            if environment.get("source_fingerprint") not in (None, source_fingerprint):
+                raise ArtifactMismatchError(
+                    "cannot resume: source_fingerprint changed "
+                    f"(expected {environment.get('source_fingerprint')!r}, "
+                    f"found {source_fingerprint!r})"
+                )
             raise ArtifactMismatchError("environment.json config fingerprint mismatch")
         if environment.get("run_id") not in (None, run_id):
             raise ArtifactMismatchError("environment.json run_id mismatch")
+        check_runtime_compatibility(environment.get("runtime"), detect_runtime())
     else:
         environment = collect_environment(
             run_id=run_id,
@@ -1104,6 +1123,16 @@ def run_zoo_ensemble(
     candidates_hash = sha256_json(
         [{"name": candidate.name, "config": candidate.config} for candidate in experiment.candidates]
     )
+    run_identity = sha256_json(
+        {
+            "config_fingerprint": experiment.config_fingerprint,
+            "source_fingerprint": source_fingerprint,
+            "dataset_hash": nested.dataset_hash,
+            "split_hash": split_hash_value,
+            "candidates_hash": candidates_hash,
+            "seed": int(seed),
+        }
+    )
     state = _load_or_init_state(
         run_dir,
         run_id=run_id,
@@ -1113,6 +1142,7 @@ def run_zoo_ensemble(
         split_hash_value=split_hash_value,
         candidates_hash=candidates_hash,
         seed=seed,
+        run_identity=run_identity,
         resume=resume,
     )
     state["status"] = "running"
@@ -1242,6 +1272,18 @@ def run_zoo_ensemble(
     state["headline_metrics"] = dict(summary.get("headline_metrics", {}))
     _write_state(run_dir, state)
 
+    manifest_extra = {
+        "headline_metrics": dict(summary.get("headline_metrics", {})),
+        "candidate_failures": list(summary.get("candidate_failures", [])),
+        "summary_path": "run_summary.json",
+        "report_path": "report.md",
+        "environment_path": "environment.json",
+        "split_hash": split_hash_value,
+        "candidates_hash": candidates_hash,
+        "run_identity": run_identity,
+        "revision_policy": experiment.config_payload.get("revision_policy"),
+        "packaging_status": "pending",
+    }
     manifest = build_manifest(
         run_dir,
         run_id=run_id,
@@ -1249,28 +1291,58 @@ def run_zoo_ensemble(
         source_fingerprint=source_fingerprint,
         dataset=dataset_manifest,
         status=str(summary["status"]),
-        extra={
-            "headline_metrics": dict(summary.get("headline_metrics", {})),
-            "candidate_failures": list(summary.get("candidate_failures", [])),
-            "summary_path": "run_summary.json",
-            "report_path": "report.md",
-            "environment_path": "environment.json",
-            "split_hash": split_hash_value,
-            "candidates_hash": candidates_hash,
-        },
+        extra=manifest_extra,
     )
     manifest_path = run_dir / "manifest.json"
     write_json_atomic(manifest_path, manifest)
     write_checksums(run_dir)
     packaged = package_artifacts(run_dir)
     packaging = {
+        "status": "PACKAGED",
         "zip_name": packaged["zip_name"],
         "zip_sha256": packaged["sha256"],
         "n_files": packaged["n_files"],
-        "note": "artifacts.zip contains manifest.json and checksums.sha256; the zip hash is external to itself.",
+        "note": (
+            "artifacts.zip contains manifest.json, checksums.sha256 and "
+            "run_summary.json from the pre-packaging snapshot; the final "
+            "run_summary.json on disk and packaging.json record the archive "
+            "SHA-256, which is external to the archive itself."
+        ),
     }
     write_json_atomic(run_dir / "packaging.json", packaging)
-    summary["packaging"] = packaging
+    summary["packaging"] = dict(packaging)
+    summary["packaging_status"] = packaging["status"]
+    write_json_atomic(run_dir / "run_summary.json", summary)
+    state["packaging_status"] = packaging["status"]
+    state["artifacts_zip_sha256"] = packaging["zip_sha256"]
+    _write_state(run_dir, state)
+
+    # Rebuild manifest/checksums against the final on-disk files.  No file is
+    # modified after this final manifest/checksum pass.  The archive hash is
+    # never embedded into the archive (that would be self-referential); the
+    # archive contains the coherent pre-packaging snapshot instead.
+    manifest_extra["packaging_status"] = packaging["status"]
+    manifest_extra["packaging"] = dict(packaging)
+    manifest = build_manifest(
+        run_dir,
+        run_id=run_id,
+        experiment=experiment,
+        source_fingerprint=source_fingerprint,
+        dataset=dataset_manifest,
+        status=str(summary["status"]),
+        extra=manifest_extra,
+    )
+    write_json_atomic(manifest_path, manifest)
+    write_checksums(run_dir)
+    try:
+        verified_manifest = verify_run_manifest(run_dir)
+        verify_final_packaging(run_dir, verified_manifest)
+    except Exception as exc:  # noqa: BLE001 - any verification failure must stop success
+        raise ArtifactMismatchError(
+            f"final packaging verification failed for {run_dir}: {exc}. "
+            "Inspect manifest.json, checksums.sha256, packaging.json, "
+            "run_summary.json, state.json, and artifacts.zip."
+        ) from exc
     return ZooRunResult(
         run_dir=run_dir,
         manifest_path=manifest_path,

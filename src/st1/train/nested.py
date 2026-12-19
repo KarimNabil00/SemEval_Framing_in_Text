@@ -489,6 +489,49 @@ def _audit_to_dict(audit: ClusterAuditResult, clusters: pd.Series | None = None)
     return payload
 
 
+def _dataset_fingerprint_value(value: Any) -> Any:
+    """Convert a dataframe cell into a deterministic JSON-compatible value."""
+    if value is None:
+        return None
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, (list, tuple)):
+        return [_dataset_fingerprint_value(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return [_dataset_fingerprint_value(item) for item in value.tolist()]
+    if isinstance(value, float) and not np.isfinite(value):
+        return None
+    if isinstance(value, (str, int, float, bool)):
+        return value
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    return str(value)
+
+
+def dataset_fingerprint(labeled: pd.DataFrame) -> str:
+    """Hash every model-relevant input row, including text, title and labels.
+
+    The previous hash covered only ``row_id``/``text_sha1``/``labels``.  That
+    missed the title used by title/neighbour candidates and the paragraph text
+    itself.  Hashing every column is deliberately conservative: adding a column
+    that could affect preprocessing changes the fingerprint, while stable row
+    order and identical inputs produce identical hashes.
+    """
+    columns = sorted(str(column) for column in labeled.columns)
+    rows = []
+    for values in labeled[columns].itertuples(index=False, name=None):
+        rows.append(
+            {
+                column: _dataset_fingerprint_value(value)
+                for column, value in zip(columns, values, strict=True)
+            }
+        )
+    return sha256_json({"columns": columns, "rows": rows})
+
+
 def prepare_nested_data(
     df: pd.DataFrame,
     cfg: dict,
@@ -551,23 +594,7 @@ def prepare_nested_data(
     if not audit.passed and not settings.allow_audit_violations and settings.require_audit_pass:
         raise NestedAuditError(audit)
 
-    dataset_hash = sha256_json(
-        {
-            "rows": [
-                {
-                    "row_id": row_id,
-                    "text_sha1": text_sha1,
-                    "labels": [str(label) for label in labels],
-                }
-                for row_id, text_sha1, labels in zip(
-                    labeled["row_id"].tolist(),
-                    labeled["text_sha1"].tolist(),
-                    labeled["labels"].tolist(),
-                    strict=True,
-                )
-            ]
-        }
-    )
+    dataset_hash = dataset_fingerprint(labeled)
 
     return NestedData(
         frame=labeled,
