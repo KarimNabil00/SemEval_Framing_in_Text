@@ -125,4 +125,3 @@ def test_unicode_normalisation_does_not_touch_stored_text_or_keys():
     build_texts(frame, mode="title_neighbours", window=1)
     assert frame["text"].tolist() == before_text
     pd.testing.assert_frame_equal(frame[["doc_id", "start", "end"]], before_keys)
-

@@ -756,6 +756,61 @@ checkout, and the committed notebook does not yet contain the secret-reading
 cell. Kaggle Internet must be enabled for the clone and install. No dataset is
 downloaded.
 
+`scripts/08_nested_eval.py` estimates generalisation with grouped nested CV
+(5 outer × 3 inner folds by default, `configs/base.yaml`):
+outer folds are built from Phase 3A document clusters (build-time audit), every
+outer fold retrains with a fixed epoch count chosen on inner folds, and
+per-label thresholds are calibrated on inner out-of-fold predictions only. The
+outer validation labels are touched exactly once, after predictions are frozen.
+
+```bash
+# Audit + split plan only; no model fitting
+python scripts/08_nested_eval.py --exp e2_xlmr_para --dry-run
+
+# Full nested evaluation (no deployment model is fitted)
+python scripts/08_nested_eval.py --exp e2_xlmr_para
+
+# Explicit deployment fit after the nested estimate
+python scripts/08_nested_eval.py --exp e6_roberta_ctx --fit-final
+
+# Resume an interrupted run (all input hashes and the source fingerprint must match)
+python scripts/08_nested_eval.py --run runs/<timestamp>_nested_e2 --resume
+```
+
+The run directory records the cluster audit, canonical split manifest, dataset
+and config hashes, inner OOF and outer predictions (never gold labels),
+per-fold/per-label metrics and cluster-bootstrap intervals. Candidate selection
+defaults to inner-OOF micro-F1 (`nested.candidate_selection_metric`) but macro-F1
+and per-label scores are always reported. `micro_f1` is a selection heuristic
+here; the official leaderboard ranking rule is still unverified.
+
+Labels with fewer than `nested.calibration.min_positives` (default 10) inner-OOF
+positives fall back to the configured threshold and are marked as such in
+`thresholds.json`. Inference (`scripts/04_predict.py`) is strict by default: it
+fails before loading a model or writing output when the calibration artifact is
+missing, legacy or incompatible. Legacy bare-list/dict files for historical runs
+are accepted only with the explicit `--allow-legacy-calibration`, which logs a
+warning and records `calibrated_on="legacy"` in the output metadata.
+`--allow-default-thresholds` is the only path that explicitly accepts 0.5 and is
+mutually exclusive with the legacy opt-out. With `--fit-final`, thresholds are
+re-derived from the deployed candidate's outer-fold artifacts
+(`median_outer`) or a fresh deployment CV on the active seed, and
+`st1_meta.json` records the candidate, source folds/hashes and artifact ids.
+Final epochs are aggregated only from folds that selected the deployed
+candidate. Model identity is also strict by default: a missing `st1_meta.json`
+is an error unless `--allow-legacy-model-metadata` is passed explicitly (this is
+independent of threshold strictness), and the model artifact named by metadata
+is the one loaded and hash-checked. Submission outputs (`06_make_submission.py`)
+and prediction outputs (`04_predict.py`) are published transactionally, so a
+failed rerun never replaces a good previous ZIP/TSV with a partial result.
+
+`--strict-metrics` recomputes the aggregate scores locally and, with
+`--scorer`, checks parity against `scorer-subtask-1.py`. A scorer failure is a
+nonzero exit, never a silent fallback; the manifest is downgraded to
+`failed_strict_metrics`. Without an official scorer, the strict verdict records
+`official_parity: "UNVERIFIED"` and does not claim leaderboard parity.
+
+## Submission format
 ### Submission format
 
 One `.zip`, one prediction file at the **zip root**, UTF-8, tab-separated:

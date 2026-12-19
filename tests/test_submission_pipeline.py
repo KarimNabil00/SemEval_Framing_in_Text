@@ -1223,4 +1223,3 @@ def test_metadata_run_id_mismatch_aborts(tmp_path):
     (run / "st1_meta.json").write_text(json.dumps(meta), encoding="utf-8")
     with pytest.raises(IncompatibleModelArtifactError, match="run_id"):
         _verify(run, artifact)
-

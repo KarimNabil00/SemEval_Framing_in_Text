@@ -350,8 +350,9 @@ def test_final_epochs_require_enough_candidate_specific_folds():
 
 
 def test_final_epochs_reject_invalid_values():
-    with pytest.raises(ValueError, match="invalid fixed_epochs"):
-        _candidate_consistent_epochs(["a", "a"], [2, 0], "a")
+    for bad in ([2, 0], [2, -1], [2, True], [2, 2.5], [2, None]):
+        with pytest.raises(ValueError, match="invalid fixed_epochs"):
+            _candidate_consistent_epochs(["a", "a"], bad, "a")
     with pytest.raises(ValueError, match="one value per outer fold"):
         _candidate_consistent_epochs(["a", "a"], [2], "a")
 

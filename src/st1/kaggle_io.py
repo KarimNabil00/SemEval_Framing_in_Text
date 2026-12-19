@@ -1,10 +1,10 @@
-"""Discovery and validation helpers for the Kaggle submission notebook.
+"""Discovery and staging helpers for the Kaggle submission notebook.
 
-The notebook clones its source from an exact GitHub branch, then uses
-:func:`require_repo_root` to verify the checkout and the ``discover_*``
-functions to find attached data releases under ``/kaggle/input``. The snapshot
-staging helpers are retained for offline archives and synthetic tests; they are
-not a fallback for the notebook's Git checkout.
+The notebook must not clone a remote branch: the Phase 1.2 implementation can be
+uncommitted, so the only trustworthy source is an explicit snapshot supplied as
+a Kaggle Dataset (a directory or a ZIP). This module discovers candidate
+snapshots and data releases under ``/kaggle/input``, validates the expected
+Phase 1.2 files, and copies the chosen snapshot into a writable work directory.
 
 Nothing here downloads code, data or models, and nothing writes to the mounted
 input tree. All functions are pure path/filesystem operations so they can be

@@ -7,6 +7,17 @@ number belongs in `scripts/` and `src/`.
 existing, tested scripts together: nested evaluation -> strict metrics ->
 `--fit-final` -> participant inference (strict calibration by default) ->
 validation -> packaging with `--from-tsv` -> export. Inference runs exactly
+once. It contains no modelling logic and never re-implements a metric.
+
+The notebook does **not** clone a remote branch and never downloads code or
+data. The Phase 1.2 implementation may be uncommitted, so the notebook consumes
+an explicitly mounted **source snapshot** (a directory or ZIP dataset under
+`/kaggle/input`) and rejects snapshots that lack the Phase 1.2 files/symbols.
+Discovery refuses to guess between several snapshots, releases or runs.
+Staging, dataset build, nested evaluation, inference and packaging are all
+restart-aware; the exported `run_summary.json` lists each stage as `PASS`,
+`FAIL`, `NOT RUN` or `UNVERIFIED`, and the official leaderboard objective stays
+`UNVERIFIED` because the dev/test release has no ST1 gold.
 once. It contains no modelling logic and never re-implements a metric. The
 notebook is organized into 11 operational sections: overview/contract,
 environment, GitHub branch checkout, Kaggle input audit, frozen protocol, nested
