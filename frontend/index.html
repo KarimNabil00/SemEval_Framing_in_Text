@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framing in the News</title>
+  <meta name="description" content="Paste a news article and see which framing dimensions each paragraph expresses. SemEval-2027 Task 9, Subtask 1.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <h1>Framing in the News</h1>
+      <p class="status" id="status" role="status" aria-live="polite">Checking the server…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" hidden></div>
+
+    <section id="input-view" aria-labelledby="input-h">
+      <h2 id="input-h">Paste an article</h2>
+      <p class="lede">The model reads each paragraph and marks which of 14 framing dimensions it expresses, such as Economic, Morality or Security and defense. Separate paragraphs with a blank line.</p>
+
+      <label for="title">Headline <span class="opt">(optional)</span></label>
+      <input id="title" type="text" maxlength="500" autocomplete="off" placeholder="City council votes on new housing rules">
+
+      <label for="text">Article text</label>
+      <textarea id="text" rows="12" placeholder="Paste the article here…"></textarea>
+
+      <div class="actions">
+        <button id="analyze" class="primary" type="button">Analyze framing</button>
+        <button id="sample" class="ghost" type="button">Use a sample article</button>
+        <span id="count" class="count"></span>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result-view" hidden aria-labelledby="result-h">
+      <div class="result-head">
+        <h2 id="result-h">Annotated article</h2>
+        <button id="back" class="ghost" type="button">Edit text</button>
+      </div>
+      <p id="meta" class="meta"></p>
+
+      <div id="summary" class="summary" aria-label="Frames across the article"></div>
+      <p class="hint">Select a frame above to highlight the paragraphs that express it.</p>
+
+      <div id="paras" class="paras"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>SemEval-2027 Task 9, Subtask 1 (English). Predictions are model output and can be wrong; they describe how a paragraph is framed, not whether it is true.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

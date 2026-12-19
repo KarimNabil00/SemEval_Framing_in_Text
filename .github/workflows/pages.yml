@@ -1,0 +1,41 @@
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the frontend at the API
+        env:
+          API_BASE: ${{ vars.API_BASE }}
+        run: |
+          # Repo variable API_BASE = public backend URL (Settings > Secrets and variables > Actions > Variables)
+          python3 - <<'PY' > frontend/config.js
+          import json, os
+          print("window.APP_CONFIG = { API_BASE: %s };" % json.dumps(os.environ.get("API_BASE", "").rstrip("/")))
+          PY
+          cat frontend/config.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+      - id: deployment
+        uses: actions/deploy-pages@v4

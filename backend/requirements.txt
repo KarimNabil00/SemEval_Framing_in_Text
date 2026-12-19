@@ -1,0 +1,12 @@
+# API (CPU-only; enough for demo mode and the lexicon/TF-IDF fallbacks)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+numpy>=1.26
+# Real model serving
+torch>=2.2
+transformers>=4.40
+huggingface_hub>=0.23
+# Optional TF-IDF fallback (joblib model from the e1_tfidf run)
+scikit-learn>=1.4
+joblib>=1.3
