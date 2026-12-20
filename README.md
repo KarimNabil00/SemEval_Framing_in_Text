@@ -80,7 +80,7 @@ The dataset itself is not redistributed in this repository.
 
 ### Stage 1 — Baseline Kaggle Submission Pipeline
 
-Branch: `opencode-kaggle-submision-pipeline`
+Branch: `main`
 
 This stage established the original end-to-end NLP pipeline.
 
