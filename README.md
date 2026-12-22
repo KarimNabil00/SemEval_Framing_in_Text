@@ -44,7 +44,7 @@ The classification system therefore supports multiple simultaneous labels and an
 **Language:** English  
 **Primary evaluation metrics:** Micro-F1 and Macro-F1
 
-Official task website: https://semeval2027-task9.github.io/
+Official task website: (https://artist.math.unipd.it/competitions/4/)
 
 ## 3. Dataset Overview
 
